@@ -1,0 +1,6 @@
+# Build output
+dist/
+
+# Internal development handoff notes — not for the public repo.
+# (Design rationale lives in DESIGN.md, which is published.)
+KICKOFF.md
