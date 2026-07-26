@@ -1,3 +1,5 @@
+-- Texturizer - Copyright (c) 2026 KTM (abitofmoss). All Rights Reserved.
+-- No redistribution or reuse of this code or assets without permission. See LICENSE.
 -- Generates Sheets.lua: the browsable list of Blizzard sprite sheets.
 --
 --   luajit tools/gen_sheets.lua <listfile-withcapitals.csv> <UiTextureAtlas.csv> \

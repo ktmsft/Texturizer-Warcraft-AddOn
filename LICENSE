@@ -1,0 +1,26 @@
+Texturizer — Copyright (c) 2026 KTM (abitofmoss). All rights reserved.
+
+Texturizer and its source code are the property of the author. It is a passion
+project in active development, shared so people can use it and see how it works —
+not as an open-source grant.
+
+You MAY:
+  * Download and use Texturizer in World of Warcraft for your personal use.
+
+You MAY NOT, without the author's prior written permission:
+  * Copy, redistribute, re-upload, republish, or mirror Texturizer or the
+    packaged addon, in whole or in part.
+  * Modify, adapt, or create derivative works from its code or assets.
+  * Reuse its code or assets in another project, or sell or sublicense them.
+
+Want to build on it or collaborate? Reach out — I'm happy to talk.
+
+--------------------------------------------------------------------------------
+Third-party components
+
+Texturizer includes data that is NOT the author's own work. The terms above do not
+apply to it:
+
+  * Sheets.lua is generated data, derived from the client's UiTextureAtlas and
+    UiTextureAtlasMember tables joined against the community listfile. The
+    underlying texture paths remain the property of Blizzard Entertainment.

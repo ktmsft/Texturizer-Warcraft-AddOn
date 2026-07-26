@@ -1,3 +1,5 @@
+-- Texturizer - Copyright (c) 2026 KTM (abitofmoss). All Rights Reserved.
+-- No redistribution or reuse of this code or assets without permission. See LICENSE.
 -- Stub harness: runs Texturizer.lua against a fake WoW API.
 --
 -- Run it with:  luajit tests/test_texturizer.lua   (from anywhere)

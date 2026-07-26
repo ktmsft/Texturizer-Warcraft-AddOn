@@ -3,7 +3,7 @@
 ## Notes: Browse every sprite sheet in the game, pick a region, get the exact code for it. A tool for addon authors.
 ## Author: KTM (abitofmoss)
 ## Version: 1.0.1
-## License: MIT
+## X-License: All Rights Reserved
 ## IconTexture: Interface\Icons\INV_Misc_Map02
 ## Category: Development Tools
 ## SavedVariables: TexturizerDB

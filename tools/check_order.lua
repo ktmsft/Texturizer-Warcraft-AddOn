@@ -1,3 +1,5 @@
+-- Texturizer - Copyright (c) 2026 KTM (abitofmoss). All Rights Reserved.
+-- No redistribution or reuse of this code or assets without permission. See LICENSE.
 -- Catches a Lua trap that WoW turns into a silent feature outage:
 --
 --   local function Helper() ... end        -- declared at line 200
