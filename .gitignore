@@ -4,3 +4,7 @@ dist/
 # Internal development handoff notes — not for the public repo.
 # (Design rationale lives in DESIGN.md, which is published.)
 KICKOFF.md
+
+# Local-only DEV loader (regenerate with tools/make-dev-toc.ps1); ships as Texturizer.toc
+/TexturizerDev.toc
+/dist/

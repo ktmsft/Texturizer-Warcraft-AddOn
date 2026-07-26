@@ -1607,6 +1607,12 @@ local loader = CreateFrame("Frame")
 loader:RegisterEvent("ADDON_LOADED")
 loader:SetScript("OnEvent", function(_, _, name)
 	if name ~= ADDON then return end
+	-- Dev vs live saved variables. A DEV build carries "[DEV]" in its Title (the
+	-- gitignored dev loader) and declares its own TexturizerDevDB, so dev experiments never
+	-- touch a live profile and both copies can sit installed side by side.
+	local isDev = C_AddOns and C_AddOns.GetAddOnMetadata
+		and ((C_AddOns.GetAddOnMetadata(ADDON, "Title") or ""):find("%[DEV%]") ~= nil)
+	if isDev then TexturizerDB = TexturizerDevDB end
 	TexturizerDB = TexturizerDB or {}
 
 	-- The grid used to be one number, back when cells were always square. Carry
@@ -1623,6 +1629,7 @@ loader:SetScript("OnEvent", function(_, _, name)
 	end
 
 	ApplyDefaults(TexturizerDB, defaults)
+	if isDev then TexturizerDevDB = TexturizerDB end   -- persist to the dev saved variable
 end)
 
 -- /texture is the one to reach for -- the addon's own name is awkward to type.
