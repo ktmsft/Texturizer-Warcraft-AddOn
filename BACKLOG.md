@@ -37,6 +37,29 @@ covering new content.
 Items 1 and 2 are the same piece of work and together they make Texturizer indifferent to
 Blizzard's naming policy. That is the point of doing them.
 
+### Measured against the 12.1 PTR, 10 August 2026
+
+The regenerate was rehearsed end to end against build `12.1.0.69214` (wago.tools carries the
+PTR DB2s, so this did not need waiting for the patch). Result:
+
+| | live `12.0.7.68974` | PTR `12.1.0.69214` |
+|---|---|---|
+| sheets | 2,446 | 2,517 |
+| pieces of art | 16,651 | 17,471 |
+| skipped, unnamed in the listfile | 1 | 3 |
+
+**The freeze is not biting yet.** Of the 74 sheet files 12.1 adds, **72 are already named** in
+the community listfile — the `missing` counter moves 1 → 3, not the cliff this section
+assumed. The listfile draws on more than ManifestInterfaceData, so it is not simply
+downstream of the thing Blizzard turned off.
+
+That lowers the urgency of 1 and 2 but does not remove it: this is one build, most of whose
+art was probably named before the policy changed. **The patch after 12.1 is the real test** —
+watch whether that counter climbs. It is now the number to watch, which is exactly what it
+was put there for.
+
+Two new groups appear in 12.1: `Friends` and `UICrosshairEngineerSkin2x`.
+
 ---
 
 ## 1. Ship atlas names; let the client hand back the rectangles
