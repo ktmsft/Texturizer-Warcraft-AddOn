@@ -174,6 +174,26 @@ if ($claimed -lt 2000) {
 }
 "data:  $claimed sheets, $($Matches[2]) pieces of art"
 
+# --- is the catalogue built for the client that's installed? ---
+#
+# Sheets.lua is a snapshot of one patch's art. Nothing about a stale one looks
+# wrong -- it loads, it browses, it just quietly lacks everything added since,
+# which for a tool whose whole job is "show me what art exists" is the failure
+# that matters most. The header records which build it came from, so compare it.
+#
+# A warning, not an error: the catalogue can only be regenerated once wago.tools
+# and the community listfile have caught up with a new build, which is days
+# behind a patch going live. Shipping a compatibility bump against last patch's
+# catalogue is legitimate; shipping it without knowing is not.
+if ($sheetsHead -match 'client build (\d+\.\d+\.\d+\.\d+)') {
+	$dataBuild = $Matches[1]
+	if ($build -and $dataBuild -ne $build) {
+		Write-Warning "Sheets.lua was built for $dataBuild but the installed client is $build - regenerate with tools\gen_sheets.lua to pick up new art."
+	} else {
+		"data:  catalogue matches the installed client ($dataBuild)"
+	}
+}
+
 $staging = Join-Path $dist 'Texturizer'
 if (Test-Path $dist) { Remove-Item $dist -Recurse -Force }
 New-Item -ItemType Directory -Path $staging -Force | Out-Null

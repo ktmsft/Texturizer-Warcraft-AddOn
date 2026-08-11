@@ -3,7 +3,15 @@
 -- Generates Sheets.lua: the browsable list of Blizzard sprite sheets.
 --
 --   luajit tools/gen_sheets.lua <listfile-withcapitals.csv> <UiTextureAtlas.csv> \
---                               <UiTextureAtlasMember.csv> [outfile]
+--                               <UiTextureAtlasMember.csv> <client build> [outfile]
+--
+-- The client build is the one you fetched the DB2s for -- the same string that
+-- goes in wago.tools' ?build= -- and it is stamped into the generated header.
+-- It used to be a hardcoded literal, so every regenerate after the first would
+-- have claimed to be 12.0.7.68453 no matter which patch it was really built
+-- from. The header is the only record of the catalogue's provenance, so a wrong
+-- one is worse than none. Shaped like a version so that passing the outfile here
+-- by mistake fails immediately rather than silently mislabelling the data.
 --
 -- Nothing here is hand-written, which is the point. The rule in KICKOFF is that a
 -- guessed texture path isn't an error, it's an empty square — so the list is
@@ -22,9 +30,12 @@
 --
 -- Re-run it per patch. Sheets get added and, occasionally, renumbered.
 
-local listPath, atlasPath, memberPath, outPath = ...
+local listPath, atlasPath, memberPath, clientBuild, outPath = ...
 outPath = outPath or "Sheets.lua"
-assert(listPath and atlasPath and memberPath, "usage: gen_sheets.lua <listfile> <atlas> <member> [out]")
+assert(listPath and atlasPath and memberPath and clientBuild,
+	"usage: gen_sheets.lua <listfile> <atlas> <member> <client build> [out]")
+assert(clientBuild:match("^%d+%.%d+%.%d+%.%d+$"),
+	("client build should look like 12.1.0.69214, got %q"):format(clientBuild))
 
 --------------------------------------------------------------------------------
 
@@ -174,8 +185,8 @@ out:write("-- workable definition of \"sprite sheet\". Derived from UiTextureAtl
 out:write("-- UiTextureAtlasMember joined against the community listfile, so every path\n")
 out:write("-- here is one the client really has -- none of it is guessed.\n")
 out:write("--\n")
-out:write(("-- %d sheets, %d pieces of art, client build 12.0.7.68453.\n")
-	:format(#sheets, totalMembers))
+out:write(("-- %d sheets, %d pieces of art, client build %s.\n")
+	:format(#sheets, totalMembers, clientBuild))
 out:write("-- Regenerate per patch: see tools/gen_sheets.lua.\n\n")
 out:write("local _, ns = ...\n\n")
 out:write("-- { path, group, art count, width, height }\n")
