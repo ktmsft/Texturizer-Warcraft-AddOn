@@ -5,7 +5,7 @@
 -- UiTextureAtlasMember joined against the community listfile, so every path
 -- here is one the client really has -- none of it is guessed.
 --
--- 2445 sheets, 16651 pieces of art, client build 12.0.7.68453.
+-- 2446 sheets, 16651 pieces of art, client build 12.0.7.68974.
 -- Regenerate per patch: see tools/gen_sheets.lua.
 
 local _, ns = ...
@@ -1957,6 +1957,7 @@ ns.SHEETS = {
 	{ "Interface\\Shop\\CatalogShopUnavailableEmpty", "Shop", 1, 2048, 1024 },
 	{ "Interface\\Shop\\CatalogShopUnavailableMurloc", "Shop", 1, 2048, 1024 },
 	{ "Interface\\Shop\\CatalogShopVirtualCurrencyMenuBackground", "Shop", 1, 2048, 1024 },
+	{ "Interface\\Shop\\CatalogShopWideCardBrutosaurComebackCN", "Shop", 1, 1024, 512 },
 	{ "Interface\\Shop\\CatalogShopWideCardBrutosaurComebackROW", "Shop", 1, 1024, 512 },
 	{ "Interface\\Shop\\CatalogShopWideCardKRTWRecurringSubs", "Shop", 1, 1024, 512 },
 	{ "Interface\\Shop\\CatalogShopWideCardMask", "Shop", 1, 532, 299 },
