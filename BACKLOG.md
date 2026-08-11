@@ -7,8 +7,9 @@ checked in a live client before committing to an approach.
 
 Dev-only. `tools/build.ps1` ships an explicit `$files` allowlist, so this never goes out.
 
-Opened August 2026 off the patch 12.1.0 API review. Current version 1.0.1, Interface
-`120007`, catalogue built for client `12.0.7.68453`.
+Opened August 2026 off the patch 12.1.0 API review. Current version 1.0.2, Interface
+`120007, 120100` (one build covering the live client and the 12.1 PTR), catalogue built for
+client `12.0.7.68453`.
 
 ---
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 — 10 August 2026
+
+- Updated for patch 12.1. Still loads on 12.0.7.
+- The licence file in the download is now the right one. Both earlier releases
+  shipped an MIT licence by mistake, which is not the licence this addon is
+  under.
+
 ## 1.0.1 — 22 July 2026
 
 - Test in UI: resizing the rendered object now **locks the crop's aspect ratio**,

@@ -24,7 +24,7 @@ $root = Split-Path -Parent $PSScriptRoot
 $dist = Join-Path $root 'dist'
 
 # --- version comes from the TOC, so there's one source of truth ---
-$toc = Get-Content (Join-Path $root 'Texturizer.toc')
+$toc = Get-Content (Join-Path $root 'Texturizer.toc') -Encoding UTF8
 $version = ($toc | Select-String '^## Version:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
 $interface = ($toc | Select-String '^## Interface:\s*(.+)$').Matches[0].Groups[1].Value.Trim()
 "Texturizer $version  (Interface $interface)"
@@ -36,6 +36,12 @@ $interface = ($toc | Select-String '^## Interface:\s*(.+)$').Matches[0].Groups[1
 # warning rather than an error on purpose: building an addon for the previous
 # patch is a legitimate thing to do, and the client updates on Blizzard's
 # schedule rather than yours.
+#
+# The TOC may declare SEVERAL versions -- one build covering the live client and
+# a PTR -- so the test is that the installed client is somewhere in the list,
+# not that it equals it. Setting a single future number here once made the live
+# client refuse to load a sibling addon outright.
+$declared = @($interface -split ',' | ForEach-Object { $_.Trim() })
 $clientRoot = $root
 1..4 | ForEach-Object { $clientRoot = Split-Path -Parent $clientRoot }
 $buildInfo = Join-Path $clientRoot '.build.info'
@@ -51,10 +57,10 @@ if (Test-Path $buildInfo) {
 		if ($build -match '^(\d+)\.(\d+)\.(\d+)') {
 			# 12.0.7.68453 -> 120007. Minor and patch get two digits each.
 			$expected = [int]$Matches[1] * 10000 + [int]$Matches[2] * 100 + [int]$Matches[3]
-			if ("$expected" -ne $interface) {
-				Write-Warning "TOC says Interface $interface but the installed client is $build (= $expected)."
+			if ($declared -notcontains "$expected") {
+				Write-Warning "TOC declares $interface but the installed client is $build (= $expected)."
 			} else {
-				"client: $build matches the TOC"
+				"client: $build is covered ($expected in $interface)"
 			}
 		}
 	}
@@ -81,14 +87,49 @@ if (-not $SkipTests) {
 	}
 }
 
+# --- guard: no byte-order mark on the .toc ---
+#
+# WoW reads the .toc line by line looking for "## Directive:" at the start of a
+# line. A UTF-8 BOM sits in front of the very first one, so "## Interface" is not
+# seen and the addon reports as out of date -- silently. Windows PowerShell's
+# Set-Content -Encoding utf8 writes a BOM, which is how it got into this addon's
+# dev loader and hid there for two releases. Checked here because the .toc is
+# copied byte for byte into the zip.
+$tocBytes = [System.IO.File]::ReadAllBytes((Join-Path $root 'Texturizer.toc'))
+if ($tocBytes.Length -ge 3 -and $tocBytes[0] -eq 0xEF -and $tocBytes[1] -eq 0xBB -and $tocBytes[2] -eq 0xBF) {
+	throw "Texturizer.toc starts with a UTF-8 BOM - WoW will not read '## Interface'. Rewrite it with UTF8Encoding(`$false)."
+}
+"toc:   no BOM"
+
+# --- guard: the licence that ships must be the one the TOC claims ---
+#
+# 1.0.0 and 1.0.1 shipped LICENSE.txt, which is the MIT text, while the TOC said
+# All Rights Reserved -- so the published builds gave away rights the TOC
+# reserved. The relicense added LICENSE beside it and never removed the old file,
+# and this list still named the old one. A licence grant cannot be withdrawn from
+# anyone who already has it, so the only fix is never shipping the wrong one
+# again. Hence a guard rather than a comment.
+$licenseTag = ($toc | Select-String '^## X-License:\s*(.+)$')
+if ($licenseTag) {
+	$claimed = $licenseTag.Matches[0].Groups[1].Value.Trim()
+	$licenseText = Get-Content (Join-Path $root 'LICENSE') -Encoding UTF8 -Raw
+	if ($claimed -match 'All Rights Reserved' -and $licenseText -match 'MIT License') {
+		throw "LICENSE is the MIT text but the TOC claims '$claimed'."
+	}
+	"lic:   LICENSE agrees with '$claimed'"
+}
+if (Test-Path (Join-Path $root 'LICENSE.txt')) {
+	throw "LICENSE.txt is still present - it is the stale MIT text. Delete it; LICENSE is the one that ships."
+}
+
 # --- what ships ---
 #
 # USAGE.md (not README.md) is the user-facing guide -- README.md is the technical
 # landing page for the GitHub repo and DESIGN.md the design rationale, both
-# development docs that don't belong in a player's AddOns folder. CHANGELOG.md is
-# optional. Everything else is required, and a missing file is a build failure
-# rather than a quiet omission.
-$files = @('Texturizer.toc', 'Sheets.lua', 'Texturizer.lua', 'USAGE.md', 'LICENSE.txt')
+# development docs that don't belong in a player's AddOns folder. BACKLOG.md is
+# dev-only too. CHANGELOG.md is optional. Everything else is required, and a
+# missing file is a build failure rather than a quiet omission.
+$files = @('Texturizer.toc', 'Sheets.lua', 'Texturizer.lua', 'USAGE.md', 'LICENSE')
 $optional = @('CHANGELOG.md')
 foreach ($f in $optional) {
 	if (Test-Path (Join-Path $root $f)) { $files += $f }
