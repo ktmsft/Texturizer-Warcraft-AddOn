@@ -14,7 +14,8 @@
 --
 -- Run: luajit tools/check_order.lua
 --
--- Sheets.lua isn't checked: it's generated data with no functions in it.
+-- Sheets.lua and Atlases.lua aren't checked: both are generated data with no
+-- functions in them.
 
 local FILES = { "Texturizer.lua" }
 local root = (arg[0]:match("^(.*[/\\])") or "") .. ".."

@@ -18,6 +18,10 @@ local ADDON, ns = ...
 -- Browse is the way in for most people: the sheet list is generated offline (see
 -- tools/gen_sheets.lua) because nothing in the API can enumerate the client's
 -- art. Typing a path, a file ID or an atlas name still works.
+--
+-- Since 12.1 the atlas *names* ship too, so the art on a sheet can be searched
+-- and clicked directly instead of being guessed at through a grid. The grid is
+-- still what you fall back to for the art Blizzard never named.
 --------------------------------------------------------------------------------
 
 local DEFAULT_PATH = "Interface\\Minimap\\ObjectIcons"
@@ -32,11 +36,25 @@ local PREVIEW = 96
 
 -- The browse list is a panel down the side rather than something covering the
 -- sheet, so it can stay open while you work through it. It runs the full height
--- of the window: 14 padding + filter 20 + 6 + count 12 + 6 leaves 662, and 36
--- rows of 18 is 648.
+-- of the window: 14 padding + filter 20 + 3 + the 18px mode row + 6 leaves 643,
+-- and 35 rows of 18 is 630. The Sheets/Art toggle cost the row the old layout
+-- had spare -- it ran to within a pixel of the bottom edge, which was already
+-- one row too many.
 local PANEL_W = 360
-local ROWS, ROW_H = 36, 18
+local ROWS, ROW_H = 35, 18
 local RECENT_MAX = 12
+
+-- Art mode outlines every atlas in view. A busy sheet has 499 of them and each
+-- outline is four textures, so drawing them all is the same mistake as one frame
+-- per grid cell. What's over the cap stays pickable and stays hidden; zooming in
+-- brings it into range, which is the only zoom it would be distinguishable at
+-- anyway.
+local MAX_ART_OUTLINES = 96
+
+-- Filtering art can match most of 17,000 names -- "a" matches nearly all of
+-- them. The list is capped rather than left to build a 17,000-entry table on
+-- every keystroke, and says so instead of quietly showing a prefix.
+local MAX_ART_RESULTS = 1500
 
 -- Grid lines stop being useful long before 64x64, where they'd sit six pixels
 -- apart and you'd be reading a mesh instead of the art.
@@ -247,17 +265,47 @@ end
 -- API can list what art the client has, so the list is joined offline out of
 -- Blizzard's own atlas tables and shipped. If it's missing the addon still works
 -- — you just have to know the path you want, which was the status quo.
+--
+-- A row is { path, group, art count, width, height, fileID, label if unnamed }.
+--
+-- The path is empty for a sheet the community listfile has no name for. Those
+-- used to be dropped by the generator; they're kept now, because SetTexture
+-- takes a FileDataID perfectly well and a missing name is a labelling problem
+-- rather than an existence one. From 12.1 Blizzard stopped publishing new
+-- interface texture filenames, so it is the case that grows.
 --------------------------------------------------------------------------------
 
--- Lowercased once. The filter runs over all ~2400 sheets on every keystroke,
--- which is nothing, but lowering 2400 strings each time would not be.
-local searchIndex, dimsIndex
+-- What identifies a sheet everywhere else — to Load, in pins, in recents. An
+-- unnamed sheet is its own file ID, which ResolveInput reads straight back as
+-- one, so nothing downstream needs a second kind of address.
+local function SheetKey(sheet)
+	local path = sheet[1]
+	if path ~= "" then return path end
+	return tostring(sheet[6])
+end
+
+-- What it's called on screen. "Interface\" starts every path and helps nobody
+-- read a list. An unnamed sheet is labelled from the art on it — "the sheet
+-- holding housing-multiselect-fx" says far more than a nine-digit number.
+local function SheetLabel(sheet)
+	local path = sheet[1]
+	if path ~= "" then return (path:gsub("^Interface\\", "")) end
+	return ("#%d  %s"):format(sheet[6], sheet[7] or "unnamed")
+end
+
+-- Lowercased once. The filter runs over all ~2500 sheets on every keystroke,
+-- which is nothing, but lowering 2500 strings each time would not be.
+local searchIndex, keyIndex, idIndex
 local function BuildIndexes()
 	if searchIndex then return end
-	searchIndex, dimsIndex = {}, {}
+	searchIndex, keyIndex, idIndex = {}, {}, {}
 	for i, sheet in ipairs(ns.SHEETS or {}) do
-		searchIndex[i] = sheet[1]:lower()
-		dimsIndex[sheet[1]:lower()] = sheet
+		-- An unnamed sheet is searched by its label, since that's the only thing
+		-- about it anyone could think to type.
+		local text = sheet[1] ~= "" and sheet[1] or (sheet[7] or "")
+		searchIndex[i] = text:lower()
+		keyIndex[SheetKey(sheet):lower()] = sheet
+		idIndex[sheet[6]] = sheet
 	end
 end
 
@@ -266,47 +314,109 @@ local function SheetIndex()
 	return searchIndex
 end
 
--- The generated list's row for a path, if it has one.
-local function SheetRow(path)
-	if type(path) ~= "string" then return nil end
+-- The generated list's row for a path or a file ID, in either spelling. Taking
+-- the number as well as the string is what lets a sheet loaded by ID know its
+-- own size and its own art, which before this it never did.
+local function SheetRow(source)
+	if source == nil then return nil end
 	BuildIndexes()
-	return dimsIndex[path:lower()]
+	if type(source) == "number" then return idIndex[source] end
+	if type(source) ~= "string" then return nil end
+	return keyIndex[source:lower()]
 end
 
 -- The generated list carries each sheet's real pixel size, which is the only
 -- way to know it for a plain path — the API won't tell you.
-local function SheetDims(path)
-	local sheet = SheetRow(path)
+local function SheetDims(source)
+	local sheet = SheetRow(source)
 	if sheet then return sheet[4], sheet[5] end
 end
 
-local function IsFavorite(path)
-	for _, pinned in ipairs(TexturizerDB.favorites) do
-		if pinned == path then return true end
+-- The FileDataID of whatever is loaded, which is the key Atlases.lua uses.
+local function SheetID(source)
+	local id = tonumber(source)
+	if id then return id end
+	local sheet = SheetRow(source)
+	return sheet and sheet[6]
+end
+
+--------------------------------------------------------------------------------
+-- The art on a sheet
+--
+-- Atlases.lua holds the name of every piece of art, keyed by the sheet it sits
+-- on and joined into one string per sheet. Names only: C_Texture.GetAtlasInfo
+-- hands back the rectangle at runtime, so shipping coordinates would be bigger,
+-- no more accurate, and wrong the moment Blizzard re-packs a sheet.
+--
+-- One string per sheet rather than 17,000 table entries is also what makes the
+-- filter affordable: matching a needle is 2,500 find() calls over big strings
+-- instead of 17,000 over small ones, and the split only happens for the handful
+-- of sheets that actually matched.
+--------------------------------------------------------------------------------
+
+local splitCache = {}
+local function AtlasNames(fileID)
+	if not fileID then return nil end
+	local cached = splitCache[fileID]
+	if cached ~= nil then return cached or nil end
+	local blob = ns.ATLASES and ns.ATLASES[fileID]
+	if not blob then splitCache[fileID] = false; return nil end
+	local list = {}
+	-- '|' is the separator the generator joins on, and it asserts that no atlas
+	-- name contains one — so this needs no escaping and can't split a name.
+	for name in blob:gmatch("[^|]+") do list[#list + 1] = name end
+	splitCache[fileID] = list
+	return list
+end
+
+-- Built on the first art search and kept. It's around half a megabyte of
+-- lowercased strings, which is worth paying once for a search that reaches all
+-- 17,000 pieces of art — and not at all if you never search art.
+local artIndex
+local function ArtIndex()
+	if artIndex then return artIndex end
+	artIndex = {}
+	for i, sheet in ipairs(ns.SHEETS or {}) do
+		local blob = ns.ATLASES and ns.ATLASES[sheet[6]]
+		artIndex[i] = blob and blob:lower() or ""
+	end
+	return artIndex
+end
+
+-- Sheets and art keep separate pins and separate histories. They're both just
+-- strings, so one list would work and would then quietly mix atlas names into
+-- the sheet list, where loading one shows a sheet whose row isn't in it.
+local function FavoriteList(art)
+	return art and TexturizerDB.artFavorites or TexturizerDB.favorites
+end
+
+local function IsFavorite(key, art)
+	for _, pinned in ipairs(FavoriteList(art)) do
+		if pinned == key then return true end
 	end
 	return false
 end
 
 -- Kept sorted rather than in the order they were pinned, so the block at the
 -- top of the list doesn't reshuffle itself every time you add one.
-local function ToggleFavorite(path)
-	local favorites = TexturizerDB.favorites
+local function ToggleFavorite(key, art)
+	local favorites = FavoriteList(art)
 	for i, pinned in ipairs(favorites) do
-		if pinned == path then table.remove(favorites, i); return false end
+		if pinned == key then table.remove(favorites, i); return false end
 	end
-	table.insert(favorites, path)
+	table.insert(favorites, key)
 	table.sort(favorites)
 	return true
 end
 
 -- Most recently loaded first, no duplicates. Whatever you typed counts, even if
 -- it turned out to be a typo — it's a history, not a recommendation.
-local function PushRecent(path)
-	local recent = TexturizerDB.recent
+local function PushRecent(key, art)
+	local recent = art and TexturizerDB.artRecent or TexturizerDB.recent
 	for i = #recent, 1, -1 do
-		if recent[i] == path then table.remove(recent, i) end
+		if recent[i] == key then table.remove(recent, i) end
 	end
-	table.insert(recent, 1, path)
+	table.insert(recent, 1, key)
 	for i = #recent, RECENT_MAX + 1, -1 do recent[i] = nil end
 end
 
@@ -507,9 +617,37 @@ local function Build()
 
 	-- The row reads as a sentence -- "split into [40] x [40] cells" -- so the
 	-- numbers are obviously the grid the sheet is diced into, not some setting.
+	-- Narrow, because the pick toggle now owns the right end of the row; it also
+	-- carries art mode's "96 of 499 shown" note, which is why it truncates
+	-- rather than wraps.
 	frame.gridHint = frame:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
 	frame.gridHint:SetPoint("LEFT", frame.gridSet, "RIGHT", 10, 0)
-	frame.gridHint:SetText("cells — click one, or drag a box")
+	frame.gridHint:SetWidth(84)
+	frame.gridHint:SetJustifyH("LEFT")
+	frame.gridHint:SetWordWrap(false)
+	frame.gridHint:SetText("cells — click or drag")
+
+	-- Grid or art. The grid exists because nothing told us where the art was;
+	-- now that the atlas names ship, the sheet can say where its own art is and
+	-- you click the real thing. The grid stays for everything Blizzard never
+	-- named, which on a busy sheet is still plenty.
+	--
+	-- At the right end of the row rather than beside Set: it isn't part of the
+	-- "split into N x N cells" sentence, and sitting inside it made the row say
+	-- something it doesn't mean. gridHint's fixed width is what holds it there.
+	frame.pickToggle = MakeButton("Pick: grid", 84, function()
+		frame:SetPickMode(frame.state.pick == "art" and "grid" or "art")
+	end)
+	frame.pickToggle:SetPoint("LEFT", frame.gridHint, "RIGHT", 6, 0)
+	frame.pickToggle:SetScript("OnEnter", function(self)
+		GameTooltip:SetOwner(self, "ANCHOR_TOP")
+		GameTooltip:SetText("Grid dices the sheet into cells you click. Art outlines "
+			.. "the pieces Blizzard named on this sheet and lets you click those "
+			.. "directly, which gives you a SetAtlas call instead of coordinates.",
+			nil, nil, nil, nil, true)
+		GameTooltip:Show()
+	end)
+	frame.pickToggle:SetScript("OnLeave", GameTooltip_Hide)
 
 	----------------------------------------------------------------------------
 	-- The sheet
@@ -573,6 +711,13 @@ local function Build()
 	frame.atlasBox = CreateOutline(frame.sheet, "OVERLAY", 1, 0.3, 0.7, 1, 0.9, 1)
 	frame.hover = CreateOutline(frame.sheet, "OVERLAY", 2, 1, 0.82, 0, 0.9, 1)
 	frame.selection = CreateOutline(frame.sheet, "OVERLAY", 3, 0.2, 1, 0.3, 1, 2)
+
+	-- Art mode's outlines, grown on demand up to MAX_ART_OUTLINES and then
+	-- reused. Built lazily rather than up front because most sessions never turn
+	-- art mode on, and 96 outlines is 384 textures to create for nothing. Dimmer
+	-- and a layer below the others: there are a lot of them at once, and they're
+	-- the backdrop you pick from rather than the thing you picked.
+	frame.artOutlines = {}
 
 	-- Draw the sheet at the file's own shape, fitted inside the square area on
 	-- whichever axis is longer. Blizzard's sheets are routinely 2:1 or 1:4, and
@@ -674,6 +819,29 @@ local function Build()
 		PlaceRect(outline, col / cols, row / rows, spanC / cols, spanR / rows)
 	end
 
+	-- The current sheet's art, and how much of it the last draw could show.
+	-- Deliberately locals rather than fields on the frame: the test harness
+	-- fabricates a no-op function for any unset field, so `self.rects` would
+	-- read back as truthy after being cleared and send the hit test into a
+	-- function. A local is nil when it's nil.
+	local artRects, artDrawn, artInView
+
+	-- Which piece of art is under the cursor, in art mode. Smallest wins:
+	-- Blizzard's sheets routinely sit a small icon inside a larger frame or a
+	-- full-sheet background, and the small one on top is always what's being
+	-- aimed at. artRects is sorted largest first, so counting back finds it.
+	local function ArtUnderCursor()
+		if not artRects then return nil end
+		local fx, fy = CursorOnTexture()
+		if not fx then return nil end
+		for i = #artRects, 1, -1 do
+			local rect = artRects[i]
+			if fx >= rect.l and fx < rect.r and fy >= rect.t and fy < rect.b then
+				return rect
+			end
+		end
+	end
+
 	-- The rectangle two cells bound, in either direction. Dragging up-left has
 	-- to mean the same thing as dragging down-right.
 	local function RangeRect(from, to)
@@ -689,7 +857,7 @@ local function Build()
 	-- moving between cells of one frame, which OnEnter never fires for. Only the
 	-- transitions do any work; the rest of the time this is a couple of
 	-- subtractions per frame.
-	local hovered, dragFrom, panFrom
+	local hovered, hoveredArt, dragFrom, panFrom
 	frame.sheet:SetScript("OnUpdate", function()
 		-- Panning first: while the right button is down nothing else matters,
 		-- and this deliberately calls UpdateView rather than Refresh — redoing
@@ -702,6 +870,23 @@ local function Build()
 				frame.state.panY = panFrom.panY - (relY - panFrom.relY) * span
 				frame:UpdateView()
 			end
+			return
+		end
+
+		-- Art mode hit-tests the atlas rectangles instead of the grid. Same
+		-- shape of work as below — only the transitions do anything — over a few
+		-- hundred rectangles rather than one division.
+		if frame.state.pick == "art" and artRects then
+			local rect = ArtUnderCursor()
+			if rect == hoveredArt then return end
+			hoveredArt = rect
+			if not rect then
+				frame.hover:Hide()
+				frame.hoverLabel:SetText("")
+				return
+			end
+			PlaceRect(frame.hover, rect.l, rect.t, rect.r - rect.l, rect.b - rect.t)
+			frame.hoverLabel:SetText(rect.name)
 			return
 		end
 
@@ -731,7 +916,7 @@ local function Build()
 	end)
 
 	frame.sheet:SetScript("OnLeave", function()
-		hovered = nil
+		hovered, hoveredArt = nil, nil
 		frame.hover:Hide()
 		frame.hoverLabel:SetText("")
 	end)
@@ -755,6 +940,12 @@ local function Build()
 	frame.sheet:SetScript("OnMouseUp", function(_, button)
 		if button == "RightButton" then
 			panFrom = nil
+		elseif frame.state.pick == "art" and artRects then
+			-- One atlas is one whole answer, so there's no range to drag out
+			-- here and a click is the entire gesture.
+			local rect = ArtUnderCursor()
+			if rect then frame:PickAtlas(rect.name) end
+			dragFrom = nil
 		else
 			local to = CellUnderCursor()
 			if dragFrom and to then frame:SelectRange(dragFrom, to) end
@@ -791,6 +982,70 @@ local function Build()
 		state.index, state.spanCols, state.spanRows = at, spanC, spanR
 		state.dx, state.dy, state.pad = 0, 0, 0
 		state.mode = "cell"
+		self:Refresh()
+	end
+
+	-- Clicking art on the sheet is loading its atlas by name, minus the part
+	-- where Load refits the view. You pick your way around one sheet, usually
+	-- zoomed in on a corner of it, and being thrown back to a fitted view on
+	-- every click would make that unusable.
+	function frame:PickAtlas(name)
+		local res = ResolveInput(name)
+		if res.kind ~= "atlas" then return end
+		self.state.path, self.res, self.state.mode = name, res, "atlas"
+		PushRecent(name, true)
+		self:Refresh()
+	end
+
+	-- The rectangles for one sheet's art, asked of the client rather than
+	-- shipped. Cached per file: a 499-atlas sheet is 499 GetAtlasInfo calls, and
+	-- picking your way across it would otherwise redo them on every click.
+	local rectCache = {}
+	function frame:BuildRects(fileID)
+		if not fileID then artRects = nil; return end
+
+		local cached = rectCache[fileID]
+		if cached ~= nil then artRects = cached or nil; return end
+
+		local list = AtlasNames(fileID)
+		if not list then rectCache[fileID] = false; artRects = nil; return end
+
+		local rects = {}
+		for _, name in ipairs(list) do
+			-- A name in the catalogue the client doesn't know is possible (the
+			-- data is a patch old the moment Blizzard ships a hotfix), and is
+			-- simply one fewer rectangle rather than an error.
+			local info = C_Texture.GetAtlasInfo(name)
+			if info then
+				rects[#rects + 1] = {
+					name = name,
+					l = info.leftTexCoord or 0, r = info.rightTexCoord or 1,
+					t = info.topTexCoord or 0, b = info.bottomTexCoord or 1,
+				}
+			end
+		end
+		-- Largest first, so the hit test can count back and find the smallest
+		-- rectangle covering the cursor without sorting anything per frame.
+		table.sort(rects, function(a, b)
+			local areaA, areaB = (a.r - a.l) * (a.b - a.t), (b.r - b.l) * (b.b - b.t)
+			if areaA ~= areaB then return areaA > areaB end
+			return a.name < b.name -- stable, so the same click always picks the same art
+		end)
+
+		if #rects == 0 then rects = false end
+		rectCache[fileID] = rects
+		artRects = rects or nil
+	end
+
+	function frame:SetPickMode(mode)
+		local state = self.state
+		state.pick = (mode == "art") and "art" or "grid"
+		-- Going back to the grid means you want to crop this sheet yourself, so
+		-- the snippet has to stop being the SetAtlas call for whatever was
+		-- picked last -- a green cell box over a snippet naming a different
+		-- rectangle is the one reading of the window that can't be true.
+		if state.pick == "grid" and state.mode == "atlas" then state.mode = "cell" end
+		hoveredArt = nil
 		self:Refresh()
 	end
 
@@ -851,7 +1106,7 @@ local function Build()
 			frame:Load(text)
 		else
 			local first = picker.results and picker.results[1]
-			if first then frame:Load(first.path) end
+			if first then frame:Load(first.key) end
 		end
 	end)
 	-- Says what the one box does, since it does two things now.
@@ -864,14 +1119,60 @@ local function Build()
 	picker.filter:SetScript("OnLeave", GameTooltip_Hide)
 
 	picker.count = picker:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
-	picker.count:SetPoint("TOPLEFT", picker.filter, "BOTTOMLEFT", -4, -5)
+	picker.count:SetPoint("TOPLEFT", picker.filter, "BOTTOMLEFT", -4, -6)
+	-- Stops short of the toggle: the two buttons end at x196 and a count running
+	-- under them reads as a rendering fault rather than a long number.
+	picker.count:SetWidth(PANEL_W - 190)
+	picker.count:SetJustifyH("LEFT")
+	picker.count:SetWordWrap(false)
+
+	-- Sheets or art. The same filter box drives both, so the toggle is next to
+	-- the count rather than being a third thing to find: type "housing", flip,
+	-- and you're looking at the pieces instead of the files they live on.
+	--
+	-- Two lists rather than one merged one. 17,000 pieces of art would bury
+	-- 2,500 sheets completely, and "which file is this on" and "what art exists"
+	-- are different questions asked at different points in the same job.
+	local MODES = { { "sheets", "Sheets" }, { "art", "Art" } }
+	picker.modeButtons = {}
+	for i = #MODES, 1, -1 do
+		local key, label = MODES[i][1], MODES[i][2]
+		local b = CreateFrame("Button", nil, picker, "UIPanelButtonTemplate")
+		b:SetSize(58, 18)
+		b:SetText(label)
+		if i == #MODES then
+			b:SetPoint("TOPRIGHT", picker.filter, "BOTTOMRIGHT", 4, -4)
+		else
+			b:SetPoint("RIGHT", picker.modeButtons[i + 1], "LEFT", -4, 0)
+		end
+		b:SetScript("OnClick", function() picker:SetMode(key) end)
+		picker.modeButtons[i] = b
+	end
+
+	-- Art needs Atlases.lua. Without it the sheet list still works, so say the
+	-- toggle is unavailable rather than letting it open an empty list that
+	-- reads as a broken addon.
+	if not ns.ATLASES then picker.modeButtons[2]:Disable() end
+
+	function picker:SetMode(mode)
+		if not ns.ATLASES then mode = "sheets" end
+		self.mode = (mode == "art") and "art" or "sheets"
+		TexturizerDB.browseMode = self.mode
+		for i, def in ipairs(MODES) do
+			if def[1] == self.mode then self.modeButtons[i]:LockHighlight()
+			else self.modeButtons[i]:UnlockHighlight() end
+		end
+		self:Rebuild()
+	end
 
 	picker.rows = {}
 	for i = 1, ROWS do
 		local row = CreateFrame("Button", nil, picker)
 		row:SetSize(PANEL_W - 28, ROW_H)
 		if i == 1 then
-			row:SetPoint("TOPLEFT", picker.count, "BOTTOMLEFT", 0, -6)
+			-- Off the filter rather than the count, because the mode buttons
+			-- make that row taller than the text in it.
+			row:SetPoint("TOPLEFT", picker.filter, "BOTTOMLEFT", -4, -28)
 		else
 			row:SetPoint("TOPLEFT", picker.rows[i - 1], "BOTTOMLEFT", 0, 0)
 		end
@@ -900,8 +1201,9 @@ local function Build()
 		row.star.tex:SetAllPoints()
 		row.star.tex:SetTexture("Interface\\Common\\FavoritesIcon")
 		row.star:SetScript("OnClick", function()
-			if not row.path then return end
-			ToggleFavorite(row.path)
+			local key = rawget(row, "key")
+			if not key then return end
+			ToggleFavorite(key, rawget(row, "art"))
 			picker:Rebuild()
 		end)
 
@@ -919,7 +1221,8 @@ local function Build()
 		-- Deliberately does not close the panel. Picking is not a commitment,
 		-- it's a look, and you usually want the next one straight after.
 		row:SetScript("OnClick", function(self)
-			if self.path then frame:Load(self.path) end
+			local key = rawget(self, "key")
+			if key then frame:Load(key) end
 		end)
 
 		-- Hovering a row previews its sheet. On the row itself, not the star, so
@@ -957,16 +1260,32 @@ local function Build()
 		-- rawget throughout: an empty row clears these to nil, and the test
 		-- harness fabricates a no-op function for any absent field, so a plain
 		-- read would slip a function past the guard. Real frames just return nil.
-		local path = rawget(row, "path")
-		if not path then self.preview:Hide(); return end
+		local key = rawget(row, "key")
+		if not key then self.preview:Hide(); return end
 		local pv = self.preview
-		pv.tex:SetTexture(path)
+
+		-- An art row previews the piece itself, not the sheet it came off. That
+		-- is the whole reason for browsing art: seeing "housing-decor-frame"
+		-- spelt out tells you nothing, seeing it does.
+		if rawget(row, "art") then
+			pv.tex:SetTexCoord(0, 1, 0, 1) -- SetAtlas sets its own; undo a stale one
+			pv.tex:SetAtlas(key)
+		else
+			pv.tex:SetTexCoord(0, 1, 0, 1)
+			pv.tex:SetTexture(rawget(row, "source") or key)
+		end
 
 		local box = HOVER_SIZE - 8
 		local w, h, dw, dh = rawget(row, "w"), rawget(row, "h"), box, box
 		if w and h and w > 0 and h > 0 then
 			if w >= h then dh = math.max(1, math.floor(box * h / w + 0.5))
 			else dw = math.max(1, math.floor(box * w / h + 0.5)) end
+		end
+		-- A 32x32 icon blown up to fill a 182px box is a mush of four texels.
+		-- Art is shown at its own size unless it's too big for the box, which
+		-- also makes the size differences between pieces visible.
+		if rawget(row, "art") and w and h and w < box and h < box then
+			dw, dh = w, h
 		end
 		pv.tex:SetSize(dw, dh)
 
@@ -990,77 +1309,151 @@ local function Build()
 	function picker:Rebuild()
 		local needle = (self.filter:GetText() or ""):lower():match("^%s*(.-)%s*$")
 		-- Rebuilding on every keystroke would otherwise leave you scrolled into
-		-- a list that no longer has that many rows.
-		local keepOffset = (needle == self.needle)
-		self.needle = needle
+		-- a list that no longer has that many rows. Switching mode counts as a
+		-- different list too, even when the filter didn't change.
+		local keepOffset = (needle == self.needle and self.mode == self.builtMode)
+		self.needle, self.builtMode = needle, self.mode
 
-		local results, seen = {}, {}
-		local sheets, index = ns.SHEETS or {}, SheetIndex()
+		if self.mode == "art" then self:RebuildArt(needle) else self:RebuildSheets(needle) end
 
-		-- Each path appears once. Without this a pinned or recently used sheet
-		-- shows up again further down, and the total stops meaning anything.
-		local function add(path, kind, sheet)
-			if seen[path] then return end
-			seen[path] = true
-			sheet = sheet or SheetRow(path)
-			results[#results + 1] = { path = path, kind = kind,
-				count = sheet and sheet[3], w = sheet and sheet[4], h = sheet and sheet[5] }
-		end
-
-		-- Pinned first — that's what pinning is for — and they stay pinned to the
-		-- top of a filtered list too, as long as they match it.
-		for _, path in ipairs(TexturizerDB.favorites) do
-			if needle == "" or path:lower():find(needle, 1, true) then add(path, "pinned") end
-		end
-
-		-- With no filter typed, what you've used recently is far more likely to
-		-- be what you want than the alphabetical top of 2400 sheets.
-		if needle == "" then
-			for _, path in ipairs(TexturizerDB.recent) do add(path, "recent") end
-		end
-
-		for i = 1, #sheets do
-			if needle == "" or index[i]:find(needle, 1, true) then
-				add(sheets[i][1], "sheet", sheets[i])
-			end
-		end
-
-		self.results = results
 		if not keepOffset then self.offset = 0 end
 		self:SetOffset(self.offset)
 	end
 
+	function picker:RebuildSheets(needle)
+		local results, seen = {}, {}
+		local sheets, index = ns.SHEETS or {}, SheetIndex()
+
+		-- Each sheet appears once. Without this a pinned or recently used sheet
+		-- shows up again further down, and the total stops meaning anything.
+		local function add(key, kind, sheet)
+			if seen[key] then return end
+			seen[key] = true
+			sheet = sheet or SheetRow(key)
+			results[#results + 1] = {
+				key = key, kind = kind,
+				-- A typed path has no row in the generated list, so it is its
+				-- own label and knows nothing else about itself.
+				label = sheet and SheetLabel(sheet) or (key:gsub("^Interface\\", "")),
+				source = sheet and sheet[1] ~= "" and sheet[1] or (sheet and sheet[6]) or key,
+				count = sheet and sheet[3], w = sheet and sheet[4], h = sheet and sheet[5],
+				id = sheet and sheet[6],
+			}
+		end
+
+		-- Pinned first — that's what pinning is for — and they stay pinned to the
+		-- top of a filtered list too, as long as they match it.
+		for _, key in ipairs(TexturizerDB.favorites) do
+			if needle == "" or key:lower():find(needle, 1, true) then add(key, "pinned") end
+		end
+
+		-- With no filter typed, what you've used recently is far more likely to
+		-- be what you want than the alphabetical top of 2500 sheets.
+		if needle == "" then
+			for _, key in ipairs(TexturizerDB.recent) do add(key, "recent") end
+		end
+
+		for i = 1, #sheets do
+			if needle == "" or index[i]:find(needle, 1, true) then
+				add(SheetKey(sheets[i]), "sheet", sheets[i])
+			end
+		end
+
+		self.results, self.truncated = results, false
+	end
+
+	-- The same list over the art rather than the files. The sheet-level blobs do
+	-- the rejecting: a needle that isn't on a sheet at all skips its names
+	-- without ever splitting them, which is what keeps 17,000 names filterable
+	-- on every keystroke.
+	function picker:RebuildArt(needle)
+		local results, seen = {}, {}
+		local sheets, index = ns.SHEETS or {}, ArtIndex()
+		local truncated = false
+
+		-- No size carried: a piece of art's own pixel size comes from
+		-- GetAtlasInfo, and asking for 17,000 of them to fill in a column that
+		-- shows 35 would be the expensive way to learn nothing.
+		local function add(name, kind)
+			if seen[name] then return end
+			if #results >= MAX_ART_RESULTS then truncated = true; return end
+			seen[name] = true
+			results[#results + 1] = { key = name, kind = kind, label = name, art = true }
+		end
+
+		for _, name in ipairs(TexturizerDB.artFavorites) do
+			if needle == "" or name:lower():find(needle, 1, true) then add(name, "pinned") end
+		end
+
+		if needle == "" then
+			for _, name in ipairs(TexturizerDB.artRecent) do add(name, "recent") end
+		end
+
+		for i = 1, #sheets do
+			if needle == "" or index[i]:find(needle, 1, true) then
+				local list = AtlasNames(sheets[i][6])
+				if list then
+					for _, name in ipairs(list) do
+						if needle == "" or name:lower():find(needle, 1, true) then
+							add(name, "art", sheets[i])
+						end
+					end
+				end
+			end
+			if truncated then break end
+		end
+
+		self.results, self.truncated = results, truncated
+	end
+
 	function picker:Update()
 		local results = self.results or {}
+		local art = self.mode == "art"
 		for i, row in ipairs(self.rows) do
 			local entry = results[i + self.offset]
-			row.path = entry and entry.path or nil
+			row.key = entry and entry.key or nil
+			row.art = entry and entry.art or nil
+			row.source = entry and entry.source or nil
+			-- Art rows get a wider label: an atlas name runs to 77 characters
+			-- and the detail beside it is only "204x204", where a sheet row has
+			-- to leave room for "499 art   2048x2048".
+			row.label:SetWidth(art and (PANEL_W - 128) or (PANEL_W - 178))
 			-- Carried for the hover preview's aspect; nil for a typed path with no
 			-- row in the generated list, which the preview then shows square.
 			row.w, row.h = entry and entry.w, entry and entry.h
 			if entry then
-				-- Every path starts "Interface\", which helps nobody read a list.
-				local short = entry.path:gsub("^Interface\\", "")
 				if entry.kind == "pinned" then
-					row.label:SetText("|cff66ccff" .. short .. "|r")
+					row.label:SetText("|cff66ccff" .. entry.label .. "|r")
 				elseif entry.kind == "recent" then
-					row.label:SetText("|cffffd100" .. short .. "|r")
+					row.label:SetText("|cffffd100" .. entry.label .. "|r")
 				else
-					row.label:SetText(short)
+					row.label:SetText(entry.label)
 				end
 
-				-- Anything typed by hand rather than picked has no row in the
-				-- generated list, so there's nothing to say about its size.
-				if entry.count then
+				if entry.art then
+					-- A piece of art's real pixel size, asked for only for the
+					-- rows on screen. The preview reads these back too, which is
+					-- why they're written onto the row.
+					local info = C_Texture.GetAtlasInfo(entry.key)
+					row.w, row.h = info and info.width, info and info.height
+					row.detail:SetText(info and ("%dx%d"):format(info.width or 0, info.height or 0)
+						or "|cffff7f7fnot in this client|r")
+				elseif entry.count then
 					row.detail:SetText(("%d art   %dx%d"):format(entry.count, entry.w, entry.h))
 				else
+					-- Anything typed by hand rather than picked has no row in
+					-- the generated list, so there's nothing to say about it.
 					row.detail:SetText(entry.kind == "sheet" and "" or entry.kind)
 				end
 
-				local pinned = IsFavorite(entry.path)
+				local pinned = IsFavorite(entry.key, entry.art)
 				row.star.tex:SetDesaturated(not pinned)
 				row.star.tex:SetAlpha(pinned and 1 or 0.3)
-				row.current:SetShown(entry.path == frame.state.path)
+				-- "You are here" follows the sheet, not the string: picking art
+				-- off a sheet makes state.path an atlas name, and the row for
+				-- the sheet you're still looking at should stay marked.
+				row.current:SetShown(entry.key == frame.state.path
+					or (not entry.art and entry.id ~= nil and entry.id == frame.fileID))
 				row:Show()
 			else
 				row:Hide()
@@ -1068,10 +1461,14 @@ local function Build()
 		end
 
 		local total = #results
+		local noun = art and "pieces" or "sheets"
 		if total == 0 then
 			self.count:SetText("|cffff7f7fnothing matches|r")
+		elseif self.truncated then
+			self.count:SetText(("%d-%d of %d+   —   narrow the filter"):format(
+				self.offset + 1, math.min(self.offset + ROWS, total), total))
 		elseif total <= ROWS then
-			self.count:SetText(("%d sheets"):format(total))
+			self.count:SetText(("%d %s"):format(total, noun))
 		else
 			self.count:SetText(("%d-%d of %d   —   scroll for more"):format(
 				self.offset + 1, math.min(self.offset + ROWS, total), total))
@@ -1082,7 +1479,7 @@ local function Build()
 	-- and losing the search you were working through is worse than the odd stale
 	-- one, which is a single Escape away.
 	picker:SetScript("OnShow", function(self)
-		self:Rebuild()
+		self:SetMode(TexturizerDB.browseMode) -- also rebuilds
 		self.filter:SetFocus()
 	end)
 	picker:SetScript("OnHide", function(self) self.filter:ClearFocus() end)
@@ -1094,8 +1491,16 @@ local function Build()
 			or "Browse sprite sheets")
 	end
 
+	-- Art mode needs Atlases.lua. Without it the grid still works on everything,
+	-- so the toggle goes dead rather than offering a mode with nothing in it.
+	if not ns.ATLASES then frame.pickToggle:Disable() end
+
 	if ns.SHEETS and #ns.SHEETS > 0 then
-		frame.browseHint:SetText(("%d sheets, filter as you type"):format(#ns.SHEETS))
+		if ns.ATLASES then
+			frame.browseHint:SetText(("%d sheets and the art on them"):format(#ns.SHEETS))
+		else
+			frame.browseHint:SetText(("%d sheets, filter as you type"):format(#ns.SHEETS))
+		end
 	else
 		-- Sheets.lua didn't load. Say so rather than opening an empty list that
 		-- looks like the addon is broken.
@@ -1324,12 +1729,24 @@ local function Build()
 	function frame:UpdateView()
 		local state, res = self.state, self.res
 		local vx, vy, span = ViewRect(state)
+		local art = state.pick == "art" and artRects
 
 		self.sheet.tex:SetTexCoord(vx, vx + span, vy, vy + span)
-		LayoutGridLines(state.cols, state.rows)
 
-		local _, _, spanC, spanR = CellSpan(state)
-		PlaceBox(self.selection, state.index, spanC, spanR)
+		-- In art mode the grid isn't what you're picking from, so a lattice over
+		-- the outlines is noise drawn on top of the answer. Same for the cell
+		-- selection: what's selected is an atlas, and atlasBox marks that.
+		if art then
+			for i = 1, MAX_GRID_LINES do
+				self.gridLines.v[i]:Hide()
+				self.gridLines.h[i]:Hide()
+			end
+			self.selection:Hide()
+		else
+			LayoutGridLines(state.cols, state.rows)
+			local _, _, spanC, spanR = CellSpan(state)
+			PlaceBox(self.selection, state.index, spanC, spanR)
+		end
 
 		-- Outline the named atlas where it sits on its sheet.
 		if res.kind == "atlas" then
@@ -1339,8 +1756,56 @@ local function Build()
 			self.atlasBox:Hide()
 		end
 
-		hovered = nil
+		-- Every piece of art in view, outlined up to the cap. Counted past it as
+		-- well as drawn up to it: what's left out stays clickable, and the hint
+		-- says how much of it there is rather than the sheet quietly looking
+		-- like it holds 96 things.
+		local drawn, inView = 0, 0
+		if art then
+			for _, rect in ipairs(artRects) do
+				if rect.r > vx and rect.l < vx + span
+					and rect.b > vy and rect.t < vy + span then
+					inView = inView + 1
+					if drawn < MAX_ART_OUTLINES then
+						drawn = drawn + 1
+						local outline = self.artOutlines[drawn]
+						if not outline then
+							outline = CreateOutline(self.sheet, "ARTWORK", 2,
+								0.3, 0.7, 1, 0.45, 1)
+							self.artOutlines[drawn] = outline
+						end
+						PlaceRect(outline, rect.l, rect.t,
+							rect.r - rect.l, rect.b - rect.t)
+					end
+				end
+			end
+		end
+		for i = drawn + 1, #self.artOutlines do self.artOutlines[i]:Hide() end
+
+		-- Only when it changes: this runs every frame while panning.
+		if drawn ~= artDrawn or inView ~= artInView then
+			artDrawn, artInView = drawn, inView
+			self:UpdateHint()
+		end
+
+		hovered, hoveredArt = nil, nil
 		self.hover:Hide()
+	end
+
+	-- What the grid row says under the controls. It's the one line that has to
+	-- explain two different ways of picking, so it changes with the mode rather
+	-- than describing a grid you aren't using.
+	function frame:UpdateHint()
+		if self.state.pick ~= "art" then
+			self.gridHint:SetText("cells — click or drag")
+		elseif not artRects then
+			self.gridHint:SetText("|cffff7f7fno named art|r")
+		elseif (artDrawn or 0) < (artInView or 0) then
+			self.gridHint:SetText(("|cffffd100%d of %d|r — zoom in")
+				:format(artDrawn, artInView))
+		else
+			self.gridHint:SetText(("%d pieces — click one"):format(artInView or 0))
+		end
 	end
 
 	function frame:ShowZoom()
@@ -1429,6 +1894,44 @@ local function Build()
 			end)
 			obj.grip:SetScript("OnMouseUp", function(self) self:SetScript("OnUpdate", nil) end)
 
+			-- 12.1 put radial masking on textures directly, so "does this work
+			-- as a sweep?" can be answered here instead of by leaving the tool
+			-- and writing a cooldown hack. A lot of what is worth lifting off
+			-- these sheets is rings, arcs and circular frames, and that is the
+			-- question they raise.
+			--
+			-- Built only when the client has the API, so on anything older the
+			-- slider simply isn't there rather than erroring on first drag.
+			-- Deliberately no template: OptionsSliderTemplate wants $parent-named
+			-- children, which means naming this frame globally to get a label.
+			if obj.tex.SetRadialProgressBarPercent then
+				local slider = CreateFrame("Slider", nil, obj)
+				slider:SetOrientation("HORIZONTAL")
+				slider:SetSize(140, 16)
+				slider:SetPoint("TOP", obj, "BOTTOM", 0, -10)
+				slider:SetMinMaxValues(0, 1)
+				slider:SetValueStep(0.01)
+				slider:SetObeyStepOnDrag(true)
+				slider:SetThumbTexture("Interface\\Buttons\\UI-SliderBar-Button-Horizontal")
+
+				slider.track = slider:CreateTexture(nil, "BACKGROUND")
+				slider.track:SetPoint("LEFT")
+				slider.track:SetPoint("RIGHT")
+				slider.track:SetHeight(4)
+				slider.track:SetColorTexture(0.2, 1, 0.3, 0.35)
+
+				slider.label = slider:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+				slider.label:SetPoint("TOP", slider, "BOTTOM", 0, -2)
+
+				slider:SetScript("OnValueChanged", function(self, value)
+					frame.state.radial = value
+					obj.tex:SetRadialProgressBarPercent(value)
+					self.label:SetText(("radial sweep %d%%"):format(
+						math.floor(value * 100 + 0.5)))
+				end)
+				obj.radial = slider
+			end
+
 			self.testObject = obj
 		end
 
@@ -1451,6 +1954,18 @@ local function Build()
 		local w, h = pw * fit, ph * fit
 		obj:SetSize(w, h)
 		obj.edge:SetRect(obj, 0, 0, w, h)
+
+		-- Re-applied on every show rather than left to the slider: SetTexture
+		-- and SetAtlas above both reset the mask, so a slider sitting at 40%
+		-- would otherwise be describing an object that isn't masked at all.
+		local radial = rawget(obj, "radial")
+		if radial then
+			local value = state.radial or 1
+			radial:SetValue(value)
+			obj.tex:SetRadialProgressBarPercent(value)
+			radial.label:SetText(("radial sweep %d%%"):format(math.floor(value * 100 + 0.5)))
+		end
+
 		obj:Show()
 	end
 
@@ -1460,7 +1975,10 @@ local function Build()
 		if text == "" then return end
 		self.state.path = text
 		self.res = ResolveInput(text)
-		PushRecent(text)
+		-- Sheets and art keep separate histories, so picking art doesn't push
+		-- atlas names into a list of sheets where loading one shows a sheet with
+		-- no row in it.
+		PushRecent(text, self.res.kind == "atlas")
 		-- A new sheet starts fitted. Carrying a zoomed-in corner across to a
 		-- different image lands you somewhere arbitrary with no way to tell.
 		self.state.zoom, self.state.panX, self.state.panY = 1, 0, 0
@@ -1488,6 +2006,19 @@ local function Build()
 		if not fileW then fileW, fileH = SheetDims(res.source) end
 		self.fileW, self.fileH = fileW, fileH
 		self:SetSheetAspect(fileW, fileH)
+
+		-- Which sheet this is, whatever it was addressed as. The browse list
+		-- marks its row from this, and art mode looks its art up by it.
+		self.fileID = SheetID(res.source)
+
+		-- Only in art mode: asking the client for a few hundred rectangles is
+		-- cheap once and pointless if nothing is going to draw them.
+		self:BuildRects(state.pick == "art" and self.fileID or nil)
+		self.pickToggle:SetText(state.pick == "art" and "Pick: art" or "Pick: grid")
+		-- Forces UpdateView to re-run the hint, which is otherwise only touched
+		-- when the counts move — and they don't when the sheet changes under a
+		-- view that happens to hold the same number of pieces.
+		artDrawn, artInView = nil, nil
 
 		self:UpdateView()
 
@@ -1588,10 +2119,18 @@ local defaults = {
 	scale = 1,
 	recent = {},
 	favorites = {},
+	-- Art keeps its own pins and history. They're both lists of strings, so one
+	-- pair would work and would then mix atlas names into the sheet list.
+	artRecent = {},
+	artFavorites = {},
 	browseOpen = true, -- it's the main way in, so it's open until you close it
+	browseMode = "sheets",
 	state = { path = DEFAULT_PATH, cols = 16, rows = 16, index = 0,
 		spanCols = 1, spanRows = 1, zoom = 1, panX = 0, panY = 0,
-		dx = 0, dy = 0, pad = 0, mode = "cell", format = "lua", varName = "tex" },
+		dx = 0, dy = 0, pad = 0, mode = "cell", format = "lua", varName = "tex",
+		-- Grid, not art, for a new profile: it's the mode that works on every
+		-- sheet, and art mode announces itself well enough from the toggle.
+		pick = "grid", radial = 1 },
 }
 
 local function ApplyDefaults(target, source)

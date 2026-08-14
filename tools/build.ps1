@@ -67,7 +67,7 @@ if (Test-Path $buildInfo) {
 }
 
 # --- tests ---
-$shippedLua = @('Sheets.lua', 'Texturizer.lua')
+$shippedLua = @('Sheets.lua', 'Atlases.lua', 'Texturizer.lua')
 if (-not $SkipTests) {
 	$luajit = Get-Command luajit -ErrorAction SilentlyContinue
 	if (-not $luajit) {
@@ -129,7 +129,7 @@ if (Test-Path (Join-Path $root 'LICENSE.txt')) {
 # development docs that don't belong in a player's AddOns folder. BACKLOG.md is
 # dev-only too. CHANGELOG.md is optional. Everything else is required, and a
 # missing file is a build failure rather than a quiet omission.
-$files = @('Texturizer.toc', 'Sheets.lua', 'Texturizer.lua', 'USAGE.md', 'LICENSE')
+$files = @('Texturizer.toc', 'Sheets.lua', 'Atlases.lua', 'Texturizer.lua', 'USAGE.md', 'LICENSE')
 $optional = @('CHANGELOG.md')
 foreach ($f in $optional) {
 	if (Test-Path (Join-Path $root $f)) { $files += $f }
@@ -173,6 +173,39 @@ if ($claimed -lt 2000) {
 	throw "Sheets.lua only holds $claimed sheets, which is far short of a full run."
 }
 "data:  $claimed sheets, $($Matches[2]) pieces of art"
+
+# --- guard: and so is the generated atlas list ---
+#
+# Same argument as above, and a worse failure: Atlases.lua is half a megabyte
+# nobody reads, and a short one doesn't look broken -- the browse list just
+# quietly holds less art than the client has. Its header counts the sheets it
+# has entries for, which is fewer than the total, because a sheet whose art
+# carries no committed name gets no entry at all.
+$atlasPath = Join-Path $root 'Atlases.lua'
+$atlasHead = (Get-Content $atlasPath -TotalCount 20) -join "`n"
+if ($atlasHead -notmatch '(\d+)\s+names across\s+(\d+)\s+of the') {
+	throw "Atlases.lua has no generator header - was it produced by tools\gen_sheets.lua?"
+}
+$claimedNames, $claimedSheets = [int]$Matches[1], [int]$Matches[2]
+$atlasRows = @(Select-String -Path $atlasPath -Pattern '^\s*\[\d+\]\s*=').Count
+if ($atlasRows -ne $claimedSheets) {
+	throw "Atlases.lua claims art for $claimedSheets sheets but holds $atlasRows - regenerate it."
+}
+if ($claimedNames -lt 10000) {
+	throw "Atlases.lua only holds $claimedNames names, which is far short of a full run."
+}
+"data:  $claimedNames atlas names across $atlasRows sheets"
+
+# The two files come out of one generator run and are useless apart: a stale
+# Atlases.lua means art attributed to a sheet it isn't on. Both builds are read
+# here rather than reusing the one the staleness check below finds, because that
+# check runs after this and reuse would silently compare a variable that is
+# still empty.
+$sheetsBuild = if ($sheetsHead -match 'client build (\d+\.\d+\.\d+\.\d+)') { $Matches[1] } else { $null }
+$atlasBuild = if ($atlasHead -match 'client build (\d+\.\d+\.\d+\.\d+)') { $Matches[1] } else { $null }
+if ($sheetsBuild -ne $atlasBuild) {
+	throw "Sheets.lua is built for $sheetsBuild but Atlases.lua for $atlasBuild - regenerate both."
+}
 
 # --- is the catalogue built for the client that's installed? ---
 #

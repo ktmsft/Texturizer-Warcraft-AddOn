@@ -1,12 +1,13 @@
-## Interface: 120007, 120100
+## Interface: 120100
 ## Title: Texturizer
 ## Notes: Browse every sprite sheet in the game, pick a region, get the exact code for it. A tool for addon authors.
 ## Author: KTM (abitofmoss)
-## Version: 1.0.2
+## Version: 1.0.3
 ## X-License: All Rights Reserved
 ## IconTexture: Interface\Icons\INV_Misc_Map02
 ## Category: Development Tools
 ## SavedVariables: TexturizerDB
 
 Sheets.lua
+Atlases.lua
 Texturizer.lua

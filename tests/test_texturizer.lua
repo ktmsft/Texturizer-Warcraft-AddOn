@@ -67,6 +67,10 @@ local function widget(kind)
 		self.__coords = { l, r, t, b }
 	end)
 	rawset(w, "SetTexture", function(self, v) self.__texture = v end)
+	-- Recorded rather than no-op'd: art mode's whole output is a SetAtlas call,
+	-- and the browse preview showing the piece instead of the sheet it came off
+	-- is the difference between the feature working and looking like it does.
+	rawset(w, "SetAtlas", function(self, v) self.__atlas, self.__texture = v, nil end)
 	rawset(w, "SetSize", function(self, ww, hh) self.__w, self.__h = ww, hh end)
 	rawset(w, "GetWidth", function(self) return self.__w or 0 end)
 	rawset(w, "GetHeight", function(self) return self.__h or 0 end)
@@ -114,24 +118,51 @@ tinsert = table.insert
 SlashCmdList = {}
 function GetCursorPosition() return _G.__cursorX or 0, _G.__cursorY or 0 end
 
--- A stand-in atlas, so the atlas branch is exercised. The numbers are a
+-- Stand-in atlases, so the atlas branch is exercised. The rectangles are a
 -- plausible shape rather than real client data — this suite deliberately
--- doesn't claim to know what's on Blizzard's sheets.
+-- doesn't claim to know where Blizzard put anything.
+--
+-- The three off ObjectIconsAtlas are named to match real rows in Atlases.lua,
+-- because art mode asks the client for a rectangle per shipped name and only
+-- keeps the ones it gets an answer for. That is the real behaviour — a name the
+-- client doesn't know is one fewer rectangle, not an error — so a sheet with 499
+-- shipped names produces exactly three rects here, which is what makes the
+-- counts below assertable.
+--
+-- alliancesymbol contains ammunition on purpose: nested art is the normal case
+-- on Blizzard's sheets and the hit test has to pick the small one.
+local OBJECT_ICONS = 1121272 -- Interface\Minimap\ObjectIconsAtlas, from Sheets.lua
 local ATLASES = {
 	QuestNormal = {
 		file = 123456, width = 18, height = 21,
 		leftTexCoord = 0.25, rightTexCoord = 0.375,
 		topTexCoord = 0.5, bottomTexCoord = 0.625,
 	},
+	["adventures-32x32"] = {
+		file = OBJECT_ICONS, width = 32, height = 32,
+		leftTexCoord = 0, rightTexCoord = 0.03125,
+		topTexCoord = 0, bottomTexCoord = 0.03125,
+	},
+	alliancesymbol = {
+		file = OBJECT_ICONS, width = 204, height = 204,
+		leftTexCoord = 0.2, rightTexCoord = 0.4,
+		topTexCoord = 0.2, bottomTexCoord = 0.4,
+	},
+	ammunition = {
+		file = OBJECT_ICONS, width = 51, height = 51,
+		leftTexCoord = 0.25, rightTexCoord = 0.3,
+		topTexCoord = 0.25, bottomTexCoord = 0.3,
+	},
 }
 C_Texture = { GetAtlasInfo = function(name) return ATLASES[name] end }
 
 -- WoW hands every file in an addon the same private table, so the generated
--- sheet list has to be loaded the same way the TOC loads it. Using the real
--- Sheets.lua rather than a fixture also checks that the generator emits Lua
+-- data has to be loaded the same way the TOC loads it. Using the real Sheets.lua
+-- and Atlases.lua rather than fixtures also checks that the generator emits Lua
 -- that parses and is shaped the way the addon expects.
 local ns = {}
 assert(loadfile(DIR .. "Sheets.lua"))("Texturizer", ns)
+assert(loadfile(DIR .. "Atlases.lua"))("Texturizer", ns)
 assert(loadfile(DIR .. "Texturizer.lua"))("Texturizer", ns)
 
 --------------------------------------------------------------------------------
@@ -549,22 +580,48 @@ check("loading refits", state.zoom, 1)
 print("\n-- The generated sheet list --")
 check("Sheets.lua populated ns.SHEETS", type(ns.SHEETS), "table")
 check("it has a plausible number of sheets", #ns.SHEETS > 1000, true)
-local malformed, biggest = 0, nil
+local malformed, biggest, unnamed = 0, nil, 0
 for _, s in ipairs(ns.SHEETS) do
-	if type(s[1]) ~= "string" or not s[1]:find("^Interface\\")
+	-- The path is empty for a sheet the listfile has no name for. Those are
+	-- addressed by file ID and labelled from the art on them, so they carry a
+	-- seventh field where a named sheet carries none.
+	local named = s[1] ~= ""
+	if not named then unnamed = unnamed + 1 end
+	if type(s[1]) ~= "string" or (named and not s[1]:find("^Interface\\"))
 		or type(s[3]) ~= "number" or s[3] < 1
-		or type(s[4]) ~= "number" or type(s[5]) ~= "number" then
+		or type(s[4]) ~= "number" or type(s[5]) ~= "number"
+		or type(s[6]) ~= "number" or s[6] < 1
+		or (not named and type(s[7]) ~= "string") then
 		malformed = malformed + 1
 	end
 	if not biggest or s[3] > biggest[3] then biggest = s end
 end
-check("every row is a path plus three numbers", malformed, 0)
+check("every row is a path, four numbers and a file ID", malformed, 0)
 check("no path kept its .blp extension",
 	ns.SHEETS[1][1]:lower():find("%.blp") == nil, true)
+-- Sheets Blizzard never published a filename for are kept rather than dropped.
+-- From 12.1 that is the case that grows, so zero of them means the generator
+-- has quietly gone back to discarding them.
+check("unnamed sheets are kept, not dropped", unnamed > 0, true)
 -- The sheet this addon was written to solve should be the busiest one in the
 -- game. If that ever stops being true, the join is probably wrong.
 check("the busiest sheet is the minimap atlas", biggest[1],
 	"Interface\\Minimap\\ObjectIconsAtlas")
+check("and it knows its own file ID", biggest[6], OBJECT_ICONS)
+
+print("\n-- The generated art list --")
+check("Atlases.lua populated ns.ATLASES", type(ns.ATLASES), "table")
+local blob = ns.ATLASES[OBJECT_ICONS]
+check("the busiest sheet has a name blob", type(blob), "string")
+local pieces = 0
+for _ in blob:gmatch("[^|]+") do pieces = pieces + 1 end
+check("holding one name per piece of art on it", pieces, biggest[3])
+check("no name contains the separator", blob:find("||", 1, true), nil)
+-- Every key has to be a sheet's file ID or the browse list can't find the art.
+local orphans, ids = 0, {}
+for _, s in ipairs(ns.SHEETS) do ids[s[6]] = true end
+for id in pairs(ns.ATLASES) do if not ids[id] then orphans = orphans + 1 end end
+check("every blob is keyed to a sheet that exists", orphans, 0)
 
 print("\n-- Browsing --")
 local picker = f.picker
@@ -587,7 +644,7 @@ check("rows show the path without the Interface prefix",
 picker.filter.__text = "objecticonsatlas"
 picker.filter.__OnTextChanged(picker.filter)
 check("filtering narrows the list", #picker.results, 1)
-check("and finds the right sheet", picker.results[1].path,
+check("and finds the right sheet", picker.results[1].key,
 	"Interface\\Minimap\\ObjectIconsAtlas")
 check("unused rows are hidden", picker.rows[2]:IsShown(), false)
 check("the count line reports the total", contains(picker.count.__text, "1 sheets"), true)
@@ -705,22 +762,22 @@ local unpinnedTotal = #picker.results
 local pathBefore = state.path
 local victim = nil
 for _, entry in ipairs(picker.results) do
-	if entry.kind == "sheet" then victim = entry.path break end
+	if entry.kind == "sheet" then victim = entry.key break end
 end
 for i, row in ipairs(picker.rows) do
-	if row.path == victim then row.star.__OnClick(row.star) break end
+	if row.key == victim then row.star.__OnClick(row.star) break end
 	if i == #picker.rows then error("the sheet to pin wasn't on the first page") end
 end
 check("pinning doesn't load it", state.path, pathBefore)
 check("it's remembered", TexturizerDB.favorites[1], victim)
-check("pinned rows come first", picker.results[1].path, victim)
+check("pinned rows come first", picker.results[1].key, victim)
 check("and are labelled as pinned", picker.results[1].kind, "pinned")
 
 -- The count in the screenshot read 2457 for 2445 sheets, because recents were
 -- listed twice. Nothing should appear in the list more than once.
 local counted = {}
 for _, entry in ipairs(picker.results) do
-	counted[entry.path] = (counted[entry.path] or 0) + 1
+	counted[entry.key] = (counted[entry.key] or 0) + 1
 end
 local dupes = 0
 for _, n in pairs(counted) do if n > 1 then dupes = dupes + 1 end end
@@ -734,7 +791,7 @@ check("pinned entries lead a filtered list when they match", pinnedFirst, true)
 picker.filter:SetText("")
 
 for i, row in ipairs(picker.rows) do
-	if row.path == victim then row.star.__OnClick(row.star) break end
+	if row.key == victim then row.star.__OnClick(row.star) break end
 	if i == #picker.rows then error("the pinned row vanished") end
 end
 check("unpinning removes it", #TexturizerDB.favorites, 0)
@@ -852,6 +909,204 @@ clickAt(237.5, 100)
 local before = state.index
 clickAt(237.5, 300) -- above a sheet that only reaches y=190
 check("a click in the letterbox changes nothing", state.index, before)
+
+print("\n-- Sheets Blizzard never named --")
+-- From 12.1 new interface texture filenames stop being published, so a sheet
+-- with a FileDataID and no path is the case that grows. It is a labelling
+-- problem, not an existence one: SetTexture takes the number perfectly well.
+local unnamedRow
+for _, s in ipairs(ns.SHEETS) do if s[1] == "" then unnamedRow = s break end end
+check("the catalogue has one", unnamedRow ~= nil, true)
+local unnamedKey = tostring(unnamedRow[6])
+
+picker:SetMode("sheets")
+picker.filter:SetText(unnamedRow[7])
+local foundUnnamed
+for _, entry in ipairs(picker.results) do
+	if entry.key == unnamedKey then foundUnnamed = entry break end
+end
+check("it is findable by the art on it", foundUnnamed ~= nil, true)
+check("addressed by its file ID", foundUnnamed.key, unnamedKey)
+check("and labelled by both", contains(foundUnnamed.label, unnamedRow[7]), true)
+
+f:Load(unnamedKey)
+check("loading one reads as a file ID", contains(f.status.__text, "file ID"), true)
+check("and it still knows its own size", f.fileW, unnamedRow[4])
+
+print("\n-- Browsing the art, not the files --")
+picker:SetMode("art")
+check("the mode is remembered", TexturizerDB.browseMode, "art")
+picker.filter:SetText("alliancesymbol")
+local artEntry = picker.results[1]
+check("the art is findable by name", artEntry.key, "alliancesymbol")
+check("rows are named for the piece", artEntry.label, "alliancesymbol")
+check("the count line counts pieces, not sheets",
+	contains(picker.count.__text, "pieces"), true)
+check("the row reports the piece's own size", picker.rows[1].detail.__text, "204x204")
+
+-- The point of an art list is seeing the art. A row that previewed the whole
+-- sheet would be showing you the thing you were trying to get away from.
+picker.rows[1].__OnEnter(picker.rows[1])
+check("hovering previews the piece itself", picker.preview.tex.__atlas, "alliancesymbol")
+-- 204px doesn't fit the 182px box, so it scales down to it.
+check("art larger than the box is fitted to it", picker.preview.tex.__w, 182)
+picker.rows[1].__OnLeave(picker.rows[1])
+
+-- Art smaller than the box is shown at its own size. A 51px piece stretched to
+-- fill 182 is a mush of four texels, and the size differences between pieces
+-- are worth being able to see.
+picker.filter:SetText("ammunition")
+picker.rows[1].__OnEnter(picker.rows[1])
+check("and smaller art is left alone", picker.preview.tex.__w, 51)
+picker.rows[1].__OnLeave(picker.rows[1])
+picker.filter:SetText("alliancesymbol")
+
+picker.rows[1].__OnClick(picker.rows[1])
+check("clicking loads it", state.path, "alliancesymbol")
+check("in atlas mode", state.mode, "atlas")
+check("art keeps its own history", TexturizerDB.artRecent[1], "alliancesymbol")
+check("and stays out of the sheet history", TexturizerDB.recent[1] ~= "alliancesymbol", true)
+
+-- Pins are per-list for the same reason: a pinned atlas name in the sheet list
+-- would load a sheet that has no row in it.
+picker.rows[1].star.__OnClick(picker.rows[1].star)
+check("art pins separately", TexturizerDB.artFavorites[1], "alliancesymbol")
+check("leaving the sheet pins alone",
+	TexturizerDB.favorites[1] ~= "alliancesymbol", true)
+picker.rows[1].star.__OnClick(picker.rows[1].star)
+check("and unpins", #TexturizerDB.artFavorites, 0)
+
+-- "a" matches most of 17,000 names. Capping is the point; saying so is the rest
+-- of it, because a list that silently stopped at 1500 reads as the whole answer.
+picker.filter:SetText("a")
+check("a filter matching everything is capped", picker.truncated, true)
+check("and says so", contains(picker.count.__text, "narrow the filter"), true)
+check("at the cap, not past it", #picker.results, 1500)
+
+picker.filter:SetText("zzzznotanatlas")
+check("no matching art is said out loud",
+	contains(picker.count.__text, "nothing matches"), true)
+picker:SetMode("sheets")
+picker.filter:SetText("")
+
+print("\n-- Picking art off the sheet --")
+-- The grid exists because nothing told us where the art was. Now that the names
+-- ship, the client can hand back the rectangles and you click the real thing.
+f:Load("Interface\\Minimap\\ObjectIconsAtlas")
+f.sheet.__left, f.sheet.__bottom = 0, 0
+f.sheet.__w, f.sheet.__h = 380, 380
+check("it starts in grid mode", state.pick, "grid")
+f:SetPickMode("art")
+check("the toggle says which", f.pickToggle.__text, "Pick: art")
+-- Three of this sheet's 499 shipped names are ones the fake client knows.
+check("the hint counts what's pickable", contains(f.gridHint.__text, "3 pieces"), true)
+
+-- ammunition sits inside alliancesymbol. The smallest rectangle covering the
+-- cursor is always the one being aimed at.
+local function hoverAt(fx, fy)
+	_G.__cursorX, _G.__cursorY = fx * 380, 380 - fy * 380
+	f.sheet.__OnUpdate(f.sheet)
+end
+hoverAt(0.27, 0.27)
+check("hovering names the piece under the cursor", f.hoverLabel.__text, "ammunition")
+hoverAt(0.22, 0.22)
+check("and the one around it where they don't overlap", f.hoverLabel.__text, "alliancesymbol")
+hoverAt(0.6, 0.6)
+check("bare sheet names nothing", f.hoverLabel.__text, "")
+
+hoverAt(0.27, 0.27)
+f.sheet.__OnMouseDown(f.sheet, "LeftButton")
+f.sheet.__OnMouseUp(f.sheet, "LeftButton")
+check("clicking picks it", state.path, "ammunition")
+check("as an atlas", state.mode, "atlas")
+check("so the snippet is a SetAtlas call", f.snippet.__text, 'tex:SetAtlas("ammunition")')
+
+-- Picking your way around one sheet means staying where you are. Load refits
+-- the view, which is right when the sheet changes and unusable when it doesn't.
+state.zoom, state.panX, state.panY = 2, 0, 0
+f:UpdateView()
+_G.__cursorX, _G.__cursorY = 0.54 * 380, 380 - 0.54 * 380 -- 0.27 through a 2x view
+f.sheet.__OnMouseDown(f.sheet, "LeftButton")
+f.sheet.__OnMouseUp(f.sheet, "LeftButton")
+check("picking art again keeps the zoom", state.zoom, 2)
+check("and picks the same piece", state.path, "ammunition")
+
+-- The cap is the part of art mode that was reasoned about rather than seen. A
+-- busy sheet holds hundreds of pieces and each outline is four textures, so
+-- drawing them all is the same mistake as one frame per grid cell. What matters
+-- is that the ones over the cap stay counted and stay pickable — a sheet that
+-- silently looked like it held 96 things would be worse than no outlines.
+local BUSY = "Interface\\Widgets\\pvpcapturewidgeticons"
+local busyRow
+for _, s in ipairs(ns.SHEETS) do if s[1] == BUSY then busyRow = s break end end
+local busyNames = {}
+for name in ns.ATLASES[busyRow[6]]:gmatch("[^|]+") do busyNames[name] = true end
+local realGetAtlasInfo = C_Texture.GetAtlasInfo
+C_Texture.GetAtlasInfo = function(name)
+	if busyNames[name] then
+		-- All in view and all the same size, so the count is the whole test.
+		return { file = busyRow[6], width = 32, height = 32,
+			leftTexCoord = 0.1, rightTexCoord = 0.2,
+			topTexCoord = 0.1, bottomTexCoord = 0.2 }
+	end
+	return realGetAtlasInfo(name)
+end
+
+f:Load(BUSY)
+f.sheet.__w, f.sheet.__h = 380, 380
+f:SetPickMode("art")
+check("a busy sheet counts all of its art", contains(f.gridHint.__text, "of 293"), true)
+check("draws only what the cap allows", contains(f.gridHint.__text, "96 of"), true)
+check("and says how to see the rest", contains(f.gridHint.__text, "zoom in"), true)
+check("with one outline per drawn piece, no more", #f.artOutlines, 96)
+-- Over the cap is hidden, not gone: the hit test runs over every rectangle.
+hoverAt(0.15, 0.15)
+check("art past the cap is still pickable", contains(f.hoverLabel.__text, "-") , true)
+C_Texture.GetAtlasInfo = realGetAtlasInfo
+
+f:Load("Interface\\Minimap\\ObjectIconsAtlas")
+f.sheet.__w, f.sheet.__h = 380, 380
+-- Back on a sheet the fake client knows, with a piece picked, so switching to
+-- the grid below is switching *away* from an atlas rather than from nothing.
+f:PickAtlas("ammunition")
+check("still in atlas mode before the switch", state.mode, "atlas")
+
+f:SetPickMode("grid")
+check("the toggle goes back", f.pickToggle.__text, "Pick: grid")
+check("and the hint with it", contains(f.gridHint.__text, "cells"), true)
+-- A green cell box over a snippet naming the atlas you picked before is the one
+-- reading of the window that can't be true.
+check("the snippet stops describing the picked atlas", state.mode, "cell")
+check("and describes the cell instead", contains(f.snippet.__text, "SetTexCoord"), true)
+state.zoom, state.panX, state.panY = 1, 0, 0
+
+-- A sheet with no art the client knows falls back to the grid rather than
+-- leaving you clicking on nothing with no way to tell why.
+f:Load("Interface\\AchievementFrame\\AchievementToast")
+f:SetPickMode("art")
+check("a sheet with no known art says so", contains(f.gridHint.__text, "no named art"), true)
+f.sheet.__w, f.sheet.__h = 380, 380
+hoverAt(0.5, 0.5)
+check("and hovering it falls back to the grid", contains(f.hoverLabel.__text, "hover: cell"), true)
+f:SetPickMode("grid")
+
+print("\n-- Radial sweep on the test object --")
+-- 12.1 put radial masking on textures directly. Rings, arcs and circular frames
+-- are a lot of what's worth lifting off these sheets, and "does this work as a
+-- sweep" couldn't be answered without leaving the tool.
+f:Load("QuestNormal")
+f:ShowTest()
+local obj = _G.TexturizerTestObject
+check("the object appears", obj:IsShown(), true)
+check("it renders the atlas", obj.tex.__atlas, "QuestNormal")
+check("with a sweep control", obj.radial ~= nil, true)
+check("starting at full", contains(obj.radial.label.__text, "100%"), true)
+obj.radial.__OnValueChanged(obj.radial, 0.25)
+check("dragging it is remembered", state.radial, 0.25)
+check("and reads back as a percentage", obj.radial.label.__text, "radial sweep 25%")
+f:ShowTest()
+check("re-showing re-applies it, since SetAtlas clears the mask",
+	contains(obj.radial.label.__text, "25%"), true)
 
 print(("\n%d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)
