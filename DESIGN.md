@@ -105,8 +105,38 @@ It also yields, for free, the count of art pieces per sheet — which turns out 
 the most useful thing to sort a browse list by, since density is a good proxy for
 "is there anything here worth looking at".
 
-Current output: **2,445 sheets holding 16,651 pieces of art**, for client build
-12.0.7.68453. It's regenerated per patch.
+Current output: **2,520 sheets holding 17,471 pieces of art**, for client build
+12.1.0.69299. It's regenerated per patch.
+
+### Names ship; rectangles don't
+
+From 12.1 the catalogue is two files. `Sheets.lua` is the sheets; `Atlases.lua`
+is the name of every piece of art on them, keyed by the sheet's FileDataID.
+
+The rectangles are deliberately **not** shipped. `C_Texture.GetAtlasInfo(name)`
+returns them at runtime, which is smaller (~570KB of names against roughly three
+times that with coordinates), cannot drift from the client, and stays correct if
+Blizzard re-packs a sheet — the same argument that already makes `SetAtlas` the
+better thing to emit than raw coordinates.
+
+The names are joined into one string per sheet rather than 17,000 table entries.
+That is a third of the file size, it parses far faster, and it makes the browse
+filter affordable: matching a needle is ~2,500 `find` calls over big strings
+instead of 17,000 over small ones, and only the sheets that matched get split.
+
+### A sheet with no name is still a sheet
+
+Sheets the community listfile has no path for used to be counted into a `missing`
+tally and dropped. They're kept now, addressed by FileDataID — which `SetTexture`
+takes perfectly well — and labelled from the longest prefix their art agrees on,
+so a row reads `#8116297  housing-multiselect-fx` rather than a bare number.
+
+This matters because of a policy change: from 12.1 Blizzard no longer publishes
+new interface texture filenames to `ManifestInterfaceData`, on the grounds that
+filenames hint at unannounced content. Existing names stay. The first build under
+that policy barely moved the count — 3 unnamed sheets, up from 1, because the
+community listfile draws on more than that one source — but the mechanism for
+browsing unnamed art now exists rather than being needed later.
 
 ### Two data-quality traps
 
@@ -119,9 +149,22 @@ path string yields `Store` and `store` as two unrelated groups. The generator
 normalises the prefix and settles each directory on whichever spelling dominates
 its entries.
 
-**Atlas names in the DB2 dumps are lowercased.** This makes it look as though the
+**Atlas names in the DB2 dumps look lowercased.** This makes it seem as though the
 dump is incomplete — you search for a name you know exists in its documented
-capitalisation and find nothing. It isn't incomplete; the case is just gone.
+capitalisation and find nothing.
+
+Shipping the names made this worth settling rather than working around, and the
+worry turned out to be misplaced: `UiTextureAtlasMember.CommittedName` preserves
+case exactly as registered (`MainPet-PetFamilyFrame`, not `mainpet-petfamilyframe`).
+Most of Blizzard's newer atlas names simply *are* lowercase, which is what the
+appearance was. So the generator emits the name verbatim and `GetAtlasInfo` never
+has to be case-insensitive for any of this to work.
+
+**Four atlas names contain a space**, and so arrive CSV-quoted. Splitting a line
+on commas alone keeps the quotes and produces `"raid frame"` — a name the client
+has never heard of, which would fail as an outline that silently isn't there
+rather than as an error. The generator's CSV parser handles quoted fields for
+exactly these four rows out of 17,471.
 
 ---
 
@@ -248,11 +291,19 @@ the window.
 
 The addon runs against a **stubbed platform**: a fake implementation of the game's
 API sufficient to load the real source and drive it. `luajit tests/test_texturizer.lua`
-runs **216 checks** with no game running, covering the coordinate arithmetic, the
+runs **280 checks** with no game running, covering the coordinate arithmetic, the
 cursor-to-cell hit test, rectangle selection and clamping, all four output formats,
-grid parsing, the browse panel's filtering, pinning and hover preview, saved-settings
-defaults and migration. It loads the *real* generated catalogue, so a bad generator
-run fails the suite.
+grid parsing, the browse panel's filtering, pinning and hover preview, art search
+and picking art off the sheet, saved-settings defaults and migration. It loads the
+*real* generated catalogue, both files, so a bad generator run fails the suite.
+
+Art mode is the part where a stub earns its keep. The fake client knows three
+atlases on `ObjectIconsAtlas` out of the 499 names shipped for it, which is
+exactly the real behaviour — a name the client doesn't recognise is one fewer
+rectangle, not an error — so the counts are assertable. One of the three sits
+inside another on purpose, because nested art is the normal case on Blizzard's
+sheets and "smallest rectangle under the cursor wins" is the rule that makes
+clicking one feel right.
 
 What it categorically does **not** cover is appearance. The stub widgets are
 hollow — positioning calls are no-ops — so anchoring, wrapping, overlap, and

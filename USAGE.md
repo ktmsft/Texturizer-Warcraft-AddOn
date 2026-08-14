@@ -8,9 +8,18 @@ picking instead of doing arithmetic against a file you can't open.
 
 ## ✨ Features
 
-🔍 **Every sheet in the game, searchable**: 2,445 sprite sheets holding 16,651
+🔍 **Every sheet in the game, searchable**: 2,520 sprite sheets holding 17,471
 pieces of art, filtered as you type. Pin the ones you keep coming back to and
 they stay at the top.
+
+🖼️ **Search the art, not just the filenames**: flip the list to **Art** and the
+filter runs over all 17,471 named pieces instead of the files they sit on.
+Searching `housing` finds the actual art rather than folders with that name in
+the path. Hover a row to see the piece itself.
+
+🖱️ **Click the real art**: switch **Pick** to **art** and the sheet outlines
+every piece Blizzard named on it. Click one and you get a `SetAtlas` call — no
+grid to line up, and nothing to get wrong.
 
 🎯 **Click a cell, get the code**: hover to magnify, click to select, or drag a
 rectangle for a background strip or a banner. The snippet is ready to paste.
@@ -30,14 +39,15 @@ addons' config.
 
 👁️ **Test in the UI**: one click drops the crop on screen as a draggable,
 resizable object, so you can see the exact art at its real size — or blown up —
-without copying anything anywhere.
+without copying anything anywhere. A **radial sweep** slider answers "does this
+work as an arc?" for the rings and circular frames these sheets are full of.
 
 🔍 **Scales to taste**: drag the corner grip to make the whole window bigger or
 smaller; it remembers the size.
 
 ## Compatibility
 
-World of Warcraft Retail (patch 12.0.7+)
+World of Warcraft Retail (patch 12.1)
 
 No dependencies required — works standalone.
 
@@ -70,6 +80,12 @@ doesn't close it or clear what you searched for, so you can walk down a filtered
 list looking at each one in turn. The sheet you're on is marked. Close it from
 its own corner, or from the button.
 
+The **Sheets / Art** buttons decide what the list holds. Sheets is the files;
+Art is the 17,471 individual pieces on them. The filter drives both, so you can
+type `housing`, look at the files, then flip and look at the art without
+retyping. Art rows preview the piece itself, and clicking one loads it as an
+atlas. The two lists keep separate pins and separate histories.
+
 The filter box also loads by name: type a **texture path**, a **file ID**, or an
 **atlas name** and press Enter to jump straight to it, even if it isn't in the
 list. (A partial word just loads the top match.)
@@ -94,6 +110,24 @@ cells across and two down.
 The preview takes the crop's own shape rather than squaring it up, so an 8:1
 background strip looks like an 8:1 background strip. A plain click goes back to a
 single cell.
+
+## Picking the art directly
+
+The grid exists because nothing told us where the art was. For anything Blizzard
+named, that's no longer true — the client knows the rectangle, so the tool can
+just ask.
+
+Set **Pick** to **art** and the sheet outlines every named piece on it. Hover one
+and its name shows below; click it and the snippet is a `SetAtlas` call. There's
+no grid to line up and no coordinates to get subtly wrong, and `SetAtlas` keeps
+working if Blizzard re-packs the sheet, which raw coordinates don't.
+
+A busy sheet holds hundreds of pieces, so only the first 96 in view are outlined
+and the hint says how many were left out — zoom in and the rest appear, which is
+also the only zoom you could tell them apart at.
+
+Sheets whose art was never named fall back to the grid, and the hint says so.
+That's what the grid is really for.
 
 ## The grid
 
@@ -149,6 +183,11 @@ as you like, **right-click** to dismiss. Because the addon draws it directly,
 there's no snippet, no copy and no length limit; it's the surest way to see
 exactly what a pick looks like in game.
 
+Under it is a **radial sweep** slider. A lot of what's worth lifting off these
+sheets is rings, arcs and circular frames, and until 12.1 the only way to find
+out whether one worked as a sweep was to leave the tool and write a cooldown
+hack. Drag it and watch. The setting sticks between tests.
+
 ## Resizing the window
 
 The whole window scales — grab the grip in the bottom-right corner and drag down
@@ -188,8 +227,17 @@ textures or atlases.
 
 So it's built offline instead, by joining Blizzard's own `UiTextureAtlas` tables
 against the community listfile — a file with an atlas on it is a sprite sheet by
-definition. **2,445 sheets holding 16,651 pieces of art**, every path one the
+definition. **2,520 sheets holding 17,471 pieces of art**, every path one the
 client really has. See `tools/gen_sheets.lua`; re-run it per patch.
+
+The art names ship too, but not their rectangles: the client hands those back at
+runtime, which is smaller, always current, and survives Blizzard re-packing a
+sheet.
+
+A handful of sheets have no filename at all — the listfile never got one. They're
+in the list anyway, addressed by file ID and labelled from the art on them, since
+`SetTexture` takes a number perfectly well. From patch 12.1 Blizzard stopped
+publishing new interface texture filenames, so expect more of these over time.
 
 Sheets carrying no atlases aren't in the list — `Interface\Minimap\ObjectIcons`
 is one — but still load if you type them.
@@ -200,10 +248,10 @@ is one — but still load if you type them.
 luajit tests/test_texturizer.lua
 ```
 
-216 checks against a stubbed WoW API, covering the coordinate maths, the hit
+280 checks against a stubbed WoW API, covering the coordinate maths, the hit
 test, rectangle selection, every output format, the grid parsing, the browse
-panel, pinning and the saved variables. It loads the real generated `Sheets.lua`,
-so a bad generator run fails the suite.
+panel, art search and picking, pinning and the saved variables. It loads the real
+generated `Sheets.lua` and `Atlases.lua`, so a bad generator run fails the suite.
 
 It does not cover anything about how the thing *looks* — the widgets are hollow,
 so frame sizes are checked as numbers, not as pixels anyone has seen.
@@ -213,7 +261,8 @@ so frame sizes are checked as numbers, not as pixels anyone has seen.
 ```
 
 Builds the upload zip into `dist\`. Runs the suite first and refuses to package
-on a failure, on a `Sheets.lua` that doesn't match its own header, or on a TOC
+on a failure, on a `Sheets.lua` or `Atlases.lua` that doesn't match its own
+header, on the two being generated from different client builds, or on a TOC
 that disagrees with what's being shipped.
 
-MIT licensed.
+Copyright (c) 2026 KTM (abitofmoss). All rights reserved. See LICENSE.

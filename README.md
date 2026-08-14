@@ -9,7 +9,7 @@ is **why a tool like this has to exist**, and the constraints are general enough
 that the repo is worth a read even if you'll never launch the game. To use it, see
 [USAGE.md](USAGE.md); for the long-form rationale, [DESIGN.md](DESIGN.md).
 
-Not affiliated with or endorsed by Blizzard Entertainment. MIT licensed.
+Not affiliated with or endorsed by Blizzard Entertainment. All rights reserved.
 
 ---
 
@@ -100,14 +100,33 @@ the atlases and which file each sits on by numeric ID, plus a community
 - **Sort key** — it yields art-count per sheet, the best thing to sort a browse
   list by.
 
-Current output: **2,445 sheets holding 16,651 pieces of art**, for build
-`12.0.7.68453`. Regenerated per patch.
+Current output: **2,520 sheets holding 17,471 pieces of art**, for build
+`12.1.0.69299`. Regenerated per patch.
+
+The atlas *names* ship as a second generated file; their rectangles don't.
+`C_Texture.GetAtlasInfo` hands those back at runtime, which is a third the size,
+can't drift from the client, and survives Blizzard re-packing a sheet — the same
+argument that makes `SetAtlas` the better output.
+
+Sheets the listfile has no name for are kept and addressed by FileDataID rather
+than dropped. That case matters more from 12.1 on, where Blizzard stopped
+publishing new interface texture filenames; the generator reports the count each
+run, so the day the community listfile stops keeping up is a number that moved
+rather than a silence.
 
 Two data-quality traps, both producing plausible-but-wrong output rather than an
 error: the listfile's capitalisation is best-effort (the same directory appears
 under several spellings, so the generator settles each on its dominant spelling),
 and DB2 atlas names are lowercased (which makes the dump *look* incomplete when it
 isn't).
+
+On that second one — shipping the names made it worth settling rather than
+working around. `UiTextureAtlasMember.CommittedName` preserves case as committed
+(`MainPet-PetFamilyFrame`, not `mainpet-petfamilyframe`), so the generator emits
+the name exactly as the client registered it and `GetAtlasInfo` never has to be
+case-insensitive for this to work. Four names contain a space and arrive
+CSV-quoted, which is why the parser handles quoted fields: splitting on commas
+alone keeps the quotes and hands the client a name it has never heard of.
 
 ---
 
@@ -238,4 +257,10 @@ PowerShell. The addon itself needs a retail WoW client to run.
 
 ## License
 
-MIT. See [LICENSE.txt](LICENSE.txt).
+Copyright (c) 2026 KTM (abitofmoss). All rights reserved. See [LICENSE](LICENSE).
+
+Releases 1.0.0 and 1.0.1 shipped an MIT `LICENSE.txt` by mistake while the TOC
+already reserved rights. An MIT grant can't be withdrawn from anyone who has it,
+so those two releases stand as they went out; everything from 1.0.2 on is under
+the licence above. The build fails now if the shipped licence text disagrees with
+what the TOC claims.
