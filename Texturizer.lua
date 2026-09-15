@@ -864,7 +864,10 @@ local function Build()
 		-- the snippet and the browse list every frame would be wasteful.
 		if panFrom then
 			local relX, relY = CursorOnSheet()
-			if relX then
+			-- Holding the button still is most of a pan, and UpdateView re-lays
+			-- every grid line and outline. Only a cursor that moved changes it.
+			if relX and (relX ~= panFrom.lastX or relY ~= panFrom.lastY) then
+				panFrom.lastX, panFrom.lastY = relX, relY
 				local _, _, span = ViewRect(frame.state)
 				frame.state.panX = panFrom.panX - (relX - panFrom.relX) * span
 				frame.state.panY = panFrom.panY - (relY - panFrom.relY) * span
@@ -1482,7 +1485,17 @@ local function Build()
 		self:SetMode(TexturizerDB.browseMode) -- also rebuilds
 		self.filter:SetFocus()
 	end)
-	picker:SetScript("OnHide", function(self) self.filter:ClearFocus() end)
+	-- The preview holds a whole sheet, and a hidden texture still keeps its file
+	-- referenced, so the last one you hovered would sit in video memory for the
+	-- rest of the session. Every show sets it again first, so clearing is free.
+	picker.preview:SetScript("OnHide", function(self) self.tex:SetTexture(nil) end)
+	picker:SetScript("OnHide", function(self)
+		self.filter:ClearFocus()
+		-- Explicitly, not via the preview's own OnHide: that only fires if it was
+		-- visible, and one left flagged as shown would come back empty on reopen.
+		self.preview:Hide()
+		self.preview.tex:SetTexture(nil)
+	end)
 
 	function frame:SetBrowseOpen(open)
 		TexturizerDB.browseOpen = open and true or false
@@ -1841,7 +1854,16 @@ local function Build()
 			obj:SetScript("OnDragStart", obj.StartMoving)
 			obj:SetScript("OnDragStop", obj.StopMovingOrSizing)
 			obj:SetScript("OnMouseUp", function(self, button)
-				if button == "RightButton" then self:Hide() end
+				if button == "RightButton" then
+					-- Let go of the sheet, and of a resize still in progress.
+					-- ShowTest sets the texture again before it shows this, so
+					-- nothing is lost; left set, the file stays in video memory.
+					-- Here rather than OnHide, because hiding the whole UI hides
+					-- this too and it has to come back intact.
+					self.grip:SetScript("OnUpdate", nil)
+					self.tex:SetTexture(nil)
+					self:Hide()
+				end
 			end)
 			obj:SetPoint("CENTER")
 
@@ -2105,6 +2127,22 @@ local function Build()
 		-- changed from somewhere other than the list.
 		if self.picker:IsShown() then self.picker:Update() end
 	end
+
+	-- A hidden texture keeps its file referenced, so a closed window would hold
+	-- a sheet of up to 2048x2048 in video memory for the rest of the session.
+	-- Let go of it on the way out and put it back on the way in. Refresh rather
+	-- than just the texture: it's what sets the crop and everything else from
+	-- state, and it's also what brings the sheet back after the whole UI was
+	-- hidden (Alt+Z, a cinematic), which never goes through the slash command.
+	frame:SetScript("OnHide", function(self)
+		self.sheet.tex:SetTexture(nil)
+		self.preview:SetTexture(nil)
+		-- A drag, pan or resize still held when the window closes can miss its
+		-- mouse-up, and would carry on following the cursor on reopen.
+		panFrom, dragFrom = nil, nil
+		self.sizer:SetScript("OnUpdate", nil)
+	end)
+	frame:SetScript("OnShow", function(self) self:Refresh() end)
 
 	frame:Hide()
 	return frame

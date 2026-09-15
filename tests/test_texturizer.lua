@@ -1108,5 +1108,69 @@ f:ShowTest()
 check("re-showing re-applies it, since SetAtlas clears the mask",
 	contains(obj.radial.label.__text, "25%"), true)
 
+print("\n-- Letting go of the art --")
+-- A hidden texture still holds its file, so anything left set on a closed
+-- window or a dismissed object sits in video memory for the rest of the session.
+local OBJECT_ICONS_PATH = "Interface\\Minimap\\ObjectIconsAtlas"
+f:Load(OBJECT_ICONS_PATH)
+f:ShowTest()
+check("the test object carries the sheet", obj.tex.__texture, OBJECT_ICONS_PATH)
+obj.__OnMouseUp(obj, "RightButton")
+check("right-click dismisses it", obj:IsShown(), false)
+check("and lets go of the sheet", obj.tex.__texture, nil)
+f:ShowTest()
+check("showing it again puts the sheet back", obj.tex.__texture, OBJECT_ICONS_PATH)
+
+picker:SetMode("sheets")
+picker.filter:SetText("objecticonsatlas")
+picker.rows[1].__OnEnter(picker.rows[1])
+check("the hover preview holds a sheet", picker.preview.tex.__texture, OBJECT_ICONS_PATH)
+picker.rows[1].__OnLeave(picker.rows[1])
+check("leaving the row lets go of it", picker.preview.tex.__texture, nil)
+-- Closed out from under a hovered row, where no OnLeave is guaranteed.
+picker.rows[1].__OnEnter(picker.rows[1])
+picker.close.__OnClick(picker.close)
+check("closing the list hides the preview", picker.preview:IsShown(), false)
+check("and lets go of it too", picker.preview.tex.__texture, nil)
+f.browse.__OnClick(f.browse)
+picker.filter:SetText("")
+
+f:Hide()
+check("closing the window lets go of the sheet", f.sheet.tex.__texture, nil)
+check("and of the crop preview", f.preview.__texture, nil)
+-- Straight Show, not the slash command: hiding the whole UI and bringing it
+-- back goes this way, and the sheet has to come back with it.
+f:Show()
+check("reopening puts the sheet back", f.sheet.tex.__texture, OBJECT_ICONS_PATH)
+check("and the crop preview", f.preview.__texture, OBJECT_ICONS_PATH)
+
+print("\n-- Panning only redraws when the cursor moves --")
+f.sheet.__left, f.sheet.__bottom = 0, 0
+f.sheet.__w, f.sheet.__h = 380, 380
+state.zoom, state.panX, state.panY = 2, 0.25, 0.25
+local layouts, realUpdateView = 0, f.UpdateView
+f.UpdateView = function(self) layouts = layouts + 1; return realUpdateView(self) end
+_G.__cursorX, _G.__cursorY = 190, 190
+f.sheet.__OnMouseDown(f.sheet, "RightButton")
+f.sheet.__OnUpdate(f.sheet)
+layouts = 0
+for _ = 1, 10 do f.sheet.__OnUpdate(f.sheet) end
+check("holding the button still redraws nothing", layouts, 0)
+_G.__cursorX = 150
+f.sheet.__OnUpdate(f.sheet)
+check("moving redraws once", layouts, 1)
+check("and pans", state.panX > 0.25, true)
+f.UpdateView = realUpdateView
+
+-- Closed mid-pan, the mouse-up can go missing. Reopening must not leave the
+-- view chasing a cursor with no button held.
+f:Hide()
+f:Show()
+local heldPan = state.panX
+_G.__cursorX = 60
+f.sheet.__OnUpdate(f.sheet)
+check("a pan held through closing stops there", state.panX, heldPan)
+state.zoom, state.panX, state.panY = 1, 0, 0
+
 print(("\n%d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)
