@@ -98,6 +98,14 @@ function CreateFrame(kind, name, _, template)
 	if name then _G[name] = f end
 
 	rawset(f, "SetScript", function(self, ev, fn) self["__" .. ev] = fn end)
+	-- Recorded, so a loader that stops listening can be seen to have stopped.
+	rawset(f, "RegisterEvent", function(self, ev)
+		self.__events = self.__events or {}
+		self.__events[ev] = true
+	end)
+	rawset(f, "UnregisterEvent", function(self, ev)
+		if self.__events then self.__events[ev] = false end
+	end)
 	rawset(f, "GetEffectiveScale", function() return 1 end)
 	rawset(f, "GetFrameLevel", function(self) return self.__level or 1 end)
 	rawset(f, "SetFrameLevel", function(self, v) self.__level = v end)
@@ -162,6 +170,9 @@ C_Texture = { GetAtlasInfo = function(name) return ATLASES[name] end }
 -- that parses and is shaped the way the addon expects.
 local ns = {}
 assert(loadfile(DIR .. "Sheets.lua"))("Texturizer", ns)
+-- What Sheets.lua leaves behind at login, before anything else can add to ns.
+local loadedBySheets = {}
+for k, v in pairs(ns) do loadedBySheets[k] = type(v) end
 assert(loadfile(DIR .. "Atlases.lua"))("Texturizer", ns)
 assert(loadfile(DIR .. "Texturizer.lua"))("Texturizer", ns)
 
@@ -173,8 +184,11 @@ for _, f in ipairs(created) do if f.__OnEvent then loader = f end end
 check("a loader frame registered for ADDON_LOADED", loader ~= nil, true)
 loader.__OnEvent(loader, "ADDON_LOADED", "SomeOtherAddon")
 check("another addon's load is ignored", TexturizerDB, nil)
+check("and it keeps listening for its own", loader.__events.ADDON_LOADED, true)
 loader.__OnEvent(loader, "ADDON_LOADED", "Texturizer")
 check("saved variables created", type(TexturizerDB), "table")
+-- Every addon loaded later in the session would otherwise still call in.
+check("then it stops listening", loader.__events.ADDON_LOADED, false)
 check("default columns", TexturizerDB.state.cols, 16)
 check("default rows", TexturizerDB.state.rows, 16)
 check("default mode", TexturizerDB.state.mode, "cell")
@@ -189,6 +203,9 @@ print("\n-- /texture with no argument --")
 SlashCmdList.TEXTURIZER("")
 local f = _G.TexturizerFrame
 local state = TexturizerDB.state
+-- The sheet only polls the cursor while it's over it. Nothing in the harness
+-- moves a real mouse, so say it arrived; the tests below drive the poll by hand.
+f.sheet.__OnEnter(f.sheet)
 check("frame width", f.__w, 420)
 check("frame height", f.__h, 704) -- HEADER 96 + SHEET 380 + FOOTER 228
 check("the default format", state.format, "lua")
@@ -578,27 +595,37 @@ f:Load("Interface\\Minimap\\ObjectIconsAtlas")
 check("loading refits", state.zoom, 1)
 
 print("\n-- The generated sheet list --")
-check("Sheets.lua populated ns.SHEETS", type(ns.SHEETS), "table")
-check("it has a plausible number of sheets", #ns.SHEETS > 1000, true)
+-- One string at login rather than 2,520 tables: everyone with the addon
+-- installed pays for this file, and few of them open the browser.
+check("Sheets.lua leaves one string at load", loadedBySheets.SHEET_DATA, "string")
+local loadedKinds = 0
+for _ in pairs(loadedBySheets) do loadedKinds = loadedKinds + 1 end
+check("and nothing else", loadedKinds, 1)
+local SHEETS = ns.Sheets()
+check("the rows are split out of it on demand", type(SHEETS), "table")
+check("it has a plausible number of sheets", #SHEETS > 1000, true)
 local malformed, biggest, unnamed = 0, nil, 0
-for _, s in ipairs(ns.SHEETS) do
+for _, s in ipairs(SHEETS) do
 	-- The path is empty for a sheet the listfile has no name for. Those are
 	-- addressed by file ID and labelled from the art on them, so they carry a
-	-- seventh field where a named sheet carries none.
+	-- sixth field where a named sheet carries none.
 	local named = s[1] ~= ""
 	if not named then unnamed = unnamed + 1 end
 	if type(s[1]) ~= "string" or (named and not s[1]:find("^Interface\\"))
-		or type(s[3]) ~= "number" or s[3] < 1
-		or type(s[4]) ~= "number" or type(s[5]) ~= "number"
-		or type(s[6]) ~= "number" or s[6] < 1
-		or (not named and type(s[7]) ~= "string") then
+		or type(s[2]) ~= "number" or s[2] < 1
+		or type(s[3]) ~= "number" or type(s[4]) ~= "number"
+		or type(s[5]) ~= "number" or s[5] < 1
+		or (not named and type(s[6]) ~= "string")
+		or (named and s[6] ~= nil) then
 		malformed = malformed + 1
 	end
-	if not biggest or s[3] > biggest[3] then biggest = s end
+	if not biggest or s[2] > biggest[2] then biggest = s end
 end
-check("every row is a path, four numbers and a file ID", malformed, 0)
+check("every row is a path, three numbers and a file ID", malformed, 0)
+check("the list is split in the generator's order", SHEETS[1][1],
+	"Interface\\ Garrison\\DragonflightLandingPage")
 check("no path kept its .blp extension",
-	ns.SHEETS[1][1]:lower():find("%.blp") == nil, true)
+	SHEETS[1][1]:lower():find("%.blp") == nil, true)
 -- Sheets Blizzard never published a filename for are kept rather than dropped.
 -- From 12.1 that is the case that grows, so zero of them means the generator
 -- has quietly gone back to discarding them.
@@ -607,7 +634,7 @@ check("unnamed sheets are kept, not dropped", unnamed > 0, true)
 -- game. If that ever stops being true, the join is probably wrong.
 check("the busiest sheet is the minimap atlas", biggest[1],
 	"Interface\\Minimap\\ObjectIconsAtlas")
-check("and it knows its own file ID", biggest[6], OBJECT_ICONS)
+check("and it knows its own file ID", biggest[5], OBJECT_ICONS)
 
 print("\n-- The generated art list --")
 check("Atlases.lua populated ns.ATLASES", type(ns.ATLASES), "table")
@@ -615,11 +642,11 @@ local blob = ns.ATLASES[OBJECT_ICONS]
 check("the busiest sheet has a name blob", type(blob), "string")
 local pieces = 0
 for _ in blob:gmatch("[^|]+") do pieces = pieces + 1 end
-check("holding one name per piece of art on it", pieces, biggest[3])
+check("holding one name per piece of art on it", pieces, biggest[2])
 check("no name contains the separator", blob:find("||", 1, true), nil)
 -- Every key has to be a sheet's file ID or the browse list can't find the art.
 local orphans, ids = 0, {}
-for _, s in ipairs(ns.SHEETS) do ids[s[6]] = true end
+for _, s in ipairs(SHEETS) do ids[s[5]] = true end
 for id in pairs(ns.ATLASES) do if not ids[id] then orphans = orphans + 1 end end
 check("every blob is keyed to a sheet that exists", orphans, 0)
 
@@ -636,7 +663,7 @@ check("reopening", picker:IsShown(), true)
 check("saved again", TexturizerDB.browseOpen, true)
 
 picker.filter:SetText("")
-check("an empty filter lists everything", #picker.results >= #ns.SHEETS, true)
+check("an empty filter lists everything", #picker.results >= #SHEETS, true)
 check("the first page fills every row", picker.rows[1]:IsShown(), true)
 check("rows show the path without the Interface prefix",
 	contains(picker.rows[#picker.rows].label.__text, "Interface\\"), false)
@@ -724,7 +751,7 @@ check("Enter leaves the panel open too", picker:IsShown(), true)
 picker.filter.__OnEscapePressed(picker.filter)
 check("Escape empties the filter", picker.filter.__text, "")
 check("rather than closing the panel", picker:IsShown(), true)
-check("and the list comes back", #picker.results >= #ns.SHEETS, true)
+check("and the list comes back", #picker.results >= #SHEETS, true)
 
 -- Loading from somewhere other than the list still has to move the marker.
 f:Load("Interface\\Minimap\\ObjectIconsAtlas")
@@ -915,23 +942,23 @@ print("\n-- Sheets Blizzard never named --")
 -- with a FileDataID and no path is the case that grows. It is a labelling
 -- problem, not an existence one: SetTexture takes the number perfectly well.
 local unnamedRow
-for _, s in ipairs(ns.SHEETS) do if s[1] == "" then unnamedRow = s break end end
+for _, s in ipairs(SHEETS) do if s[1] == "" then unnamedRow = s break end end
 check("the catalogue has one", unnamedRow ~= nil, true)
-local unnamedKey = tostring(unnamedRow[6])
+local unnamedKey = tostring(unnamedRow[5])
 
 picker:SetMode("sheets")
-picker.filter:SetText(unnamedRow[7])
+picker.filter:SetText(unnamedRow[6])
 local foundUnnamed
 for _, entry in ipairs(picker.results) do
 	if entry.key == unnamedKey then foundUnnamed = entry break end
 end
 check("it is findable by the art on it", foundUnnamed ~= nil, true)
 check("addressed by its file ID", foundUnnamed.key, unnamedKey)
-check("and labelled by both", contains(foundUnnamed.label, unnamedRow[7]), true)
+check("and labelled by both", contains(foundUnnamed.label, unnamedRow[6]), true)
 
 f:Load(unnamedKey)
 check("loading one reads as a file ID", contains(f.status.__text, "file ID"), true)
-check("and it still knows its own size", f.fileW, unnamedRow[4])
+check("and it still knows its own size", f.fileW, unnamedRow[3])
 
 print("\n-- Browsing the art, not the files --")
 picker:SetMode("art")
@@ -1038,14 +1065,14 @@ check("and picks the same piece", state.path, "ammunition")
 -- silently looked like it held 96 things would be worse than no outlines.
 local BUSY = "Interface\\Widgets\\pvpcapturewidgeticons"
 local busyRow
-for _, s in ipairs(ns.SHEETS) do if s[1] == BUSY then busyRow = s break end end
+for _, s in ipairs(SHEETS) do if s[1] == BUSY then busyRow = s break end end
 local busyNames = {}
-for name in ns.ATLASES[busyRow[6]]:gmatch("[^|]+") do busyNames[name] = true end
+for name in ns.ATLASES[busyRow[5]]:gmatch("[^|]+") do busyNames[name] = true end
 local realGetAtlasInfo = C_Texture.GetAtlasInfo
 C_Texture.GetAtlasInfo = function(name)
 	if busyNames[name] then
 		-- All in view and all the same size, so the count is the whole test.
-		return { file = busyRow[6], width = 32, height = 32,
+		return { file = busyRow[5], width = 32, height = 32,
 			leftTexCoord = 0.1, rightTexCoord = 0.2,
 			topTexCoord = 0.1, bottomTexCoord = 0.2 }
 	end
@@ -1166,11 +1193,136 @@ f.UpdateView = realUpdateView
 -- view chasing a cursor with no button held.
 f:Hide()
 f:Show()
+f.sheet.__OnEnter(f.sheet) -- reopened under the cursor
 local heldPan = state.panX
 _G.__cursorX = 60
 f.sheet.__OnUpdate(f.sheet)
 check("a pan held through closing stops there", state.panX, heldPan)
 state.zoom, state.panX, state.panY = 1, 0, 0
+f:UpdateView()
+
+print("\n-- The sheet only polls while there's something to find --")
+-- An open window with the mouse somewhere else used to hit-test every frame.
+f.sheet.__OnLeave(f.sheet)
+check("leaving the sheet stops the poll", f.sheet.__OnUpdate, nil)
+f.sheet.__OnEnter(f.sheet)
+check("coming back starts it", type(f.sheet.__OnUpdate), "function")
+
+-- A drag carries on past the edge: the box still follows the cursor out
+-- there, and the button coming up is what ends it.
+setGrid(16)
+dragCells(1, 1, 1, 1)
+moveTo(2, 2)
+f.sheet.__OnMouseDown(f.sheet, "LeftButton")
+f.sheet.__OnLeave(f.sheet)
+check("a drag keeps it polling after the cursor leaves", type(f.sheet.__OnUpdate), "function")
+f.sheet.__OnEnter(f.sheet)
+moveTo(4, 3)
+f.sheet.__OnUpdate(f.sheet)
+f.sheet.__OnMouseUp(f.sheet, "LeftButton")
+check("and leaving and coming back doesn't break it", state.spanCols, 3)
+check("across both axes", state.spanRows, 2)
+
+moveTo(2, 2)
+f.sheet.__OnMouseDown(f.sheet, "RightButton")
+f.sheet.__OnLeave(f.sheet)
+check("so does a pan", type(f.sheet.__OnUpdate), "function")
+_G.__cursorX = -40
+f.sheet.__OnMouseUp(f.sheet, "RightButton")
+check("released outside, it stops", f.sheet.__OnUpdate, nil)
+f.sheet.__OnEnter(f.sheet)
+
+print("\n-- A drag held still draws its box once --")
+local placed, realSetRect = 0, f.selection.SetRect
+f.selection.SetRect = function(...) placed = placed + 1; return realSetRect(...) end
+moveTo(1, 1)
+f.sheet.__OnMouseDown(f.sheet, "LeftButton")
+moveTo(3, 3)
+for _ = 1, 10 do f.sheet.__OnUpdate(f.sheet) end
+check("ten frames on one cell place the box once", placed, 1)
+moveTo(4, 3)
+f.sheet.__OnUpdate(f.sheet)
+check("a new cell places it again", placed, 2)
+f.sheet.__OnMouseUp(f.sheet, "LeftButton")
+f.selection.SetRect = realSetRect
+
+print("\n-- Filtering reuses the list's rows --")
+-- A table per matching sheet per keystroke was most of a megabyte of garbage
+-- for an empty filter. The rows are pooled now, so a rebuild makes none.
+picker:SetMode("sheets")
+picker.filter:SetText("")
+local firstRow = picker.results[1]
+picker.filter:SetText("garrison")
+check("a rebuild hands back the same row tables", picker.results[1], firstRow)
+picker.filter:SetText("")
+collectgarbage("collect")
+collectgarbage("stop")
+local before = collectgarbage("count")
+for _ = 1, 5 do
+	picker.filter:SetText("a")
+	picker.filter:SetText("")
+end
+local perRebuild = (collectgarbage("count") - before) / 10
+collectgarbage("restart")
+-- The harness's own widgets allocate a little per call; the old list made
+-- 700KB+ per rebuild at this size.
+check("rebuilding all 2,500 rows makes next to no garbage", perRebuild < 50, true)
+check("and the list is still whole", #picker.results >= #SHEETS, true)
+local keysSeen, twice = {}, 0
+for _, entry in ipairs(picker.results) do
+	if keysSeen[entry.key] then twice = twice + 1 end
+	keysSeen[entry.key] = true
+end
+check("with nothing listed twice after all that reuse", twice, 0)
+
+print("\n-- Art filtering matches precomputed lowercase names --")
+local lowered, realLower = 0, string.lower
+string.lower = function(s) lowered = lowered + 1; return realLower(s) end
+picker:SetMode("art")
+picker.filter:SetText("frame")
+lowered = 0
+picker.filter:SetText("framE")
+check("a warm search lowers the needle, not the names", lowered < 20, true)
+check("and finds the same art", picker.results[1].key ~= nil, true)
+string.lower = realLower
+
+print("\n-- Closing lets go of everything built from the catalogue --")
+local rowsOpen = ns.Sheets()
+local poolOpen = #picker.pool
+check("the pool is sized to the longest list shown", poolOpen >= #SHEETS, true)
+f:Hide()
+check("closing empties the pool", #picker.pool, 0)
+check("and the list", #picker.results, 0)
+check("the sheet rows are split afresh next time", ns.Sheets() ~= rowsOpen, true)
+
+-- The art index is rebuilt too, which means lowering every blob again.
+lowered = 0
+string.lower = function(s) lowered = lowered + 1; return realLower(s) end
+f:Show()
+picker.__OnShow(picker) -- the harness doesn't show children with their parent
+picker.filter:SetText("frame")
+check("the art index was dropped and is rebuilt on the next search", lowered > 2000, true)
+string.lower = realLower
+check("and the search works", picker.results[1] ~= nil, true)
+
+-- The rectangles for a sheet's art are asked of the client again as well.
+f:Load("Interface\\Minimap\\ObjectIconsAtlas")
+f:SetPickMode("art")
+local asked, realInfo = 0, C_Texture.GetAtlasInfo
+C_Texture.GetAtlasInfo = function(name) asked = asked + 1; return realInfo(name) end
+f:Refresh()
+local warmAsks = asked
+f:Hide()
+asked = 0
+f:Show()
+check("an open window reuses a sheet's rectangles", warmAsks < 100, true)
+check("a closed one lets them go", asked >= 499, true)
+check("and art mode still has its pieces", contains(f.gridHint.__text, "3 pieces"), true)
+C_Texture.GetAtlasInfo = realInfo
+f:SetPickMode("grid")
+picker:SetMode("sheets")
+picker.filter:SetText("")
+
 
 print(("\n%d checks, %d failures"):format(checks, failures))
 os.exit(failures == 0 and 0 or 1)

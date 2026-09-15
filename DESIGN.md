@@ -77,7 +77,10 @@ and shipped with the tool.
 ## Building the catalogue offline
 
 The generator (`tools/gen_sheets.lua`) constructs the sheet list from published
-data, then bakes it into a Lua table the addon loads at startup.
+data, then bakes it into a Lua file the addon loads at startup. The sheet list
+goes in as one string, a line per sheet, and is only split into rows when the
+window first opens: most sessions never open it, and the string is well under
+half the memory of the rows.
 
 The join is:
 
@@ -291,7 +294,7 @@ the window.
 
 The addon runs against a **stubbed platform**: a fake implementation of the game's
 API sufficient to load the real source and drive it. `luajit tests/test_texturizer.lua`
-runs **280 checks** with no game running, covering the coordinate arithmetic, the
+runs **325 checks** with no game running, covering the coordinate arithmetic, the
 cursor-to-cell hit test, rectangle selection and clamping, all four output formats,
 grid parsing, the browse panel's filtering, pinning and hover preview, art search
 and picking art off the sheet, saved-settings defaults and migration. It loads the

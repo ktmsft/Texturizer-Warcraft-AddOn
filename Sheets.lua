@@ -13,2526 +13,2526 @@
 
 local _, ns = ...
 
--- { path, group, art count, width, height, fileID, label if unnamed }
-ns.SHEETS = {
-	{ "Interface\\ Garrison\\DragonflightLandingPage", " Garrison", 23, 2048, 1024, 4723680 },
-	{ "", "(unnamed)", 2, 2048, 2048, 5426612, "kiosk" },
-	{ "", "(unnamed)", 2, 2048, 2048, 8116297, "housing-multiselect-fx" },
-	{ "", "(unnamed)", 1, 512, 512, 8116299, "housing-multiselect-fx" },
-	{ "Interface\\AchievementFrame\\AchievementToast", "AchievementFrame", 35, 1024, 1024, 4035524 },
-	{ "Interface\\AchievementFrame\\UIFrameAchievementWood", "AchievementFrame", 6, 128, 512, 4190829 },
-	{ "Interface\\AchievementFrame\\UIFrameAchievementWoodVertical", "AchievementFrame", 2, 256, 64, 4190831 },
-	{ "Interface\\AdventureMap\\AdventureMap", "AdventureMap", 29, 1024, 1024, 1251991 },
-	{ "Interface\\AdventureMap\\AdventureMapBorder", "AdventureMap", 1, 1024, 1024, 1270719 },
-	{ "Interface\\AdventureMap\\AdventureMapParchmentTile", "AdventureMap", 1, 512, 512, 1710518 },
-	{ "Interface\\AdventureMap\\AdventureMapTileBg", "AdventureMap", 1, 512, 512, 1270720 },
-	{ "Interface\\AlliedRaces\\AlliedRacesUnlockingFrame", "AlliedRaces", 15, 1024, 1024, 1699827 },
-	{ "Interface\\AlliedRaces\\AlliedRacesUnlockingFrameCrests", "AlliedRaces", 12, 512, 256, 1699829 },
-	{ "Interface\\AlliedRaces\\AlliedRacesUnlockingFrameModelBackgroundPart2", "AlliedRaces", 7, 1024, 2048, 1721812 },
-	{ "Interface\\AlliedRaces\\AlliedRacesUnlockingFrameModelBackground", "AlliedRaces", 5, 2048, 1024, 1699828 },
-	{ "Interface\\AlliedRaces\\AlliedRacesUnlockingFramePart2", "AlliedRaces", 2, 512, 1024, 1721752 },
-	{ "Interface\\AlliedRaces\\AlliedRacesUnlockingFrameVertical", "AlliedRaces", 1, 512, 16, 2406898 },
-	{ "Interface\\AnimCreate\\AnimCreateIcons", "AnimCreate", 7, 128, 128, 4070896 },
-	{ "Interface\\AnimaChannelingDevice\\AnimaChannelingDevice", "AnimaChannelingDevice", 38, 512, 512, 3566441 },
-	{ "Interface\\AnimaChannelingDevice\\AnimaChannelingDeviceLineAnima", "AnimaChannelingDevice", 6, 1024, 512, 3794129 },
-	{ "Interface\\AnimaChannelingDevice\\AnimaChannelingDeviceVertical", "AnimaChannelingDevice", 2, 32, 32, 3566465 },
-	{ "Interface\\AnimaChannelingDevice\\AnimaChannelingDeviceLineReinforceVerticalMask", "AnimaChannelingDevice", 1, 64, 64, 3801271 },
-	{ "Interface\\AnimaChannelingDevice\\AnimaChannelingDeviceLineVerticalMask", "AnimaChannelingDevice", 1, 64, 64, 3798337 },
-	{ "Interface\\Animations\\PowerSwirlAnimation", "Animations", 10, 512, 512, 3026061 },
-	{ "Interface\\ArenaEnemyFrame\\UIFrameArena", "ArenaEnemyFrame", 6, 64, 256, 4190843 },
-	{ "Interface\\ArenaEnemyFrame\\UIFrameArenaVertical", "ArenaEnemyFrame", 2, 128, 32, 4190845 },
-	{ "Interface\\Artifacts\\RelicForge", "Artifacts", 87, 1024, 1024, 1692887 },
-	{ "Interface\\Artifacts\\Artifacts", "Artifacts", 80, 1024, 1024, 1114519 },
-	{ "Interface\\Artifacts\\ArtifactRunes", "Artifacts", 22, 512, 512, 1269412 },
-	{ "Interface\\Artifacts\\ArtifactForge", "Artifacts", 12, 512, 1024, 1264908 },
-	{ "Interface\\Artifacts\\ArtifactUIDeathKnightFrost", "Artifacts", 5, 1024, 1024, 1137838 },
-	{ "Interface\\Artifacts\\ArtifactUIDemonHunter", "Artifacts", 5, 1024, 1024, 1127036 },
-	{ "Interface\\Artifacts\\ArtifactUIDruid", "Artifacts", 5, 1024, 1024, 1137880 },
-	{ "Interface\\Artifacts\\ArtifactUIHunter", "Artifacts", 5, 1024, 1024, 1254001 },
-	{ "Interface\\Artifacts\\ArtifactUIMageArcane", "Artifacts", 5, 1024, 1024, 1133995 },
-	{ "Interface\\Artifacts\\ArtifactUIMonk", "Artifacts", 5, 1024, 1024, 1254011 },
-	{ "Interface\\Artifacts\\ArtifactUIPaladin", "Artifacts", 5, 1024, 1024, 1127060 },
-	{ "Interface\\Artifacts\\ArtifactUIPriest", "Artifacts", 5, 1024, 1024, 1254010 },
-	{ "Interface\\Artifacts\\ArtifactUIPriestShadow", "Artifacts", 5, 1024, 1024, 1270728 },
-	{ "Interface\\Artifacts\\ArtifactUIRogue", "Artifacts", 5, 1024, 1024, 1137867 },
-	{ "Interface\\Artifacts\\ArtifactUIShaman", "Artifacts", 5, 1024, 1024, 1253950 },
-	{ "Interface\\Artifacts\\ArtifactUIWarlock", "Artifacts", 5, 1024, 1024, 1254012 },
-	{ "Interface\\Artifacts\\ArtifactUIWarrior", "Artifacts", 5, 1024, 1024, 1137853 },
-	{ "Interface\\Artifacts\\ArtifactAnim", "Artifacts", 3, 1024, 1024, 1593052 },
-	{ "Interface\\Artifacts\\ArtifactsHorizontal", "Artifacts", 2, 256, 256, 1237423 },
-	{ "Interface\\Artifacts\\RelicForgePreviewTraits", "Artifacts", 2, 512, 512, 1717764 },
-	{ "Interface\\Artifacts\\ArtifactAnim2", "Artifacts", 1, 512, 512, 1604223 },
-	{ "Interface\\Artifacts\\ArtifactUIShadow", "Artifacts", 1, 1024, 1024, 1401662 },
-	{ "Interface\\Artifacts\\ArtifactsVertical", "Artifacts", 1, 32, 256, 1237424 },
-	{ "Interface\\AubrieTestingAtlas\\AubrieTestingAtlas", "AubrieTestingAtlas", 1, 128, 128, 3554762 },
-	{ "Interface\\AuctionFrame\\AuctionHouse", "AuctionFrame", 49, 1024, 1024, 3046538 },
-	{ "Interface\\AuctionFrame\\AuctionHouseBackgrounds", "AuctionFrame", 10, 2048, 1024, 3054898 },
-	{ "Interface\\AuctionFrame\\Token", "AuctionFrame", 6, 1024, 512, 1090721 },
-	{ "Interface\\Azerite\\HeartOfAzeroth", "Azerite", 36, 2048, 2048, 2907423 },
-	{ "Interface\\Azerite\\Azerite", "Azerite", 22, 256, 1024, 1850060 },
-	{ "Interface\\Azerite\\HeartOfAzeroth2", "Azerite", 22, 2048, 2048, 2957979 },
-	{ "Interface\\Azerite\\AzeriteCenterBGRanks", "Azerite", 17, 2048, 1024, 1940745 },
-	{ "Interface\\Azerite\\AzeriteTooltip", "Azerite", 8, 128, 128, 2145052 },
-	{ "Interface\\Azerite\\AzeriteTitanBGRanks", "Azerite", 6, 2048, 2048, 1949857 },
-	{ "Interface\\Azerite\\HeartOfAzerothTooltip", "Azerite", 5, 32, 16, 3009120 },
-	{ "Interface\\Azerite\\AzeriteTitanBGGearRanks", "Azerite", 3, 2048, 1024, 2127652 },
-	{ "Interface\\Azerite\\AzeriteTitanBGGlowRanks", "Azerite", 3, 2048, 2048, 1949859 },
-	{ "Interface\\Azerite\\AzeriteTitanBGLights", "Azerite", 3, 2048, 2048, 2130975 },
-	{ "Interface\\Azerite\\AzeriteReforger", "Azerite", 2, 512, 256, 2130730 },
-	{ "Interface\\Azerite\\AzeriteTooltipVertical", "Azerite", 2, 32, 32, 4211373 },
-	{ "Interface\\Azerite\\Azeritebackground", "Azerite", 2, 2048, 1024, 1953314 },
-	{ "Interface\\Azerite\\AzeriteCenterBGEffect", "Azerite", 1, 128, 128, 2147885 },
-	{ "Interface\\Azerite\\AzeriteCenterBGFillingMask", "Azerite", 1, 128, 512, 2149101 },
-	{ "Interface\\Azerite\\AzeriteCenterBGGold", "Azerite", 1, 64, 512, 2148071 },
-	{ "Interface\\Azerite\\AzeriteCenterBGMask", "Azerite", 1, 1024, 1024, 2147844 },
-	{ "Interface\\Azerite\\AzeriteCenterBGMaskRank5", "Azerite", 1, 1024, 1024, 2442270 },
-	{ "Interface\\Azerite\\AzeriteCenterBGParticles", "Azerite", 1, 128, 512, 2147991 },
-	{ "Interface\\Azerite\\AzeriteGoldRingRanks", "Azerite", 1, 512, 512, 1949861 },
-	{ "Interface\\Azerite\\AzeriteGoldRingRanks2", "Azerite", 1, 1024, 1024, 2394219 },
-	{ "Interface\\Azerite\\AzeriteGoldRingRanks3", "Azerite", 1, 1024, 1024, 2394222 },
-	{ "Interface\\Azerite\\AzeriteGoldRingRanks4", "Azerite", 1, 2048, 2048, 2442273 },
-	{ "Interface\\Azerite\\AzeriteTitanBGGearRanks2", "Azerite", 1, 2048, 2048, 2442276 },
-	{ "Interface\\Azerite\\AzeriteTitanBGGlowRanks2", "Azerite", 1, 2048, 2048, 2442279 },
-	{ "Interface\\Azerite\\AzeriteTitanBGLights2", "Azerite", 1, 2048, 2048, 2451068 },
-	{ "Interface\\Azerite\\AzeriteTitanBGRanks2", "Azerite", 1, 2048, 2048, 2442314 },
-	{ "Interface\\Azerite\\AzeriteTitanBGRanks3", "Azerite", 1, 2048, 2048, 2442325 },
-	{ "Interface\\Azerite\\AzeriteTitanBGRanks31Gear", "Azerite", 1, 2048, 2048, 2451029 },
-	{ "Interface\\Azerite\\AzeriteTooltipBackground", "Azerite", 1, 64, 64, 4211375 },
-	{ "Interface\\BankFrame\\BankFrame", "BankFrame", 7, 256, 256, 5782246 },
-	{ "Interface\\BankFrame\\Bank", "BankFrame", 2, 256, 512, 997675 },
-	{ "Interface\\BankFrame\\BankFrameBackground", "BankFrame", 1, 256, 256, 5782252 },
-	{ "Interface\\BankFrame\\BankFrameVertical", "BankFrame", 1, 128, 256, 5779392 },
-	{ "Interface\\Barbershop\\DragonRidingCustomization", "Barbershop", 16, 1024, 512, 4636184 },
-	{ "Interface\\Barbershop\\Barbershop", "Barbershop", 4, 1024, 512, 1076034 },
-	{ "Interface\\Barbershop\\ChihuahuaBarbershopIcon", "Barbershop", 1, 256, 256, 6783768 },
-	{ "Interface\\Barbershop\\DragonRidingCustomizationCompanionROC", "Barbershop", 1, 256, 256, 7525967 },
-	{ "Interface\\Barbershop\\DragonRidingCustomizationPanthera", "Barbershop", 1, 256, 256, 7259256 },
-	{ "Interface\\Barbershop\\DragonRidingCustomizationPantheraIronHorde", "Barbershop", 1, 256, 256, 7259716 },
-	{ "Interface\\Barbershop\\DragonRidingSGIcon", "Barbershop", 1, 256, 256, 5340912 },
-	{ "Interface\\BattlefieldFrame\\BattlefieldMinimap", "BattlefieldFrame", 8, 256, 256, 2103955 },
-	{ "Interface\\BehaviorNotification\\UIBehaviorNotification", "BehaviorNotification", 15, 128, 128, 3074451 },
-	{ "Interface\\BehaviorNotification\\UIBehaviorNotificationHorizontal", "BehaviorNotification", 9, 256, 256, 3074454 },
-	{ "Interface\\BehaviorNotification\\UIBehaviorNotificationVertical", "BehaviorNotification", 6, 64, 256, 3074457 },
-	{ "Interface\\Buttons\\128RedButton", "Buttons", 34, 512, 2048, 1536801 },
-	{ "Interface\\Buttons\\ScrollBarProportional", "Buttons", 34, 256, 128, 4032003 },
-	{ "Interface\\Buttons\\128RedButtonPart2", "Buttons", 24, 1024, 512, 5933889 },
-	{ "Interface\\Buttons\\MinimalScrollbarProportional", "Buttons", 17, 128, 64, 4331838 },
-	{ "Interface\\Buttons\\MinimalScrollbarSmallProportional", "Buttons", 17, 64, 64, 5142787 },
-	{ "Interface\\buttons\\redbutton2x", "Buttons", 13, 256, 128, 4698972 },
-	{ "Interface\\buttons\\redbuttons", "Buttons", 13, 128, 64, 5262907 },
-	{ "Interface\\Buttons\\128GoldRedButton", "Buttons", 12, 512, 1024, 3856481 },
-	{ "Interface\\Buttons\\Dropdown", "Buttons", 10, 32, 512, 4336006 },
-	{ "Interface\\Buttons\\ListButtons", "Buttons", 7, 512, 512, 922036 },
-	{ "Interface\\Buttons\\RedButtonClassic", "Buttons", 7, 512, 256, 6795001 },
-	{ "Interface\\Buttons\\UIFrameSliderBar", "Buttons", 7, 16, 128, 4187261 },
-	{ "Interface\\Buttons\\BlueGoldButton", "Buttons", 6, 256, 128, 1093410 },
-	{ "Interface\\Buttons\\MinimalSliderBar", "Buttons", 6, 32, 128, 4567914 },
-	{ "Interface\\Buttons\\UIFrameButtons", "Buttons", 6, 128, 128, 3151826 },
-	{ "Interface\\Buttons\\MinimalScrollbarSmallVertical", "Buttons", 4, 64, 1024, 5142784 },
-	{ "Interface\\Buttons\\MinimalScrollbarVertical", "Buttons", 4, 64, 1024, 4332072 },
-	{ "Interface\\Buttons\\RedButtonRetail", "Buttons", 4, 256, 128, 6794850 },
-	{ "Interface\\Buttons\\ScrollBarProportionalHorizontal", "Buttons", 4, 1024, 128, 4033725 },
-	{ "Interface\\Buttons\\ScrollBarProportionalVertical", "Buttons", 4, 128, 1024, 4008100 },
-	{ "Interface\\Buttons\\128RedButton9Sliced", "Buttons", 3, 512, 512, 6794983 },
-	{ "Interface\\Buttons\\UIFrameSliderBarVertical", "Buttons", 2, 32, 8, 4187278 },
-	{ "Interface\\Buttons\\AdventureGuideMicrobuttonAlert", "Buttons", 1, 32, 32, 1377275 },
-	{ "Interface\\Buttons\\UIFrameSliderBarBackground", "Buttons", 1, 16, 16, 4187281 },
-	{ "Interface\\CDM\\CDMAdvanced", "CDM", 6, 512, 128, 7289697 },
-	{ "Interface\\ChatFrame\\ChatFrame", "CHATFRAME", 23, 256, 128, 1706035 },
-	{ "Interface\\CHATFRAME\\UIChatIcon", "CHATFRAME", 22, 256, 256, 4559068 },
-	{ "Interface\\CURSOR\\UICampaignQuestCursor2x", "CURSOR", 20, 512, 512, 4624272 },
-	{ "Interface\\CURSOR\\UIImportantQuestCursor2x", "CURSOR", 20, 512, 512, 5201666 },
-	{ "Interface\\CURSOR\\UILegendaryQuestCursor2x", "CURSOR", 20, 512, 512, 5148916 },
-	{ "Interface\\CURSOR\\UIQuestCursor2x", "CURSOR", 20, 512, 512, 6009167 },
-	{ "Interface\\Cursor\\Crosshair\\UICampaignQuestCrosshair2x", "CURSOR", 20, 512, 512, 6074863 },
-	{ "Interface\\Cursor\\Crosshair\\UIImportantQuestCrosshair2x", "CURSOR", 20, 512, 512, 6074860 },
-	{ "Interface\\Cursor\\Crosshair\\UILegendaryQuestCrosshair2x", "CURSOR", 20, 512, 512, 6074857 },
-	{ "Interface\\Cursor\\Crosshair\\UIQuestCrosshair2x", "CURSOR", 20, 512, 512, 6074842 },
-	{ "Interface\\Cursor\\Crosshair\\UIRecurringQuestCrosshair2x", "CURSOR", 20, 512, 512, 6074839 },
-	{ "Interface\\Cursor\\Crosshair\\UIWrapperQuestCrosshair2x", "CURSOR", 20, 512, 512, 6074836 },
-	{ "Interface\\cursor\\UIRepeatableQuestCursor2x", "CURSOR", 20, 512, 512, 5376508 },
-	{ "Interface\\cursor\\UIWrapperQuestCursor2x", "CURSOR", 20, 512, 512, 5376505 },
-	{ "Interface\\CURSOR\\UITransmogrifyCursor2x", "CURSOR", 11, 512, 256, 6119960 },
-	{ "Interface\\CURSOR\\CROSSHAIR\\UIInnkeeperCrosshair2x", "CURSOR", 10, 512, 256, 6152862 },
-	{ "Interface\\CURSOR\\Crosshair\\UIInspectCrosshair2x", "CURSOR", 10, 512, 256, 6838848 },
-	{ "Interface\\CURSOR\\UIAttackCursor2x", "CURSOR", 10, 512, 256, 6006445 },
-	{ "Interface\\CURSOR\\UIBroomCursor2x", "CURSOR", 10, 512, 256, 6718444 },
-	{ "Interface\\CURSOR\\UIBuyCursor2x", "CURSOR", 10, 512, 256, 5008295 },
-	{ "Interface\\CURSOR\\UICastCursor2x", "CURSOR", 10, 512, 256, 5008297 },
-	{ "Interface\\CURSOR\\UICrosshairsCursor2x", "CURSOR", 10, 512, 256, 6158300 },
-	{ "Interface\\CURSOR\\UICursor2x", "CURSOR", 10, 512, 256, 4489300 },
-	{ "Interface\\CURSOR\\UICursorArchitect2x", "CURSOR", 10, 512, 256, 7959537 },
-	{ "Interface\\CURSOR\\UICursorBastionTeleporter2x", "CURSOR", 10, 512, 256, 7958132 },
-	{ "Interface\\CURSOR\\UICursorDisarmTrap2x", "CURSOR", 10, 512, 256, 7958133 },
-	{ "Interface\\CURSOR\\UICursorEngineerSkin2x", "CURSOR", 10, 512, 256, 7958135 },
-	{ "Interface\\CURSOR\\UICursorFishing2x", "CURSOR", 10, 512, 256, 7958139 },
-	{ "Interface\\CURSOR\\UICursorGather2x", "CURSOR", 10, 512, 256, 7958141 },
-	{ "Interface\\CURSOR\\UICursorGunner2x", "CURSOR", 10, 512, 256, 7958143 },
-	{ "Interface\\CURSOR\\UICursorMapPin2x", "CURSOR", 10, 512, 256, 7958145 },
-	{ "Interface\\CURSOR\\UICursorMine2x", "CURSOR", 10, 512, 256, 7958147 },
-	{ "Interface\\CURSOR\\UICursorMissions2x", "CURSOR", 10, 512, 256, 7958149 },
-	{ "Interface\\CURSOR\\UICursorMove2x", "CURSOR", 10, 512, 256, 7958151 },
-	{ "Interface\\CURSOR\\UICursorPVP2x", "CURSOR", 10, 512, 256, 7958159 },
-	{ "Interface\\CURSOR\\UICursorPetBattleGreen2x", "CURSOR", 10, 512, 256, 7958153 },
-	{ "Interface\\CURSOR\\UICursorPetBattleYellow2x", "CURSOR", 10, 512, 256, 7958155 },
-	{ "Interface\\CURSOR\\UICursorPetting2x", "CURSOR", 10, 512, 256, 7958157 },
-	{ "Interface\\CURSOR\\UICursorReforge2x", "CURSOR", 10, 512, 256, 7958161 },
-	{ "Interface\\CURSOR\\UICursorSawBlade2x", "CURSOR", 10, 512, 256, 7958163 },
-	{ "Interface\\CURSOR\\UICursorSizeLeft2x", "CURSOR", 10, 512, 256, 7958165 },
-	{ "Interface\\CURSOR\\UICursorSizeRight2x", "CURSOR", 10, 512, 256, 7958192 },
-	{ "Interface\\CURSOR\\UICursorSkin2x", "CURSOR", 10, 512, 256, 7958194 },
-	{ "Interface\\CURSOR\\UICursorSkinAlliance2x", "CURSOR", 10, 512, 256, 7958196 },
-	{ "Interface\\CURSOR\\UICursorSkinHorde2x", "CURSOR", 10, 512, 256, 7958198 },
-	{ "Interface\\CURSOR\\UICursorThumbsup2x", "CURSOR", 10, 512, 256, 7958200 },
-	{ "Interface\\CURSOR\\UICursorWorkOrders2x", "CURSOR", 10, 512, 256, 7958202 },
-	{ "Interface\\CURSOR\\UIDirectionsCursor2x", "CURSOR", 10, 512, 256, 6158309 },
-	{ "Interface\\CURSOR\\UIDriverCursor2x", "CURSOR", 10, 512, 256, 6914202 },
-	{ "Interface\\CURSOR\\UIGearEnchantCursor2x", "CURSOR", 10, 512, 256, 5650059 },
-	{ "Interface\\CURSOR\\UIInnkeeperCursor2x", "CURSOR", 10, 512, 256, 6152859 },
-	{ "Interface\\CURSOR\\UIInspectCursor2x", "CURSOR", 10, 512, 256, 6838828 },
-	{ "Interface\\CURSOR\\UIInteractCursor2x", "CURSOR", 10, 512, 256, 4891904 },
-	{ "Interface\\CURSOR\\UILockCursor2x", "CURSOR", 10, 512, 256, 4954108 },
-	{ "Interface\\CURSOR\\UILootAllCursor2x", "CURSOR", 10, 512, 256, 5008300 },
-	{ "Interface\\CURSOR\\UIMailCursor2x", "CURSOR", 10, 512, 256, 5008302 },
-	{ "Interface\\CURSOR\\UIPaletteCursor2x", "CURSOR", 10, 512, 256, 6718453 },
-	{ "Interface\\CURSOR\\UIPickupCursor2x", "CURSOR", 10, 512, 256, 5159888 },
-	{ "Interface\\CURSOR\\UIPingCursor2x", "CURSOR", 10, 512, 256, 5347561 },
-	{ "Interface\\CURSOR\\UIRepairCursor2x", "CURSOR", 10, 512, 256, 6119904 },
-	{ "Interface\\CURSOR\\UIRepairnpcCursor2x", "CURSOR", 10, 512, 256, 6119898 },
-	{ "Interface\\CURSOR\\UISpeakCursor2x", "CURSOR", 10, 512, 256, 6158317 },
-	{ "Interface\\CURSOR\\UIStableMasterCursor2x", "CURSOR", 10, 512, 256, 6161842 },
-	{ "Interface\\CURSOR\\UITrackCrosshair2x", "CURSOR", 10, 512, 256, 6393129 },
-	{ "Interface\\CURSOR\\UITrackCursor2x", "CURSOR", 10, 512, 256, 5204801 },
-	{ "Interface\\CURSOR\\UITrainerCursor2x", "CURSOR", 10, 512, 256, 5008304 },
-	{ "Interface\\CURSOR\\UIVehicleCursor2x", "CURSOR", 10, 512, 256, 6119968 },
-	{ "Interface\\CURSOR\\UIWildPetsCursor2x", "CURSOR", 10, 512, 256, 7791861 },
-	{ "Interface\\CURSOR\\crosshair\\UIDriverCrosshair2x", "CURSOR", 10, 512, 256, 6914207 },
-	{ "Interface\\Cursor\\Crosshair\\OpenhandCrosshair2x", "CURSOR", 10, 512, 256, 6075270 },
-	{ "Interface\\Cursor\\Crosshair\\UIAttackCrosshair2x", "CURSOR", 10, 512, 256, 6075088 },
-	{ "Interface\\Cursor\\Crosshair\\UIBroomCrosshair2x", "CURSOR", 10, 512, 256, 7382286 },
-	{ "Interface\\Cursor\\Crosshair\\UIBuyCrosshair2x", "CURSOR", 10, 512, 256, 6075043 },
-	{ "Interface\\Cursor\\Crosshair\\UICastCrosshair2x", "CURSOR", 10, 512, 256, 6116529 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshair2x", "CURSOR", 10, 512, 256, 6116532 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairArchitect2x", "CURSOR", 10, 512, 256, 7959502 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairBastionTeleporter2x", "CURSOR", 10, 512, 256, 7958206 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairDisarmTrap2x", "CURSOR", 10, 512, 256, 7958209 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairFishing2x", "CURSOR", 10, 512, 256, 7958213 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairGather2x", "CURSOR", 10, 512, 256, 7958221 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairGunner2x", "CURSOR", 10, 512, 256, 7958223 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairMapPin2x", "CURSOR", 10, 512, 256, 7958225 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairMine2x", "CURSOR", 10, 512, 256, 7958227 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairMissions2x", "CURSOR", 10, 512, 256, 7958571 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairMove2x", "CURSOR", 10, 512, 256, 7958573 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairPVP2x", "CURSOR", 10, 512, 256, 7958581 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairPetBattleGreen2x", "CURSOR", 10, 512, 256, 7958575 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairPetBattleYellow2x", "CURSOR", 10, 512, 256, 7958577 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairPetting2x", "CURSOR", 10, 512, 256, 7958579 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairReforge2x", "CURSOR", 10, 512, 256, 7958583 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairSawBlade2x", "CURSOR", 10, 512, 256, 7958585 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairSizeLeft2x", "CURSOR", 10, 512, 256, 7958587 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairSizeRight2x", "CURSOR", 10, 512, 256, 7958589 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairSkin2x", "CURSOR", 10, 512, 256, 7958594 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairSkinAlliance2x", "CURSOR", 10, 512, 256, 7958603 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairSkinHorde2x", "CURSOR", 10, 512, 256, 7958610 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairThumbsup2x", "CURSOR", 10, 512, 256, 7958619 },
-	{ "Interface\\Cursor\\Crosshair\\UICrosshairWorkOrders2x", "CURSOR", 10, 512, 256, 7958632 },
-	{ "Interface\\Cursor\\Crosshair\\UIGearEnchantCrosshair2x", "CURSOR", 10, 512, 256, 6116631 },
-	{ "Interface\\Cursor\\Crosshair\\UIInteractCrosshair2x", "CURSOR", 10, 512, 256, 6075055 },
-	{ "Interface\\Cursor\\Crosshair\\UILockCrosshair2x", "CURSOR", 10, 512, 256, 6075469 },
-	{ "Interface\\Cursor\\Crosshair\\UILootAllCrosshair2x", "CURSOR", 10, 512, 256, 6116514 },
-	{ "Interface\\Cursor\\Crosshair\\UIMailCrosshair2x", "CURSOR", 10, 512, 256, 6075016 },
-	{ "Interface\\Cursor\\Crosshair\\UIOpenhandCrosshair2x", "CURSOR", 10, 512, 256, 6075273 },
-	{ "Interface\\Cursor\\Crosshair\\UIOpenhandglowCrosshair2x", "CURSOR", 10, 512, 256, 6075276 },
-	{ "Interface\\Cursor\\Crosshair\\UIPaletteCrosshair2x", "CURSOR", 10, 512, 256, 7380706 },
-	{ "Interface\\Cursor\\Crosshair\\UIPickLockCrosshair2x", "CURSOR", 10, 512, 256, 6075466 },
-	{ "Interface\\Cursor\\Crosshair\\UIPickupCrosshair2x", "CURSOR", 10, 512, 256, 6075058 },
-	{ "Interface\\Cursor\\Crosshair\\UIQuestinteractCrosshair2x", "CURSOR", 10, 512, 256, 6075065 },
-	{ "Interface\\Cursor\\Crosshair\\UIRepairCrosshair2x", "CURSOR", 10, 512, 256, 6119907 },
-	{ "Interface\\Cursor\\Crosshair\\UIRepairnpcCrosshair2x", "CURSOR", 10, 512, 256, 6119901 },
-	{ "Interface\\Cursor\\Crosshair\\UIStableMasterCrosshair2x", "CURSOR", 10, 512, 256, 6161863 },
-	{ "Interface\\Cursor\\Crosshair\\UITaxiCrosshair2x", "CURSOR", 10, 512, 256, 6075030 },
-	{ "Interface\\Cursor\\Crosshair\\UITrainerCrosshair2x", "CURSOR", 10, 512, 256, 6075035 },
-	{ "Interface\\Cursor\\Crosshair\\UITransmogrifyCrosshair2x", "CURSOR", 10, 512, 256, 6119963 },
-	{ "Interface\\Cursor\\Crosshair\\UIVehicleCrosshair2x", "CURSOR", 10, 512, 256, 6119971 },
-	{ "Interface\\Cursor\\OpenhandCursor2x", "CURSOR", 10, 512, 256, 6033665 },
-	{ "Interface\\Cursor\\UIPickLockCursor2x", "CURSOR", 10, 512, 256, 6075457 },
-	{ "Interface\\Cursor\\UIResizeCursor2x", "CURSOR", 10, 512, 256, 6726947 },
-	{ "Interface\\Cursor\\UITaxiCursor2x", "CURSOR", 10, 512, 256, 6075027 },
-	{ "Interface\\Cursor\\crosshair\\UIGrabbinghandCrosshair2x", "CURSOR", 10, 512, 256, 6727029 },
-	{ "Interface\\cursor\\UIAxeCursor2x", "CURSOR", 10, 512, 256, 7704507 },
-	{ "Interface\\cursor\\UIGrabbinghandCursor2x", "CURSOR", 10, 512, 256, 6727026 },
-	{ "Interface\\cursor\\UIHoldinghandCursor2x", "CURSOR", 10, 512, 256, 6727032 },
-	{ "Interface\\cursor\\UIOpenhandCursor2x", "CURSOR", 10, 512, 256, 5196718 },
-	{ "Interface\\cursor\\UIOpenhandglowCursor2x", "CURSOR", 10, 512, 256, 5224859 },
-	{ "Interface\\cursor\\UIQuestinteractCursor2x", "CURSOR", 10, 512, 256, 5196721 },
-	{ "Interface\\cursor\\crosshair\\UIAxeCrosshair2x", "CURSOR", 10, 512, 256, 7704509 },
-	{ "Interface\\cursor\\crosshair\\UIHoldinghandCrosshair2x", "CURSOR", 10, 512, 256, 6727202 },
-	{ "Interface\\CURSOR\\UIItemCursor2x", "CURSOR", 5, 256, 256, 4627473 },
-	{ "Interface\\Calendar\\Calendar", "Calendar", 1, 128, 128, 986189 },
-	{ "Interface\\CameraGuy\\CameraGuyAssets", "CameraGuy", 34, 256, 256, 3307666 },
-	{ "Interface\\CastingBar\\UICastingBar", "CastingBar", 37, 512, 256, 4505182 },
-	{ "Interface\\CastingBar\\UICastingBar2x", "CastingBar", 36, 1024, 512, 4505194 },
-	{ "Interface\\CastingBar\\UICastingBarFX", "CastingBar", 22, 1024, 512, 4549775 },
-	{ "Interface\\CastingBar\\UICastingBarChannelMask", "CastingBar", 1, 128, 128, 4550462 },
-	{ "Interface\\CastingBar\\UICastingBarCraftMask", "CastingBar", 1, 512, 32, 4549874 },
-	{ "Interface\\CastingBar\\UICastingBarFullMask", "CastingBar", 1, 512, 32, 4550035 },
-	{ "Interface\\CastingBar\\UICastingBarStandardEnergyMask", "CastingBar", 1, 420, 24, 4550359 },
-	{ "Interface\\CastingBar\\UICastingBarStandardFlipbook", "CastingBar", 1, 1024, 256, 4549096 },
-	{ "Interface\\Challenges\\ChallengeModeHud", "Challenges", 19, 1024, 512, 1061072 },
-	{ "Interface\\Challenges\\ChallengeMode", "Challenges", 14, 1024, 1024, 1336637 },
-	{ "Interface\\Challenges\\ChallengeModeRunes", "Challenges", 13, 1024, 1024, 1337560 },
-	{ "Interface\\Challenges\\ChallengeModeTab", "Challenges", 11, 2048, 1024, 2134158 },
-	{ "Interface\\Challenges\\ChallengeModeMedals", "Challenges", 6, 512, 512, 5220977 },
-	{ "Interface\\CharacterSelection\\TimerunningGlues", "CharacterSelection", 15, 2048, 2048, 5735000 },
-	{ "Interface\\CharacterSelection\\TimerunningGluesLegion", "CharacterSelection", 14, 2048, 1024, 7333277 },
-	{ "Interface\\CharacterSelection\\TimerunningFX", "CharacterSelection", 7, 1024, 1024, 5755614 },
-	{ "Interface\\CharacterSelection\\CharacterSelectionHordeAllianceIcon", "CharacterSelection", 2, 64, 64, 3061439 },
-	{ "Interface\\CharacterSelection\\CharacterSelectionAssets", "CharacterSelection", 1, 512, 128, 5216552 },
-	{ "Interface\\CharacterSelection\\TimerunningFXActiveEventMask", "CharacterSelection", 1, 512, 512, 5772713 },
-	{ "Interface\\CharacterSelection\\TimerunningFXButtonMask", "CharacterSelection", 1, 256, 256, 5755628 },
-	{ "Interface\\CharacterSelection\\TimerunningFXFixedSizeFrameMask", "CharacterSelection", 1, 512, 512, 5761492 },
-	{ "Interface\\CharacterSelection\\TimerunningFXFlipbook", "CharacterSelection", 1, 2048, 2048, 5755612 },
-	{ "Interface\\CharacterSelection\\TimerunningFXFrameMask", "CharacterSelection", 1, 128, 128, 5758112 },
-	{ "Interface\\CharacterSelection\\TimerunningFXTopHUDMask", "CharacterSelection", 1, 512, 512, 5875463 },
-	{ "Interface\\Characterframe\\UIFrameCharacterParty", "Characterframe", 6, 64, 256, 4187221 },
-	{ "Interface\\Characterframe\\UIFrameCharacterPartyVertical", "Characterframe", 2, 128, 32, 4187257 },
-	{ "Interface\\CharacterFrame\\EquipmentManager", "Characterframe", 1, 32, 32, 1585761 },
-	{ "Interface\\Characterframe\\UIFrameCharacterPartyBackground", "Characterframe", 1, 32, 32, 4187254 },
-	{ "Interface\\ChromieTime\\ChromieTimeUI", "ChromieTime", 25, 2048, 2048, 3489247 },
-	{ "Interface\\Clickcast\\ClickCast", "Clickcast", 5, 512, 512, 4238849 },
-	{ "Interface\\Collections\\UICampCollection", "Collections", 18, 1024, 1024, 6375814 },
-	{ "Interface\\Collections\\UICampCollection2x", "Collections", 18, 2048, 2048, 6375817 },
-	{ "Interface\\Collections\\Collections", "Collections", 17, 512, 512, 984826 },
-	{ "Interface\\Collections\\CollectionsBackgroundTile", "Collections", 1, 256, 256, 984835 },
-	{ "Interface\\Common\\CommonDropdown", "Common", 52, 512, 256, 5390329 },
-	{ "Interface\\Common\\CommonDropdown2x", "Common", 52, 1024, 512, 5412379 },
-	{ "Interface\\Common\\VoiceChat", "Common", 41, 512, 256, 1677861 },
-	{ "Interface\\Common\\CommonIcons", "Common", 34, 2048, 1024, 3487944 },
-	{ "Interface\\Common\\OptionsLanguages", "Common", 30, 1024, 1024, 5454851 },
-	{ "Interface\\Common\\CommonButtonTertiary", "Common", 24, 256, 256, 5534021 },
-	{ "Interface\\Common\\CommonButtonTertiary2x", "Common", 24, 512, 512, 5534024 },
-	{ "Interface\\Common\\ParchmentPopup", "Common", 14, 1024, 1024, 2460936 },
-	{ "Interface\\Common\\CommonButtonAssets", "Common", 7, 128, 64, 7152002 },
-	{ "Interface\\Common\\CommonButtonAssets2x", "Common", 7, 256, 128, 7152005 },
-	{ "Interface\\Common\\CurrencyWindow", "Common", 7, 1024, 512, 5882640 },
-	{ "Interface\\Common\\CommonDropdownSettings", "Common", 6, 128, 64, 7518377 },
-	{ "Interface\\Common\\CommonDropdownSettings2x", "Common", 6, 256, 128, 7518368 },
-	{ "Interface\\Common\\CommonDropdownShareToChat", "Common", 6, 128, 64, 7951648 },
-	{ "Interface\\Common\\CommonDropdownShareToChat2x", "Common", 6, 256, 128, 7951658 },
-	{ "Interface\\Common\\CommonForms", "Common", 6, 512, 256, 3488277 },
-	{ "Interface\\Common\\CommonSearch", "Common", 6, 256, 128, 3281887 },
-	{ "Interface\\Common\\CommonButtons", "Common", 5, 1024, 1024, 3534438 },
-	{ "Interface\\Common\\Search", "Common", 5, 512, 128, 1047875 },
-	{ "Interface\\Common\\XPBarAnim", "Common", 5, 128, 64, 1098846 },
-	{ "Interface\\Common\\CommonButtonsDropdown", "Common", 4, 64, 64, 4496242 },
-	{ "Interface\\Common\\CommonButtonGreenGlow", "Common", 3, 256, 64, 4927890 },
-	{ "Interface\\Common\\CommonButtonGreenGlowHorizontal", "Common", 3, 16, 128, 4952341 },
-	{ "Interface\\Common\\CommonButtonList", "Common", 3, 128, 32, 8033673 },
-	{ "Interface\\Common\\CommonButtonList2x", "Common", 3, 256, 64, 8033671 },
-	{ "Interface\\Common\\CommonCoinbox", "Common", 3, 32, 128, 4701877 },
-	{ "Interface\\Common\\CommonCurrencybox", "Common", 3, 32, 128, 4701880 },
-	{ "Interface\\Common\\CommonSideTab", "Common", 3, 128, 128, 8033669 },
-	{ "Interface\\Common\\CommonSideTab2x", "Common", 3, 256, 256, 8033667 },
-	{ "Interface\\common\\MinimalCheckbox", "Common", 3, 64, 64, 4614134 },
-	{ "Interface\\Common\\CommonSearchBar", "Common", 2, 64, 32, 7523984 },
-	{ "Interface\\Common\\CommonSearchBar2x", "Common", 2, 128, 64, 7524021 },
-	{ "Interface\\COMMON\\FavoritesIcon", "Common", 1, 32, 32, 922035 },
-	{ "Interface\\Common\\BlueMenuRing", "Common", 1, 128, 128, 922034 },
-	{ "Interface\\Common\\CommonCheckbox", "Common", 1, 32, 32, 2565635 },
-	{ "Interface\\Common\\CommonCurrencyBoxAssets", "Common", 1, 32, 32, 7368705 },
-	{ "Interface\\Common\\CommonCurrencyBoxAssets2x", "Common", 1, 64, 64, 7368707 },
-	{ "Interface\\Common\\CommonIconMask", "Common", 1, 64, 64, 2922100 },
-	{ "Interface\\Common\\CommonInsideFrame", "Common", 1, 128, 128, 8033665 },
-	{ "Interface\\Common\\CommonInsideFrame2x", "Common", 1, 256, 256, 8033663 },
-	{ "Interface\\Common\\CommonLoadingSpinnerCircle", "Common", 1, 512, 512, 4861554 },
-	{ "Interface\\Common\\CommonMaskCircle", "Common", 1, 256, 256, 5757702 },
-	{ "Interface\\Common\\CommonMaskSemicircleLeft", "Common", 1, 256, 256, 5752111 },
-	{ "Interface\\Common\\CommonMaskSemicircleRight", "Common", 1, 256, 256, 5752114 },
-	{ "Interface\\Common\\CommonRoundHighlight", "Common", 1, 128, 128, 2962127 },
-	{ "Interface\\Common\\InsetShadow", "Common", 1, 512, 512, 1412307 },
-	{ "Interface\\ContainerFrame\\Bags", "ContainerFrame", 28, 512, 256, 969828 },
-	{ "Interface\\ContainerFrame\\BagSlots2x", "ContainerFrame", 10, 512, 128, 4691255 },
-	{ "Interface\\ContainerFrame\\BagsItemBankSlot2x", "ContainerFrame", 1, 64, 64, 4731887 },
-	{ "Interface\\ContainerFrame\\BagsItemSlot2x", "ContainerFrame", 1, 64, 64, 4701874 },
-	{ "Interface\\ContainerFrame\\CosmeticIconBorder", "ContainerFrame", 1, 128, 128, 3892705 },
-	{ "Interface\\CorruptedItems\\CorruptedTooltip", "CorruptedItems", 7, 128, 128, 3176481 },
-	{ "Interface\\CorruptedItems\\CorruptedCharacterSheet", "CorruptedItems", 3, 256, 128, 3176469 },
-	{ "Interface\\CorruptedItems\\CorruptedCleanseReforger", "CorruptedItems", 3, 512, 512, 3174636 },
-	{ "Interface\\CorruptedItems\\CorruptedTooltipVertical", "CorruptedItems", 2, 32, 32, 4211377 },
-	{ "Interface\\CorruptedItems\\CorruptedInventoryIcon", "CorruptedItems", 1, 128, 128, 3176475 },
-	{ "Interface\\CorruptedItems\\CorruptedTooltipBackground", "CorruptedItems", 1, 64, 64, 4211393 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceCelebration", "CovenantChoice", 20, 1024, 512, 3743728 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceUI", "CovenantChoice", 14, 512, 2048, 3533320 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceOfferingsKyrian", "CovenantChoice", 9, 1024, 1024, 3533392 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceOfferingsNecrolords", "CovenantChoice", 9, 1024, 1024, 3641162 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceOfferingsNightFae", "CovenantChoice", 9, 1024, 1024, 3641160 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceOfferingsVenthyr", "CovenantChoice", 9, 1024, 1024, 3533399 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceScrollingBackgroundNecrolords", "CovenantChoice", 2, 2048, 2048, 3533413 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceScrollingBackgroundKyrian", "CovenantChoice", 1, 2048, 1024, 3533406 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceScrollingBackgroundNightFae", "CovenantChoice", 1, 2048, 1024, 3533416 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceScrollingBackgroundVenthyr", "CovenantChoice", 1, 2048, 1024, 3533409 },
-	{ "Interface\\CovenantChoice\\CovenantChoiceUIMask", "CovenantChoice", 1, 1024, 1024, 3562818 },
-	{ "Interface\\CovenantRenown\\CovenantRenownUI", "CovenantRenown", 20, 1024, 512, 3893175 },
-	{ "Interface\\CovenantRenown\\CovenantRenownVenthyr", "CovenantRenown", 18, 2048, 512, 3893178 },
-	{ "Interface\\CovenantRenown\\CovenantRenownNecrolord", "CovenantRenown", 17, 2048, 1024, 3893184 },
-	{ "Interface\\CovenantRenown\\CovenantRenownKyrian", "CovenantRenown", 16, 1024, 1024, 3893187 },
-	{ "Interface\\CovenantRenown\\CovenantRenownNightfae", "CovenantRenown", 16, 1024, 1024, 3893181 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsCentaur", "CovenantRenown", 8, 1024, 1024, 4726580 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsDream", "CovenantRenown", 8, 1024, 1024, 5389682 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsExpedition", "CovenantRenown", 8, 1024, 1024, 4726588 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsNiffen", "CovenantRenown", 8, 1024, 1024, 5104078 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsPlunderstorm", "CovenantRenown", 8, 1024, 1024, 5607489 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsTuskarr", "CovenantRenown", 8, 1024, 1024, 4726586 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsValdrakken", "CovenantRenown", 8, 1024, 1024, 4726583 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsCandle", "CovenantRenown", 8, 1024, 1024, 5931776 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsFlame", "CovenantRenown", 8, 1024, 1024, 5931813 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsKaresh", "CovenantRenown", 8, 1024, 1024, 6917685 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsManaforgeVandals", "CovenantRenown", 8, 1024, 1024, 7241931 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsNightfall", "CovenantRenown", 8, 1024, 1024, 6660921 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsRocket", "CovenantRenown", 8, 1024, 1024, 6252696 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsStars", "CovenantRenown", 8, 1024, 1024, 6351802 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsStorm", "CovenantRenown", 8, 1024, 1024, 5930263 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsWeb", "CovenantRenown", 8, 1024, 1024, 5931967 },
-	{ "Interface\\CovenantRenown\\CovenantRenownHexagonMask", "CovenantRenown", 1, 64, 64, 3893512 },
-	{ "Interface\\CovenantRenown\\CovenantRenownScrollMask", "CovenantRenown", 1, 1024, 128, 3894493 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsCentaurBackground", "CovenantRenown", 1, 1024, 1024, 4726196 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsDreamBackground", "CovenantRenown", 1, 1024, 1024, 5389679 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsExpeditionBackground", "CovenantRenown", 1, 1024, 1024, 4748832 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsNiffenBackground", "CovenantRenown", 1, 1024, 1024, 5104071 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsPlunderstormBackground", "CovenantRenown", 1, 1024, 1024, 5607429 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsTuskarrBackground", "CovenantRenown", 1, 1024, 1024, 4726203 },
-	{ "Interface\\CovenantRenown\\DragonflightMajorFactionsValdrakkenBackground", "CovenantRenown", 1, 1024, 1024, 4726199 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsCandleBackground", "CovenantRenown", 1, 1024, 1024, 5931797 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsFlameBackground", "CovenantRenown", 1, 1024, 1024, 5931808 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsKareshBackground", "CovenantRenown", 1, 1024, 1024, 6917688 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsManaforgeVandalsBackground", "CovenantRenown", 1, 1024, 1024, 7241933 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsNightfallBackground", "CovenantRenown", 1, 1024, 1024, 6660934 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsRocketBackground", "CovenantRenown", 1, 1024, 1024, 6252693 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsStarsBackground", "CovenantRenown", 1, 1024, 1024, 6351645 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsStormBackground", "CovenantRenown", 1, 1024, 1024, 5930260 },
-	{ "Interface\\CovenantRenown\\TheWarWithinMajorFactionsWebBackground", "CovenantRenown", 1, 1024, 1024, 5931849 },
-	{ "Interface\\CovenantRenown\\UIJourneysDelverewardiconringMask", "CovenantRenown", 1, 64, 64, 7703587 },
-	{ "Interface\\CovenantRenown\\UIJourneysDelverewardiconsquareMask", "CovenantRenown", 1, 64, 64, 7703610 },
-	{ "Interface\\CovenantRenown\\uijourneysdelverewardiconoctagonMask", "CovenantRenown", 1, 64, 64, 7703585 },
-	{ "Interface\\covenantRenown\\UIJourneysScrollMask", "CovenantRenown", 1, 512, 512, 7725419 },
-	{ "Interface\\covenantRenown\\UIJourneysScrollMask2x", "CovenantRenown", 1, 1024, 1024, 7725423 },
-	{ "Interface\\CovenantSanctum\\CovenantSanctumNightfae", "CovenantSanctum", 21, 2048, 1024, 3586254 },
-	{ "Interface\\CovenantSanctum\\CovenantSanctumNecrolord", "CovenantSanctum", 20, 2048, 1024, 3640934 },
-	{ "Interface\\CovenantSanctum\\CovenantSanctumKyrian", "CovenantSanctum", 18, 2048, 1024, 3546365 },
-	{ "Interface\\CovenantSanctum\\CovenantSanctumVenthyr", "CovenantSanctum", 17, 2048, 1024, 3586251 },
-	{ "Interface\\CovenantSanctum\\CovenantSanctumUI", "CovenantSanctum", 12, 1024, 512, 3546362 },
-	{ "Interface\\CovenantSanctum\\CovenantSanctumReservoirTiles", "CovenantSanctum", 2, 2048, 512, 3948795 },
-	{ "Interface\\CovenantSanctum\\CovenantSanctumReservoirTiles2", "CovenantSanctum", 1, 512, 1024, 3949622 },
-	{ "Interface\\Credits\\CreditsScreenAssets", "Credits", 7, 512, 2048, 3794769 },
-	{ "Interface\\Credits\\CreditsScreenBackground0WOW", "Credits", 1, 512, 512, 3804618 },
-	{ "Interface\\Credits\\CreditsScreenBackground10TheWarWithin", "Credits", 1, 512, 512, 5703596 },
-	{ "Interface\\Credits\\CreditsScreenBackground11Midnight", "Credits", 1, 512, 512, 7242873 },
-	{ "Interface\\Credits\\CreditsScreenBackground1BC", "Credits", 1, 512, 512, 3794799 },
-	{ "Interface\\Credits\\CreditsScreenBackground2WOTLK", "Credits", 1, 512, 512, 3804676 },
-	{ "Interface\\Credits\\CreditsScreenBackground3Cataclysm", "Credits", 1, 512, 512, 3804682 },
-	{ "Interface\\Credits\\CreditsScreenBackground4MOP", "Credits", 1, 512, 512, 3804688 },
-	{ "Interface\\Credits\\CreditsScreenBackground5WOD", "Credits", 1, 512, 512, 3804696 },
-	{ "Interface\\Credits\\CreditsScreenBackground6Legion", "Credits", 1, 512, 512, 3794855 },
-	{ "Interface\\Credits\\CreditsScreenBackground7BFA", "Credits", 1, 512, 512, 3804699 },
-	{ "Interface\\Credits\\CreditsScreenBackground8Shadowlands", "Credits", 1, 512, 512, 3794893 },
-	{ "Interface\\Credits\\CreditsScreenBackground9Dragonflight", "Credits", 1, 512, 512, 4547578 },
-	{ "Interface\\Credits\\CreditsScreenKeyart0WOW", "Credits", 1, 2048, 1024, 3804588 },
-	{ "Interface\\Credits\\CreditsScreenKeyart10TheWarWithin", "Credits", 1, 2048, 1024, 5703593 },
-	{ "Interface\\Credits\\CreditsScreenKeyart11Midnight", "Credits", 1, 2048, 1024, 7242870 },
-	{ "Interface\\Credits\\CreditsScreenKeyart1BC", "Credits", 1, 2048, 1024, 3794944 },
-	{ "Interface\\Credits\\CreditsScreenKeyart2WOTLK", "Credits", 1, 2048, 1024, 3804665 },
-	{ "Interface\\Credits\\CreditsScreenKeyart3Cataclysm", "Credits", 1, 2048, 1024, 3804679 },
-	{ "Interface\\Credits\\CreditsScreenKeyart4MOP", "Credits", 1, 2048, 1024, 3804685 },
-	{ "Interface\\Credits\\CreditsScreenKeyart5WOD", "Credits", 1, 2048, 1024, 3804693 },
-	{ "Interface\\Credits\\CreditsScreenKeyart6Legion", "Credits", 1, 2048, 1024, 3794988 },
-	{ "Interface\\Credits\\CreditsScreenKeyart7BFA", "Credits", 1, 2048, 1024, 3804702 },
-	{ "Interface\\Credits\\CreditsScreenKeyart8Shadowlands", "Credits", 1, 2048, 1024, 3795023 },
-	{ "Interface\\Credits\\CreditsScreenKeyart9Dragonflight", "Credits", 1, 2048, 1024, 4547575 },
-	{ "Interface\\Crosshair\\UICrosshairsCrosshair2x", "Crosshair", 10, 512, 256, 6158302 },
-	{ "Interface\\Crosshair\\UIDirectionsCrosshair2x", "Crosshair", 10, 512, 256, 6158314 },
-	{ "Interface\\Crosshair\\UISpeakCrosshair2x", "Crosshair", 10, 512, 256, 6158312 },
-	{ "Interface\\Curosr\\Crosshair\\UIResizeCrosshair2x", "Curosr", 10, 512, 256, 6726950 },
-	{ "Interface\\Dastardlyduo\\Dastardlyduo", "Dastardlyduo", 21, 512, 256, 6717956 },
-	{ "Interface\\Dastardlyduo\\Dastardlyduo2x", "Dastardlyduo", 21, 1024, 512, 6717959 },
-	{ "Interface\\Delves\\DelvesDashboard", "Delves", 20, 1024, 1024, 5898979 },
-	{ "Interface\\Delves\\110DelvesEntranceBackgrounds", "Delves", 13, 2048, 2048, 5882643 },
-	{ "Interface\\Delves\\120DelvesEntranceBackgrounds", "Delves", 11, 2048, 2048, 7291407 },
-	{ "Interface\\Delves\\ScenarioDelves", "Delves", 9, 512, 256, 5882646 },
-	{ "Interface\\Delves\\ScenarioDelves2x", "Delves", 9, 1024, 512, 5882648 },
-	{ "Interface\\Delves\\DelvesBountifulAnimation", "Delves", 5, 1024, 1024, 5912346 },
-	{ "Interface\\Delves\\121DelvesEntranceBackgrounds", "Delves", 4, 2048, 1024, 8171905 },
-	{ "Interface\\Delves\\111DelvesEntranceBackgrounds", "Delves", 3, 2048, 512, 6339110 },
-	{ "Interface\\Delves\\DelvesEntranceUI", "Delves", 3, 128, 128, 5911407 },
-	{ "Interface\\Delves\\LairbuttonAssets", "Delves", 3, 128, 128, 7975803 },
-	{ "Interface\\delves\\112DelvesEntranceBackgrounds", "Delves", 2, 1024, 1024, 7082445 },
-	{ "Interface\\Delves\\DelvesCuriosIconBorder", "Delves", 1, 128, 128, 5917397 },
-	{ "Interface\\DialogFrame\\UIFrameDialogBox", "DialogFrame", 6, 64, 256, 4190634 },
-	{ "Interface\\DialogFrame\\UIFrameDialogBoxVertical", "DialogFrame", 2, 128, 32, 4190636 },
-	{ "Interface\\DialogFrame\\Colorpicker", "DialogFrame", 1, 64, 256, 5479552 },
-	{ "Interface\\DialogFrame\\UIFrameDialogBoxBackground", "DialogFrame", 1, 64, 64, 4190639 },
-	{ "Interface\\DialogFrame\\UIFrameDialogBoxBackgroundDark", "DialogFrame", 1, 64, 64, 6839810 },
-	{ "Interface\\DialogFrame\\UIFrameDiamondMetalBorder", "DialogFrame", 1, 128, 128, 6795680 },
-	{ "Interface\\DialogFrame\\UIFrameDiamondMetalBorder2x", "DialogFrame", 1, 256, 256, 6851310 },
-	{ "Interface\\DialogFrame\\UIFrameDiamondMetalClassicBorder", "DialogFrame", 1, 128, 128, 6795677 },
-	{ "Interface\\DialogNew\\UIDialogNew", "DialogNew", 8, 1024, 1024, 4991961 },
-	{ "Interface\\DougTestAtlas\\DougTestAtlas", "DougTestAtlas", 1, 128, 128, 6718763 },
-	{ "Interface\\DressUpFrame\\DressingRoom", "DressUpFrame", 25, 512, 512, 4235889 },
-	{ "Interface\\DressUpFrame\\DressingRoomDeathKnight", "DressUpFrame", 1, 512, 512, 1696321 },
-	{ "Interface\\DressUpFrame\\DressingRoomDemonHunter", "DressUpFrame", 1, 512, 512, 1696335 },
-	{ "Interface\\DressUpFrame\\DressingRoomDruid", "DressUpFrame", 1, 512, 512, 1696336 },
-	{ "Interface\\DressUpFrame\\DressingRoomEvoker", "DressUpFrame", 1, 512, 512, 4713666 },
-	{ "Interface\\DressUpFrame\\DressingRoomHunter", "DressUpFrame", 1, 512, 512, 1696337 },
-	{ "Interface\\DressUpFrame\\DressingRoomMage", "DressUpFrame", 1, 512, 512, 1696338 },
-	{ "Interface\\DressUpFrame\\DressingRoomMonk", "DressUpFrame", 1, 512, 512, 1696339 },
-	{ "Interface\\DressUpFrame\\DressingRoomPaladin", "DressUpFrame", 1, 512, 512, 1696340 },
-	{ "Interface\\DressUpFrame\\DressingRoomPriest", "DressUpFrame", 1, 512, 512, 1696341 },
-	{ "Interface\\DressUpFrame\\DressingRoomRogue", "DressUpFrame", 1, 512, 512, 1696342 },
-	{ "Interface\\DressUpFrame\\DressingRoomShaman", "DressUpFrame", 1, 512, 512, 1696343 },
-	{ "Interface\\DressUpFrame\\DressingRoomWarlock", "DressUpFrame", 1, 512, 512, 1696344 },
-	{ "Interface\\DressUpFrame\\DressingRoomWarrior", "DressUpFrame", 1, 512, 512, 1696347 },
-	{ "Interface\\Durability\\DeathRecap", "Durability", 3, 512, 256, 1089820 },
-	{ "Interface\\Editmode\\EditModeUI", "Editmode", 10, 32, 256, 4554359 },
-	{ "Interface\\Editmode\\EditModeUIVertical", "Editmode", 4, 128, 16, 4554389 },
-	{ "Interface\\Editmode\\EditModeUIHighlightBackground", "Editmode", 1, 16, 16, 4554383 },
-	{ "Interface\\Editmode\\EditModeUISelectedBackground", "Editmode", 1, 16, 16, 4554386 },
-	{ "Interface\\EncounterJournal\\LootTab", "EncounterJournal", 7, 256, 128, 1393061 },
-	{ "Interface\\EncounterJournal\\AdventureGuide", "EncounterJournal", 6, 512, 512, 1115847 },
-	{ "Interface\\EncounterJournal\\DungeonJournal", "EncounterJournal", 5, 512, 256, 3774150 },
-	{ "Interface\\EncounterJournal\\DungeonJournalTierBackgrounds4", "EncounterJournal", 4, 2048, 1024, 2175186 },
-	{ "Interface\\EncounterJournal\\AdventureGuideTutorials", "EncounterJournal", 2, 1024, 512, 7350791 },
-	{ "Interface\\EncounterJournal\\DungeonJournalTierBackgrounds1", "EncounterJournal", 2, 1024, 1024, 2175177 },
-	{ "Interface\\EncounterJournal\\DungeonJournalTierBackgrounds2", "EncounterJournal", 2, 1024, 1024, 2175180 },
-	{ "Interface\\EncounterJournal\\DungeonJournalTierBackgrounds3", "EncounterJournal", 2, 1024, 1024, 2175183 },
-	{ "Interface\\EncounterJournal\\DungeonJournalTierBackgrounds5", "EncounterJournal", 2, 1024, 1024, 6022839 },
-	{ "Interface\\EncounterJournal\\LootTabBackground", "EncounterJournal", 2, 1024, 512, 1495388 },
-	{ "Interface\\Events\\BrewfestPlates", "Events", 8, 512, 512, 2923990 },
-	{ "Interface\\ExtraButton\\GarrZoneAbilities", "ExtraButton", 10, 1024, 1024, 3532453 },
-	{ "Interface\\ExtraButton\\ZoneAbilitiesShadowlands", "ExtraButton", 8, 1024, 512, 3532258 },
-	{ "Interface\\ExtraButton\\ExtraButtonStorm", "ExtraButton", 4, 1024, 512, 4861471 },
-	{ "Interface\\ExtraButton\\ExtraButtonCypher", "ExtraButton", 3, 512, 512, 4328586 },
-	{ "Interface\\ExtraButton\\ExtraButtonAir", "ExtraButton", 1, 512, 256, 4880063 },
-	{ "Interface\\ExtraButton\\ExtraButtonFire", "ExtraButton", 1, 512, 256, 4880066 },
-	{ "Interface\\ExtraButton\\ExtraButtonGeneric", "ExtraButton", 1, 256, 128, 4391622 },
-	{ "Interface\\ExtraButton\\ExtraButtonNerubian", "ExtraButton", 1, 512, 256, 5907240 },
-	{ "Interface\\ExtraButton\\ExtraButtonTorghast", "ExtraButton", 1, 512, 256, 4191854 },
-	{ "Interface\\ExtraButton\\ExtraButtonWater", "ExtraButton", 1, 512, 256, 4880069 },
-	{ "Interface\\FontStyles\\FontStyleBlueGradient", "FontStyles", 1, 128, 128, 1137512 },
-	{ "Interface\\FontStyles\\FontStyleGarrisons", "FontStyles", 1, 256, 256, 1137513 },
-	{ "Interface\\FontStyles\\FontStyleIronHordeMetal", "FontStyles", 1, 256, 256, 1137514 },
-	{ "Interface\\FontStyles\\FontStyleLegion", "FontStyles", 1, 256, 256, 1137515 },
-	{ "Interface\\FontStyles\\FontStyleMetal", "FontStyles", 1, 256, 256, 1137516 },
-	{ "Interface\\FontStyles\\FontStyleParchment", "FontStyles", 1, 256, 256, 1137510 },
-	{ "Interface\\FrameGeneral\\UIFrameDragonflight", "FrameGeneral", 22, 1024, 1024, 4699152 },
-	{ "Interface\\FrameGeneral\\UIFrameKyrian", "FrameGeneral", 19, 1024, 1024, 3550879 },
-	{ "Interface\\FrameGeneral\\UIFrameMarine", "FrameGeneral", 19, 1024, 1024, 2921656 },
-	{ "Interface\\FrameGeneral\\UIFrameNecrolord", "FrameGeneral", 19, 1024, 1024, 3634720 },
-	{ "Interface\\FrameGeneral\\UIFrameNightFae", "FrameGeneral", 19, 1024, 1024, 3634708 },
-	{ "Interface\\FrameGeneral\\UIFrameVenthyr", "FrameGeneral", 19, 1024, 1024, 3634714 },
-	{ "Interface\\FrameGeneral\\UIFrameTheWarWithin", "FrameGeneral", 18, 1024, 2048, 5873682 },
-	{ "Interface\\FrameGeneral\\UIFrameAlliance", "FrameGeneral", 17, 1024, 1024, 2141209 },
-	{ "Interface\\FrameGeneral\\UIFrameHorde", "FrameGeneral", 17, 1024, 1024, 2139053 },
-	{ "Interface\\FrameGeneral\\UIFrameBars", "FrameGeneral", 16, 256, 256, 2139076 },
-	{ "Interface\\FrameGeneral\\UIFrameMechagon", "FrameGeneral", 16, 1024, 1024, 3025298 },
-	{ "Interface\\FrameGeneral\\UIFrameNeutral", "FrameGeneral", 16, 1024, 1024, 2142239 },
-	{ "Interface\\FrameGeneral\\UIFrameMidnight", "FrameGeneral", 14, 1024, 2048, 7318371 },
-	{ "Interface\\FrameGeneral\\UIFrameBossPortrait", "FrameGeneral", 11, 256, 1024, 5747232 },
-	{ "Interface\\FrameGeneral\\UIFrameBossPortrait2x", "FrameGeneral", 11, 512, 2048, 5747235 },
-	{ "Interface\\FrameGeneral\\UIFrameOribos", "FrameGeneral", 10, 256, 1024, 3507671 },
-	{ "Interface\\FrameGeneral\\UIFramePlunderstorm", "FrameGeneral", 9, 256, 1024, 5607571 },
-	{ "Interface\\FrameGeneral\\GeneralFrameInsetBorders", "FrameGeneral", 8, 64, 32, 1094008 },
-	{ "Interface\\FrameGeneral\\UIFrameHorizontal", "FrameGeneral", 7, 256, 128, 1723833 },
-	{ "Interface\\FrameGeneral\\UIFrameMetal2x", "FrameGeneral", 7, 512, 512, 2406979 },
-	{ "Interface\\FrameGeneral\\CharacterUpdateInnerFrame", "FrameGeneral", 6, 64, 256, 5201895 },
-	{ "Interface\\FrameGeneral\\CharacterUpdateInnerFrameSelected", "FrameGeneral", 6, 64, 256, 5201904 },
-	{ "Interface\\FrameGeneral\\GraphicSectionTabFrame", "FrameGeneral", 6, 64, 256, 5012717 },
-	{ "Interface\\FrameGeneral\\UIFrameDiamondMetal2x", "FrameGeneral", 6, 256, 1024, 3056750 },
-	{ "Interface\\FrameGeneral\\UIFrameGenericMetal2", "FrameGeneral", 6, 1024, 512, 3761343 },
-	{ "Interface\\FrameGeneral\\UIFrameTabs", "FrameGeneral", 6, 64, 256, 4707839 },
-	{ "Interface\\FrameGeneral\\UIFrameExpanded", "FrameGeneral", 5, 512, 512, 7558849 },
-	{ "Interface\\FrameGeneral\\UIFrameLegionArtifact", "FrameGeneral", 5, 2048, 2048, 6989899 },
-	{ "Interface\\FrameGeneral\\UIFrameGenericMetal", "FrameGeneral", 4, 256, 256, 2966265 },
-	{ "Interface\\FrameGeneral\\UIFrameHiRes", "FrameGeneral", 4, 512, 256, 1724799 },
-	{ "Interface\\FrameGeneral\\UIFrameVertical", "FrameGeneral", 4, 64, 256, 1723832 },
-	{ "Interface\\FrameGeneral\\GeneralFrameInsetBordersHorizontal", "FrameGeneral", 3, 64, 32, 1094009 },
-	{ "Interface\\FrameGeneral\\UIFrameDiamondMetalHeader2x", "FrameGeneral", 3, 256, 512, 3058483 },
-	{ "Interface\\FrameGeneral\\UIFrameRoleIcons", "FrameGeneral", 3, 128, 32, 2202478 },
-	{ "Interface\\FrameGeneral\\UIFrameSimpleMetal", "FrameGeneral", 3, 128, 256, 2325372 },
-	{ "Interface\\FrameGeneral\\CharacterUpdateInnerFrameSelectedVertical", "FrameGeneral", 2, 32, 16, 5201901 },
-	{ "Interface\\FrameGeneral\\CharacterUpdateInnerFrameVertical", "FrameGeneral", 2, 32, 16, 5201898 },
-	{ "Interface\\FrameGeneral\\GraphicSectionTabFrameVertical", "FrameGeneral", 2, 128, 32, 5012720 },
-	{ "Interface\\FrameGeneral\\UIFrameAllianceVertical", "FrameGeneral", 2, 64, 256, 2142318 },
-	{ "Interface\\FrameGeneral\\UIFrameBackground", "FrameGeneral", 2, 64, 32, 4700695 },
-	{ "Interface\\FrameGeneral\\UIFrameDiamondMetalVertical2x", "FrameGeneral", 2, 512, 128, 3056755 },
-	{ "Interface\\FrameGeneral\\UIFrameDragonflightVertical", "FrameGeneral", 2, 64, 256, 4699292 },
-	{ "Interface\\FrameGeneral\\UIFrameGenericMetal2Vertical", "FrameGeneral", 2, 512, 1024, 3761345 },
-	{ "Interface\\FrameGeneral\\UIFrameGenericMetalVertical", "FrameGeneral", 2, 64, 256, 2966269 },
-	{ "Interface\\FrameGeneral\\UIFrameHiResHorizontal", "FrameGeneral", 2, 512, 128, 1724801 },
-	{ "Interface\\FrameGeneral\\UIFrameHiResVertical", "FrameGeneral", 2, 64, 512, 1724800 },
-	{ "Interface\\FrameGeneral\\UIFrameHordeVertical", "FrameGeneral", 2, 64, 256, 2139056 },
-	{ "Interface\\FrameGeneral\\UIFrameKyrianVertical", "FrameGeneral", 2, 64, 256, 3550885 },
-	{ "Interface\\FrameGeneral\\UIFrameMarineVertical", "FrameGeneral", 2, 64, 256, 2921662 },
-	{ "Interface\\FrameGeneral\\UIFrameMechagonVertical", "FrameGeneral", 2, 64, 256, 3025304 },
-	{ "Interface\\FrameGeneral\\UIFrameMetalHorizontal2x", "FrameGeneral", 2, 64, 256, 2406987 },
-	{ "Interface\\FrameGeneral\\UIFrameMetalVertical2x", "FrameGeneral", 2, 512, 32, 2406984 },
-	{ "Interface\\FrameGeneral\\UIFrameNecrolordVertical", "FrameGeneral", 2, 64, 256, 3634722 },
-	{ "Interface\\FrameGeneral\\UIFrameNeutralVertical", "FrameGeneral", 2, 64, 256, 2142370 },
-	{ "Interface\\FrameGeneral\\UIFrameNightFaeVertical", "FrameGeneral", 2, 64, 256, 3634710 },
-	{ "Interface\\FrameGeneral\\UIFrameOribosVertical", "FrameGeneral", 2, 64, 256, 3507725 },
-	{ "Interface\\FrameGeneral\\UIFramePlunderstormVertical", "FrameGeneral", 2, 64, 256, 5607574 },
-	{ "Interface\\FrameGeneral\\UIFrameVenthyrVertical", "FrameGeneral", 2, 64, 256, 3634716 },
-	{ "Interface\\FrameGeneral\\UICommonBackgrounds", "FrameGeneral", 1, 256, 256, 8198947 },
-	{ "Interface\\FrameGeneral\\UIFrameAllianceBackground", "FrameGeneral", 1, 256, 256, 2142253 },
-	{ "Interface\\FrameGeneral\\UIFrameChamfered", "FrameGeneral", 1, 256, 256, 5735541 },
-	{ "Interface\\FrameGeneral\\UIFrameDelvesnotificationframe", "FrameGeneral", 1, 512, 128, 7117980 },
-	{ "Interface\\FrameGeneral\\UIFrameDelvesnotificationframe2x", "FrameGeneral", 1, 1024, 256, 7117987 },
-	{ "Interface\\FrameGeneral\\UIFrameDragonflightBackground", "FrameGeneral", 1, 256, 256, 4699279 },
-	{ "Interface\\FrameGeneral\\UIFrameExpandedMask", "FrameGeneral", 1, 216, 106, 7939244 },
-	{ "Interface\\FrameGeneral\\UIFrameHordeBackground", "FrameGeneral", 1, 256, 256, 2139059 },
-	{ "Interface\\FrameGeneral\\UIFrameIconBorder", "FrameGeneral", 1, 128, 128, 2443037 },
-	{ "Interface\\FrameGeneral\\UIFrameIconMask", "FrameGeneral", 1, 64, 64, 2443038 },
-	{ "Interface\\FrameGeneral\\UIFrameKyrianBackground", "FrameGeneral", 1, 256, 256, 3550882 },
-	{ "Interface\\FrameGeneral\\UIFrameMarineBackground", "FrameGeneral", 1, 256, 256, 2921659 },
-	{ "Interface\\FrameGeneral\\UIFrameMechagonBackground", "FrameGeneral", 1, 256, 256, 3025300 },
-	{ "Interface\\FrameGeneral\\UIFrameMidnightBackground", "FrameGeneral", 1, 256, 256, 7318373 },
-	{ "Interface\\FrameGeneral\\UIFrameNecrolordBackground", "FrameGeneral", 1, 256, 256, 3634724 },
-	{ "Interface\\FrameGeneral\\UIFrameNeutralBackground", "FrameGeneral", 1, 256, 256, 2142322 },
-	{ "Interface\\FrameGeneral\\UIFrameNightFaeBackground", "FrameGeneral", 1, 256, 256, 3634712 },
-	{ "Interface\\FrameGeneral\\UIFrameOribosBackground", "FrameGeneral", 1, 256, 256, 3507722 },
-	{ "Interface\\FrameGeneral\\UIFrameSimpleMetalVertical", "FrameGeneral", 1, 128, 64, 2325375 },
-	{ "Interface\\FrameGeneral\\UIFrameTheWarWithinBackground", "FrameGeneral", 1, 256, 256, 5874260 },
-	{ "Interface\\FrameGeneral\\UIFrameVenthyrBackground", "FrameGeneral", 1, 256, 256, 3634718 },
-	{ "Interface\\Friends\\UIFriends", "Friends", 59, 1024, 512, 7653552 },
-	{ "Interface\\Friends\\UIFriends2x", "Friends", 59, 2048, 1024, 7653554 },
-	{ "Interface\\FriendsFrame\\BattleNetClientIcon", "FriendsFrame", 21, 256, 128, 4559107 },
-	{ "Interface\\FriendsFrame\\FriendsList", "FriendsFrame", 16, 512, 64, 1524890 },
-	{ "Interface\\FriendsFrame\\WowshareTextures", "FriendsFrame", 15, 256, 256, 1092194 },
-	{ "Interface\\FriendsFrame\\SocialQueuing", "FriendsFrame", 8, 512, 128, 1416467 },
-	{ "Interface\\FriendsFrame\\SocialQueuingToast", "FriendsFrame", 8, 512, 64, 1537274 },
-	{ "Interface\\FriendsFrame\\UIFrameFriendToast", "FriendsFrame", 6, 32, 128, 4188844 },
-	{ "Interface\\FriendsFrame\\UIFrameFriendsToastVertical", "FriendsFrame", 2, 64, 16, 4188847 },
-	{ "Interface\\FriendsFrame\\FriendsListFavorite", "FriendsFrame", 1, 32, 32, 2923258 },
-	{ "Interface\\FriendsFrame\\UIFrameFriendsToastBackground", "FriendsFrame", 1, 64, 64, 4188850 },
-	{ "Interface\\GMChat\\UIFrameGMChat", "GMChat", 15, 32, 128, 4235374 },
-	{ "Interface\\GMChat\\UIFrameGMChatVertical", "GMChat", 4, 32, 16, 4235379 },
-	{ "Interface\\GMChat\\UIFrameGMChatWatermark", "GMChat", 1, 512, 256, 4546803 },
-	{ "Interface\\Gamepad\\GamepadGeneric", "Gamepad", 64, 512, 512, 4755324 },
-	{ "Interface\\Gamepad\\GamepadShp", "Gamepad", 36, 512, 256, 4755342 },
-	{ "Interface\\Gamepad\\GamepadLtr", "Gamepad", 23, 512, 256, 4755336 },
-	{ "Interface\\Gamepad\\GamepadRev", "Gamepad", 23, 512, 256, 4755339 },
-	{ "Interface\\Garrison\\AdventureMissionsFrame", "Garrison", 88, 1024, 2048, 3463360 },
-	{ "Interface\\Garrison\\GarrisonMissionUI2", "Garrison", 78, 1024, 1024, 952657 },
-	{ "Interface\\Garrison\\GarrisonBuildingUI", "Garrison", 64, 1024, 512, 939604 },
-	{ "Interface\\Garrison\\GarrisonLandingPage", "Garrison", 47, 2048, 512, 982840 },
-	{ "Interface\\Garrison\\GarrisonMissionUI1", "Garrison", 46, 512, 1024, 952656 },
-	{ "Interface\\Garrison\\GarrisonFollowerSpecIcons", "Garrison", 41, 512, 512, 1394864 },
-	{ "Interface\\Garrison\\GarrisonMissionTypeIcons", "Garrison", 32, 512, 512, 1000173 },
-	{ "Interface\\Garrison\\MobileAppIcons", "Garrison", 32, 1024, 1024, 1450460 },
-	{ "Interface\\Garrison\\AllianceGarrisonTier1", "Garrison", 28, 512, 256, 1003737 },
-	{ "Interface\\Garrison\\ShadowlandsLandingPage", "Garrison", 28, 2048, 1024, 3581673 },
-	{ "Interface\\Garrison\\HordeGarrisonTier1", "Garrison", 26, 512, 256, 983024 },
-	{ "Interface\\Garrison\\GarrisonShipMapIcons", "Garrison", 25, 512, 512, 1118732 },
-	{ "Interface\\Garrison\\OrderHallTalents", "Garrison", 21, 512, 512, 1360815 },
-	{ "Interface\\Garrison\\AllianceGarrisonTier2", "Garrison", 20, 512, 256, 1029033 },
-	{ "Interface\\Garrison\\AllianceGarrisonTier3", "Garrison", 20, 512, 512, 1029035 },
-	{ "Interface\\Garrison\\HordeGarrisonTier2", "Garrison", 20, 512, 256, 1035016 },
-	{ "Interface\\Garrison\\HordeGarrisonTier3", "Garrison", 20, 512, 256, 1035017 },
-	{ "Interface\\Garrison\\GarrisonMissionUIHorizontal", "Garrison", 19, 256, 1024, 952658 },
-	{ "Interface\\Garrison\\TheWarWithinLandingPage", "Garrison", 19, 1024, 1024, 5932322 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationBattleForAzerothListBgs", "Garrison", 17, 2048, 1024, 2167341 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonCovenants", "Garrison", 16, 512, 256, 3546880 },
-	{ "Interface\\Garrison\\ClassHallFrame", "Garrison", 15, 512, 512, 1450464 },
-	{ "Interface\\Garrison\\AllianceBfAMissionFrame", "Garrison", 14, 512, 512, 2147922 },
-	{ "Interface\\Garrison\\GarrisonFollowerClassIcons", "Garrison", 14, 256, 256, 1000176 },
-	{ "Interface\\Garrison\\HordeBfAMissionFrame", "Garrison", 14, 512, 512, 2147915 },
-	{ "Interface\\Garrison\\LegionMissionMapOrderHalls", "Garrison", 14, 512, 256, 1363154 },
-	{ "Interface\\Garrison\\GarrisonLootFX", "Garrison", 12, 512, 512, 984952 },
-	{ "Interface\\Garrison\\GarrisonUIAtlas", "Garrison", 12, 256, 512, 939608 },
-	{ "Interface\\Garrison\\AdventureMissionsBoardMaw", "Garrison", 10, 1024, 1024, 4005514 },
-	{ "Interface\\Garrison\\ClassHallUI", "Garrison", 10, 256, 512, 1450466 },
-	{ "Interface\\Garrison\\LegionMission", "Garrison", 10, 256, 256, 1384099 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationLegionListBgs", "Garrison", 8, 1024, 1024, 1395268 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationListBgs", "Garrison", 8, 1024, 1024, 1048254 },
-	{ "Interface\\Garrison\\GarrisonToast", "Garrison", 8, 512, 512, 952639 },
-	{ "Interface\\Garrison\\BfAMissionListIcons", "Garrison", 7, 256, 256, 2060018 },
-	{ "Interface\\Garrison\\GarrisonMissionUIVertical", "Garrison", 7, 512, 256, 952660 },
-	{ "Interface\\Garrison\\GarrisonMonuments", "Garrison", 7, 512, 128, 984489 },
-	{ "Interface\\Garrison\\TalenTreeAlliance", "Garrison", 7, 512, 1024, 2176586 },
-	{ "Interface\\Garrison\\TalentTreeHordeAlliance", "Garrison", 7, 512, 1024, 2130707 },
-	{ "Interface\\Garrison\\DelvesCompanionPanel", "Garrison", 6, 1024, 512, 5868087 },
-	{ "Interface\\Garrison\\LegionMissionMap", "Garrison", 6, 256, 256, 1360653 },
-	{ "Interface\\Garrison\\ShipyardNavalMap02", "Garrison", 6, 1024, 1024, 1118660 },
-	{ "Interface\\Garrison\\AdventureMissionsFrameHorizontal", "Garrison", 5, 256, 128, 3463384 },
-	{ "Interface\\Garrison\\AdventureMissionsFrameVert", "Garrison", 5, 128, 256, 3463363 },
-	{ "Interface\\Garrison\\ClassHallMissionListIcons", "Garrison", 5, 256, 256, 1451401 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonMidnight", "Garrison", 5, 512, 128, 7830584 },
-	{ "Interface\\Garrison\\AdventureMissionsFrame2", "Garrison", 4, 1024, 1024, 3795571 },
-	{ "Interface\\Garrison\\GarrisonCurrencyIcons", "Garrison", 4, 128, 128, 952638 },
-	{ "Interface\\Garrison\\GarrisonMapFrostfirePlots", "Garrison", 4, 256, 256, 1036046 },
-	{ "Interface\\Garrison\\GarrisonMapShadowmoonPlots", "Garrison", 4, 256, 256, 939607 },
-	{ "Interface\\Garrison\\OrderHallCommandBarHorizontal", "Garrison", 4, 128, 64, 1368684 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonAlliance", "Garrison", 4, 128, 128, 2132910 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonDragonflight", "Garrison", 4, 256, 256, 4746629 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonHorde", "Garrison", 4, 128, 128, 2132922 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonWarwithin", "Garrison", 4, 256, 256, 5766526 },
-	{ "Interface\\Garrison\\ZoneAbilityGeneric", "Garrison", 4, 256, 128, 979307 },
-	{ "Interface\\Garrison\\AdventureMissionsList", "Garrison", 3, 1024, 512, 3816248 },
-	{ "Interface\\Garrison\\GarrisonBuildings1A", "Garrison", 3, 512, 512, 939605 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationBlackrockMountain", "Garrison", 3, 1024, 1024, 1059159 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationFrostfireRidge", "Garrison", 3, 1024, 1024, 1005297 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationFrostfireSea", "Garrison", 3, 1024, 1024, 1131292 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationGorgrond", "Garrison", 3, 1024, 1024, 1015750 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationNagrand", "Garrison", 3, 1024, 1024, 1015751 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationNagrandSea", "Garrison", 3, 1024, 1024, 1131314 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationShadowmoonSea", "Garrison", 3, 1024, 1024, 1131293 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationShadowmoonValley", "Garrison", 3, 1024, 1024, 1015758 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationSpiresofArak", "Garrison", 3, 1024, 1024, 1015775 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationTalador", "Garrison", 3, 1024, 1024, 1015756 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationTannanJungle", "Garrison", 3, 1024, 1024, 955768 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationTannanSea", "Garrison", 3, 1024, 1024, 1118641 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationTownAlliance", "Garrison", 3, 1024, 1024, 1016194 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationTownHorde", "Garrison", 3, 1024, 1024, 1015889 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationUnderground", "Garrison", 3, 1024, 1024, 1015791 },
-	{ "Interface\\Garrison\\GarrisonUIAtlas2", "Garrison", 3, 256, 256, 939609 },
-	{ "Interface\\Garrison\\HeadhunterUI", "Garrison", 3, 512, 512, 1005292 },
-	{ "Interface\\Garrison\\QueensConservatory", "Garrison", 3, 512, 256, 3833674 },
-	{ "Interface\\Garrison\\ShipyardNavalMap01", "Garrison", 3, 1024, 1024, 1118659 },
-	{ "Interface\\Garrison\\TalentTreeDragonriding", "Garrison", 3, 1024, 1024, 4763775 },
-	{ "Interface\\Garrison\\TheWarWithinLandingPageBackground", "Garrison", 3, 1024, 1024, 5932329 },
-	{ "Interface\\Garrison\\UIFrameDragonflightBackgroundLight", "Garrison", 3, 1024, 1024, 4723682 },
-	{ "Interface\\Garrison\\AdventureMissionsListMaw", "Garrison", 2, 1024, 256, 3996848 },
-	{ "Interface\\Garrison\\DarkWoodFrame", "Garrison", 2, 128, 256, 2198122 },
-	{ "Interface\\Garrison\\DarkWoodFrameHorizontal", "Garrison", 2, 256, 64, 2198125 },
-	{ "Interface\\Garrison\\GarrisonCacheToast", "Garrison", 2, 512, 256, 1064224 },
-	{ "Interface\\Garrison\\GarrisonMissionUIVertical2", "Garrison", 2, 1024, 256, 1118639 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonDeathKnight", "Garrison", 2, 128, 64, 1390838 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonDemonHunter", "Garrison", 2, 128, 64, 1390841 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonDruid", "Garrison", 2, 128, 64, 1390842 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonHunter", "Garrison", 2, 128, 64, 1390843 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonMage", "Garrison", 2, 128, 64, 1390845 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonMonk", "Garrison", 2, 128, 64, 1390846 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonPaladin", "Garrison", 2, 128, 64, 1390847 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonPriest", "Garrison", 2, 128, 64, 1390848 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonRogue", "Garrison", 2, 128, 64, 1390849 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonShaman", "Garrison", 2, 128, 64, 1390850 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonWarlock", "Garrison", 2, 128, 64, 1390851 },
-	{ "Interface\\Garrison\\OrderHallLandingButtonWarrior", "Garrison", 2, 128, 64, 1390852 },
-	{ "Interface\\Garrison\\ShipsCargoShipMission", "Garrison", 2, 256, 256, 1119115 },
-	{ "Interface\\Garrison\\ShipsCarrierAMission", "Garrison", 2, 256, 256, 1130861 },
-	{ "Interface\\Garrison\\ShipsCarrierHMission", "Garrison", 2, 256, 256, 1130865 },
-	{ "Interface\\Garrison\\ShipsCarrierMission", "Garrison", 2, 256, 256, 1119118 },
-	{ "Interface\\Garrison\\ShipsDreadnaughtAMission", "Garrison", 2, 256, 256, 1137478 },
-	{ "Interface\\Garrison\\ShipsDreadnaughtHMission", "Garrison", 2, 256, 256, 1137480 },
-	{ "Interface\\Garrison\\ShipsDreadnaughtMission", "Garrison", 2, 256, 256, 1118745 },
-	{ "Interface\\Garrison\\ShipsGalleonAMission", "Garrison", 2, 256, 256, 1118816 },
-	{ "Interface\\Garrison\\ShipsGalleonHMission", "Garrison", 2, 256, 256, 1118722 },
-	{ "Interface\\Garrison\\ShipsSubmarineAMission", "Garrison", 2, 256, 256, 1118764 },
-	{ "Interface\\Garrison\\ShipsSubmarineHMission", "Garrison", 2, 256, 256, 1118749 },
-	{ "Interface\\Garrison\\ShipsTroopTransportMission", "Garrison", 2, 256, 256, 1118740 },
-	{ "Interface\\Garrison\\TalentTreeAlliance2", "Garrison", 2, 64, 256, 2176592 },
-	{ "Interface\\Garrison\\TalentTreeCentaur", "Garrison", 2, 1024, 1024, 4703779 },
-	{ "Interface\\Garrison\\TalentTreeCypher", "Garrison", 2, 1024, 1024, 4292177 },
-	{ "Interface\\Garrison\\TalentTreeHorde2", "Garrison", 2, 64, 256, 2176589 },
-	{ "Interface\\Garrison\\TalentTreeTitanConsole", "Garrison", 2, 1024, 1024, 6867082 },
-	{ "Interface\\Garrison\\AdventureMissionBackgroundShadow", "Garrison", 1, 1024, 1024, 3721466 },
-	{ "Interface\\Garrison\\AdventureMissionsFrameBG1", "Garrison", 1, 256, 256, 3463366 },
-	{ "Interface\\Garrison\\AdventureMissionsFrameBG2", "Garrison", 1, 256, 256, 3463369 },
-	{ "Interface\\Garrison\\AdventureMissionsFrameParchment", "Garrison", 1, 256, 256, 3738379 },
-	{ "Interface\\Garrison\\AllianceBfAMissionFrame2", "Garrison", 1, 32, 256, 2147926 },
-	{ "Interface\\Garrison\\BFAMissionCompleteBackgroundAlliance", "Garrison", 1, 1024, 512, 2160663 },
-	{ "Interface\\Garrison\\BFAMissionCompleteBackgroundHorde", "Garrison", 1, 1024, 512, 2160666 },
-	{ "Interface\\Garrison\\BfAMissionsLandingPageAlliance", "Garrison", 1, 256, 256, 2175005 },
-	{ "Interface\\Garrison\\BfAMissionsLandingPageHorde", "Garrison", 1, 256, 256, 2175002 },
-	{ "Interface\\Garrison\\ClassHallBackground", "Garrison", 1, 256, 256, 1450462 },
-	{ "Interface\\Garrison\\ClassHallCombatAllyBG", "Garrison", 1, 1024, 128, 1498831 },
-	{ "Interface\\Garrison\\ClassHallFrame2", "Garrison", 1, 32, 512, 1450465 },
-	{ "Interface\\Garrison\\ClassHallInternalBackground", "Garrison", 1, 256, 256, 1450463 },
-	{ "Interface\\Garrison\\ClassHallUIVertical", "Garrison", 1, 256, 256, 1498431 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy1AInfo", "Garrison", 1, 256, 256, 940514 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy1AMap", "Garrison", 1, 128, 128, 940517 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy1HInfo", "Garrison", 1, 256, 256, 1019124 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy1HMap", "Garrison", 1, 128, 128, 1019127 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy2AInfo", "Garrison", 1, 256, 256, 940515 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy2AMap", "Garrison", 1, 128, 128, 940518 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy2HInfo", "Garrison", 1, 256, 256, 1019125 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy2HMap", "Garrison", 1, 128, 128, 1019128 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy3AInfo", "Garrison", 1, 256, 256, 940516 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy3AMap", "Garrison", 1, 128, 128, 940519 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy3HInfo", "Garrison", 1, 256, 256, 1019126 },
-	{ "Interface\\Garrison\\GarrBuildingAlchemy3HMap", "Garrison", 1, 128, 128, 1019129 },
-	{ "Interface\\Garrison\\GarrBuildingArmory1AInfo", "Garrison", 1, 256, 256, 940508 },
-	{ "Interface\\Garrison\\GarrBuildingArmory1AMap", "Garrison", 1, 128, 128, 940511 },
-	{ "Interface\\Garrison\\GarrBuildingArmory1HInfo", "Garrison", 1, 256, 256, 1019795 },
-	{ "Interface\\Garrison\\GarrBuildingArmory1HMap", "Garrison", 1, 128, 128, 1019798 },
-	{ "Interface\\Garrison\\GarrBuildingArmory2AInfo", "Garrison", 1, 256, 256, 940509 },
-	{ "Interface\\Garrison\\GarrBuildingArmory2AMap", "Garrison", 1, 128, 128, 940512 },
-	{ "Interface\\Garrison\\GarrBuildingArmory2HInfo", "Garrison", 1, 256, 256, 1019796 },
-	{ "Interface\\Garrison\\GarrBuildingArmory2HMap", "Garrison", 1, 128, 128, 1019799 },
-	{ "Interface\\Garrison\\GarrBuildingArmory3AInfo", "Garrison", 1, 256, 256, 940510 },
-	{ "Interface\\Garrison\\GarrBuildingArmory3AMap", "Garrison", 1, 128, 128, 940513 },
-	{ "Interface\\Garrison\\GarrBuildingArmory3HInfo", "Garrison", 1, 256, 256, 1019797 },
-	{ "Interface\\Garrison\\GarrBuildingArmory3HMap", "Garrison", 1, 128, 128, 1019800 },
-	{ "Interface\\Garrison\\GarrBuildingBarn1AInfo", "Garrison", 1, 256, 256, 981401 },
-	{ "Interface\\Garrison\\GarrBuildingBarn1AMap", "Garrison", 1, 128, 128, 981445 },
-	{ "Interface\\Garrison\\GarrBuildingBarn1HInfo", "Garrison", 1, 256, 256, 1019132 },
-	{ "Interface\\Garrison\\GarrBuildingBarn1HMap", "Garrison", 1, 128, 128, 1019135 },
-	{ "Interface\\Garrison\\GarrBuildingBarn2AInfo", "Garrison", 1, 256, 256, 981418 },
-	{ "Interface\\Garrison\\GarrBuildingBarn2AMap", "Garrison", 1, 128, 128, 981447 },
-	{ "Interface\\Garrison\\GarrBuildingBarn2HInfo", "Garrison", 1, 256, 256, 1019133 },
-	{ "Interface\\Garrison\\GarrBuildingBarn2HMap", "Garrison", 1, 128, 128, 1019136 },
-	{ "Interface\\Garrison\\GarrBuildingBarn3AInfo", "Garrison", 1, 256, 256, 981428 },
-	{ "Interface\\Garrison\\GarrBuildingBarn3AMap", "Garrison", 1, 128, 128, 981471 },
-	{ "Interface\\Garrison\\GarrBuildingBarn3HInfo", "Garrison", 1, 256, 256, 1019134 },
-	{ "Interface\\Garrison\\GarrBuildingBarn3HMap", "Garrison", 1, 128, 128, 1019137 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks1AInfo", "Garrison", 1, 256, 256, 955765 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks1AMap", "Garrison", 1, 128, 128, 955762 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks1HInfo", "Garrison", 1, 256, 256, 1019399 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks1HMap", "Garrison", 1, 128, 128, 1019402 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks2AInfo", "Garrison", 1, 256, 256, 955766 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks2AMap", "Garrison", 1, 128, 128, 955763 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks2HInfo", "Garrison", 1, 256, 256, 1019400 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks2HMap", "Garrison", 1, 128, 128, 1019403 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks3AInfo", "Garrison", 1, 256, 256, 955767 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks3AMap", "Garrison", 1, 128, 128, 955764 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks3HInfo", "Garrison", 1, 256, 256, 1019401 },
-	{ "Interface\\Garrison\\GarrBuildingBarracks3HMap", "Garrison", 1, 128, 128, 1019405 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith1AInfo", "Garrison", 1, 256, 256, 1006892 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith1AMap", "Garrison", 1, 128, 128, 1006895 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith1HInfo", "Garrison", 1, 256, 256, 1019055 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith1HMap", "Garrison", 1, 128, 128, 1019058 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith2AInfo", "Garrison", 1, 256, 256, 1006893 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith2AMap", "Garrison", 1, 128, 128, 1006896 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith2HInfo", "Garrison", 1, 256, 256, 1019056 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith2HMap", "Garrison", 1, 128, 128, 1019059 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith3AInfo", "Garrison", 1, 256, 256, 1006894 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith3AMap", "Garrison", 1, 128, 128, 1006897 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith3HInfo", "Garrison", 1, 256, 256, 1019057 },
-	{ "Interface\\Garrison\\GarrBuildingBlacksmith3HMap", "Garrison", 1, 128, 128, 1019060 },
-	{ "Interface\\Garrison\\GarrBuildingEmptyPlotLgAInfo", "Garrison", 1, 256, 256, 1014511 },
-	{ "Interface\\Garrison\\GarrBuildingEmptyPlotLgHInfo", "Garrison", 1, 256, 256, 1019152 },
-	{ "Interface\\Garrison\\GarrBuildingEmptyPlotMdAInfo", "Garrison", 1, 256, 256, 1014508 },
-	{ "Interface\\Garrison\\GarrBuildingEmptyPlotMdHInfo", "Garrison", 1, 256, 256, 1019153 },
-	{ "Interface\\Garrison\\GarrBuildingEmptyPlotSmAInfo", "Garrison", 1, 256, 256, 1014504 },
-	{ "Interface\\Garrison\\GarrBuildingEmptyPlotSmHInfo", "Garrison", 1, 256, 256, 1019154 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting1AInfo", "Garrison", 1, 256, 256, 1006826 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting1AMap", "Garrison", 1, 128, 128, 1006829 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting1HInfo", "Garrison", 1, 256, 256, 1018853 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting1HMap", "Garrison", 1, 128, 128, 1018858 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting2AInfo", "Garrison", 1, 256, 256, 1006827 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting2AMap", "Garrison", 1, 128, 128, 1006830 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting2HInfo", "Garrison", 1, 256, 256, 1018856 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting2HMap", "Garrison", 1, 128, 128, 1018859 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting3AInfo", "Garrison", 1, 256, 256, 1006828 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting3AMap", "Garrison", 1, 128, 128, 1006831 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting3HInfo", "Garrison", 1, 256, 256, 1018857 },
-	{ "Interface\\Garrison\\GarrBuildingEnchanting3HMap", "Garrison", 1, 128, 128, 1018860 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering1AInfo", "Garrison", 1, 256, 256, 955769 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering1AMap", "Garrison", 1, 128, 128, 955772 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering1HInfo", "Garrison", 1, 256, 256, 1017452 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering1HMap", "Garrison", 1, 128, 128, 1017455 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering2AInfo", "Garrison", 1, 256, 256, 955770 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering2AMap", "Garrison", 1, 128, 128, 955773 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering2HInfo", "Garrison", 1, 256, 256, 1017453 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering2HMap", "Garrison", 1, 128, 128, 1017456 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering3AInfo", "Garrison", 1, 256, 256, 955771 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering3AMap", "Garrison", 1, 128, 128, 955774 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering3HInfo", "Garrison", 1, 256, 256, 1017454 },
-	{ "Interface\\Garrison\\GarrBuildingEngineering3HMap", "Garrison", 1, 128, 128, 1017457 },
-	{ "Interface\\Garrison\\GarrBuildingFarm1AInfo", "Garrison", 1, 256, 256, 983017 },
-	{ "Interface\\Garrison\\GarrBuildingFarm1AMap", "Garrison", 1, 128, 128, 983020 },
-	{ "Interface\\Garrison\\GarrBuildingFarm1HInfo", "Garrison", 1, 256, 256, 1019150 },
-	{ "Interface\\Garrison\\GarrBuildingFarm1HMap", "Garrison", 1, 128, 128, 1019151 },
-	{ "Interface\\Garrison\\GarrBuildingFarm2AInfo", "Garrison", 1, 256, 256, 983018 },
-	{ "Interface\\Garrison\\GarrBuildingFarm2AMap", "Garrison", 1, 128, 128, 983021 },
-	{ "Interface\\Garrison\\GarrBuildingFarm3AInfo", "Garrison", 1, 256, 256, 983019 },
-	{ "Interface\\Garrison\\GarrBuildingFarm3AMap", "Garrison", 1, 128, 128, 983022 },
-	{ "Interface\\Garrison\\GarrBuildingFishing1AInfo", "Garrison", 1, 256, 256, 1006898 },
-	{ "Interface\\Garrison\\GarrBuildingFishing1AMap", "Garrison", 1, 128, 128, 1006901 },
-	{ "Interface\\Garrison\\GarrBuildingFishing1HInfo", "Garrison", 1, 256, 256, 1019144 },
-	{ "Interface\\Garrison\\GarrBuildingFishing1HMap", "Garrison", 1, 128, 128, 1019147 },
-	{ "Interface\\Garrison\\GarrBuildingFishing2AInfo", "Garrison", 1, 256, 256, 1006899 },
-	{ "Interface\\Garrison\\GarrBuildingFishing2AMap", "Garrison", 1, 128, 128, 1006902 },
-	{ "Interface\\Garrison\\GarrBuildingFishing2HInfo", "Garrison", 1, 256, 256, 1019145 },
-	{ "Interface\\Garrison\\GarrBuildingFishing2HMap", "Garrison", 1, 128, 128, 1019148 },
-	{ "Interface\\Garrison\\GarrBuildingFishing3AInfo", "Garrison", 1, 256, 256, 1006900 },
-	{ "Interface\\Garrison\\GarrBuildingFishing3AMap", "Garrison", 1, 128, 128, 1006903 },
-	{ "Interface\\Garrison\\GarrBuildingFishing3HInfo", "Garrison", 1, 256, 256, 1019146 },
-	{ "Interface\\Garrison\\GarrBuildingFishing3HMap", "Garrison", 1, 128, 128, 1019149 },
-	{ "Interface\\Garrison\\GarrBuildingInn1AInfo", "Garrison", 1, 256, 256, 955672 },
-	{ "Interface\\Garrison\\GarrBuildingInn1AMap", "Garrison", 1, 128, 128, 955673 },
-	{ "Interface\\Garrison\\GarrBuildingInn1HInfo", "Garrison", 1, 256, 256, 1019279 },
-	{ "Interface\\Garrison\\GarrBuildingInn1HMap", "Garrison", 1, 128, 128, 1019317 },
-	{ "Interface\\Garrison\\GarrBuildingInn2AInfo", "Garrison", 1, 256, 256, 955674 },
-	{ "Interface\\Garrison\\GarrBuildingInn2AMap", "Garrison", 1, 128, 128, 955676 },
-	{ "Interface\\Garrison\\GarrBuildingInn2HInfo", "Garrison", 1, 256, 256, 1019315 },
-	{ "Interface\\Garrison\\GarrBuildingInn2HMap", "Garrison", 1, 128, 128, 1019319 },
-	{ "Interface\\Garrison\\GarrBuildingInn3AInfo", "Garrison", 1, 256, 256, 955675 },
-	{ "Interface\\Garrison\\GarrBuildingInn3AMap", "Garrison", 1, 128, 128, 955677 },
-	{ "Interface\\Garrison\\GarrBuildingInn3HInfo", "Garrison", 1, 256, 256, 1019316 },
-	{ "Interface\\Garrison\\GarrBuildingInn3HMap", "Garrison", 1, 128, 128, 1019322 },
-	{ "Interface\\Garrison\\GarrBuildingInscription1AInfo", "Garrison", 1, 256, 256, 1008903 },
-	{ "Interface\\Garrison\\GarrBuildingInscription1AMap", "Garrison", 1, 128, 128, 1008906 },
-	{ "Interface\\Garrison\\GarrBuildingInscription1HInfo", "Garrison", 1, 256, 256, 1017437 },
-	{ "Interface\\Garrison\\GarrBuildingInscription1HMap", "Garrison", 1, 128, 128, 1017440 },
-	{ "Interface\\Garrison\\GarrBuildingInscription2AInfo", "Garrison", 1, 256, 256, 1008904 },
-	{ "Interface\\Garrison\\GarrBuildingInscription2AMap", "Garrison", 1, 128, 128, 1008907 },
-	{ "Interface\\Garrison\\GarrBuildingInscription2HInfo", "Garrison", 1, 256, 256, 1017438 },
-	{ "Interface\\Garrison\\GarrBuildingInscription2HMap", "Garrison", 1, 128, 128, 1017441 },
-	{ "Interface\\Garrison\\GarrBuildingInscription3AInfo", "Garrison", 1, 256, 256, 1008905 },
-	{ "Interface\\Garrison\\GarrBuildingInscription3AMap", "Garrison", 1, 128, 128, 1008908 },
-	{ "Interface\\Garrison\\GarrBuildingInscription3HInfo", "Garrison", 1, 256, 256, 1017439 },
-	{ "Interface\\Garrison\\GarrBuildingInscription3HMap", "Garrison", 1, 128, 128, 1017443 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting1AInfo", "Garrison", 1, 256, 256, 1006680 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting1AMap", "Garrison", 1, 128, 128, 1006683 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting1HInfo", "Garrison", 1, 256, 256, 1016997 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting1HMap", "Garrison", 1, 128, 128, 1017000 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting2AInfo", "Garrison", 1, 256, 256, 1006681 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting2AMap", "Garrison", 1, 128, 128, 1006684 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting2HInfo", "Garrison", 1, 256, 256, 1016998 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting2HMap", "Garrison", 1, 128, 128, 1017001 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting3AInfo", "Garrison", 1, 256, 256, 1006682 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting3AMap", "Garrison", 1, 128, 128, 1006685 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting3HInfo", "Garrison", 1, 256, 256, 1016999 },
-	{ "Interface\\Garrison\\GarrBuildingJewelcrafting3HMap", "Garrison", 1, 128, 128, 1017003 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking1AInfo", "Garrison", 1, 256, 256, 1009085 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking1AMap", "Garrison", 1, 128, 128, 1009090 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking1HInfo", "Garrison", 1, 256, 256, 1016667 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking1HMap", "Garrison", 1, 128, 128, 1016670 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking2AInfo", "Garrison", 1, 256, 256, 1009088 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking2AMap", "Garrison", 1, 128, 128, 1009091 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking2HInfo", "Garrison", 1, 256, 256, 1016668 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking2HMap", "Garrison", 1, 128, 128, 1016671 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking3AInfo", "Garrison", 1, 256, 256, 1009089 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking3AMap", "Garrison", 1, 128, 128, 1009100 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking3HInfo", "Garrison", 1, 256, 256, 1016669 },
-	{ "Interface\\Garrison\\GarrBuildingLeatherworking3HMap", "Garrison", 1, 128, 128, 1016672 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill1AInfo", "Garrison", 1, 256, 256, 983055 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill1AMap", "Garrison", 1, 128, 128, 983058 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill1HInfo", "Garrison", 1, 256, 256, 1020056 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill1HMap", "Garrison", 1, 128, 128, 1020061 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill2AInfo", "Garrison", 1, 256, 256, 983056 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill2AMap", "Garrison", 1, 128, 128, 983070 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill2HInfo", "Garrison", 1, 256, 256, 1020057 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill2HMap", "Garrison", 1, 128, 128, 1020062 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill3AInfo", "Garrison", 1, 256, 256, 983057 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill3AMap", "Garrison", 1, 128, 128, 983071 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill3HInfo", "Garrison", 1, 256, 256, 1020058 },
-	{ "Interface\\Garrison\\GarrBuildingLumberMill3HMap", "Garrison", 1, 128, 128, 1020063 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower1AInfo", "Garrison", 1, 256, 256, 954006 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower1AMap", "Garrison", 1, 128, 128, 955667 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower1HInfo", "Garrison", 1, 256, 256, 1019824 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower1HMap", "Garrison", 1, 128, 128, 1019830 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower2AInfo", "Garrison", 1, 256, 256, 954007 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower2AMap", "Garrison", 1, 128, 128, 955668 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower2HInfo", "Garrison", 1, 256, 256, 1019825 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower2HMap", "Garrison", 1, 128, 128, 1019831 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower3AInfo", "Garrison", 1, 256, 256, 954008 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower3AMap", "Garrison", 1, 128, 256, 955669 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower3HInfo", "Garrison", 1, 256, 256, 1019826 },
-	{ "Interface\\Garrison\\GarrBuildingMageTower3HMap", "Garrison", 1, 128, 128, 1019832 },
-	{ "Interface\\Garrison\\GarrBuildingMine1AInfo", "Garrison", 1, 256, 256, 955678 },
-	{ "Interface\\Garrison\\GarrBuildingMine1AMap", "Garrison", 1, 128, 128, 955681 },
-	{ "Interface\\Garrison\\GarrBuildingMine1HInfo", "Garrison", 1, 256, 256, 1020050 },
-	{ "Interface\\Garrison\\GarrBuildingMine1HMap", "Garrison", 1, 128, 128, 1020052 },
-	{ "Interface\\Garrison\\GarrBuildingMine2AInfo", "Garrison", 1, 256, 256, 955679 },
-	{ "Interface\\Garrison\\GarrBuildingMine2AMap", "Garrison", 1, 128, 128, 955682 },
-	{ "Interface\\Garrison\\GarrBuildingMine3AInfo", "Garrison", 1, 256, 256, 955680 },
-	{ "Interface\\Garrison\\GarrBuildingMine3AMap", "Garrison", 1, 128, 128, 955683 },
-	{ "Interface\\Garrison\\GarrBuildingPetStable1AInfo", "Garrison", 1, 256, 256, 1015633 },
-	{ "Interface\\Garrison\\GarrBuildingPetStable1AMap", "Garrison", 1, 128, 128, 1015634 },
-	{ "Interface\\Garrison\\GarrBuildingPetStable1HInfo", "Garrison", 1, 256, 256, 1020065 },
-	{ "Interface\\Garrison\\GarrBuildingPetStable1HMap", "Garrison", 1, 128, 128, 1020066 },
-	{ "Interface\\Garrison\\GarrBuildingSalvageYard1AInfo", "Garrison", 1, 256, 256, 983072 },
-	{ "Interface\\Garrison\\GarrBuildingSalvageYard1AMap", "Garrison", 1, 128, 128, 983073 },
-	{ "Interface\\Garrison\\GarrBuildingSalvageYard1HInfo", "Garrison", 1, 256, 256, 1019371 },
-	{ "Interface\\Garrison\\GarrBuildingSalvageYard1HMap", "Garrison", 1, 128, 128, 1019372 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena1AInfo", "Garrison", 1, 256, 256, 983077 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena1AMap", "Garrison", 1, 128, 128, 983080 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena1HInfo", "Garrison", 1, 256, 256, 1019789 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena1HMap", "Garrison", 1, 128, 128, 1019792 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena2AInfo", "Garrison", 1, 256, 256, 983078 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena2AMap", "Garrison", 1, 128, 128, 983081 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena2HInfo", "Garrison", 1, 256, 256, 1019790 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena2HMap", "Garrison", 1, 128, 128, 1019793 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena3AInfo", "Garrison", 1, 256, 256, 983079 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena3AMap", "Garrison", 1, 128, 128, 983082 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena3HInfo", "Garrison", 1, 256, 256, 1019791 },
-	{ "Interface\\Garrison\\GarrBuildingSparringArena3HMap", "Garrison", 1, 128, 128, 1019794 },
-	{ "Interface\\Garrison\\GarrBuildingStables1AInfo", "Garrison", 1, 256, 256, 983163 },
-	{ "Interface\\Garrison\\GarrBuildingStables1AMap", "Garrison", 1, 128, 128, 983166 },
-	{ "Interface\\Garrison\\GarrBuildingStables1HInfo", "Garrison", 1, 256, 256, 1019833 },
-	{ "Interface\\Garrison\\GarrBuildingStables1HMap", "Garrison", 1, 128, 128, 1019836 },
-	{ "Interface\\Garrison\\GarrBuildingStables2AInfo", "Garrison", 1, 256, 256, 983164 },
-	{ "Interface\\Garrison\\GarrBuildingStables2AMap", "Garrison", 1, 128, 128, 983167 },
-	{ "Interface\\Garrison\\GarrBuildingStables2HInfo", "Garrison", 1, 256, 256, 1019834 },
-	{ "Interface\\Garrison\\GarrBuildingStables2HMap", "Garrison", 1, 128, 128, 1019837 },
-	{ "Interface\\Garrison\\GarrBuildingStables3AInfo", "Garrison", 1, 256, 256, 983165 },
-	{ "Interface\\Garrison\\GarrBuildingStables3AMap", "Garrison", 1, 128, 128, 983168 },
-	{ "Interface\\Garrison\\GarrBuildingStables3HInfo", "Garrison", 1, 256, 256, 1019835 },
-	{ "Interface\\Garrison\\GarrBuildingStables3HMap", "Garrison", 1, 128, 128, 1019838 },
-	{ "Interface\\Garrison\\GarrBuildingStorehouse1AInfo", "Garrison", 1, 256, 256, 983169 },
-	{ "Interface\\Garrison\\GarrBuildingStorehouse1AMap", "Garrison", 1, 128, 128, 983170 },
-	{ "Interface\\Garrison\\GarrBuildingStorehouse1HInfo", "Garrison", 1, 256, 256, 1019367 },
-	{ "Interface\\Garrison\\GarrBuildingStorehouse1HMap", "Garrison", 1, 128, 128, 1019368 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring1AInfo", "Garrison", 1, 256, 256, 1008507 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring1AMap", "Garrison", 1, 128, 128, 1008540 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring1HInfo", "Garrison", 1, 256, 256, 1016661 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring1HMap", "Garrison", 1, 128, 128, 1016662 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring2AInfo", "Garrison", 1, 256, 256, 1008510 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring2AMap", "Garrison", 1, 128, 128, 1008541 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring2HInfo", "Garrison", 1, 256, 256, 1016663 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring2HMap", "Garrison", 1, 128, 128, 1016665 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring3AInfo", "Garrison", 1, 256, 256, 1008533 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring3AMap", "Garrison", 1, 128, 128, 1008542 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring3HInfo", "Garrison", 1, 256, 256, 1016664 },
-	{ "Interface\\Garrison\\GarrBuildingTailoring3HMap", "Garrison", 1, 128, 128, 1016666 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall1AInfo", "Garrison", 1, 256, 256, 955661 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall1AMap", "Garrison", 1, 128, 128, 955666 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall1HInfo", "Garrison", 1, 256, 256, 1019357 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall1HMap", "Garrison", 1, 128, 128, 1019360 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall2AInfo", "Garrison", 1, 256, 256, 955662 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall2AMap", "Garrison", 1, 128, 128, 955665 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall2HInfo", "Garrison", 1, 256, 256, 1019358 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall2HMap", "Garrison", 1, 128, 128, 1019361 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall3AInfo", "Garrison", 1, 256, 256, 955663 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall3AMap", "Garrison", 1, 128, 256, 955664 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall3HInfo", "Garrison", 1, 256, 256, 1019359 },
-	{ "Interface\\Garrison\\GarrBuildingTownHall3HMap", "Garrison", 1, 128, 128, 1019362 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost1AInfo", "Garrison", 1, 256, 256, 983174 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost1AMap", "Garrison", 1, 128, 128, 983177 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost1HInfo", "Garrison", 1, 256, 256, 1019849 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost1HMap", "Garrison", 1, 128, 128, 1019852 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost2AInfo", "Garrison", 1, 256, 256, 983175 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost2AMap", "Garrison", 1, 128, 128, 983178 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost2HInfo", "Garrison", 1, 256, 256, 1019850 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost2HMap", "Garrison", 1, 128, 128, 1019854 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost3AInfo", "Garrison", 1, 256, 256, 983176 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost3AMap", "Garrison", 1, 128, 128, 983179 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost3HInfo", "Garrison", 1, 256, 256, 1019851 },
-	{ "Interface\\Garrison\\GarrBuildingTradingPost3HMap", "Garrison", 1, 128, 128, 1019857 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop1AInfo", "Garrison", 1, 256, 256, 1008379 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop1AMap", "Garrison", 1, 128, 128, 1008401 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop1HInfo", "Garrison", 1, 256, 256, 1019949 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop1HMap", "Garrison", 1, 128, 128, 1019952 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop2AInfo", "Garrison", 1, 256, 256, 1008380 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop2AMap", "Garrison", 1, 128, 128, 1008438 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop2HInfo", "Garrison", 1, 256, 256, 1019950 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop2HMap", "Garrison", 1, 128, 128, 1019953 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop3AInfo", "Garrison", 1, 256, 256, 1008390 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop3AMap", "Garrison", 1, 128, 128, 1008441 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop3HInfo", "Garrison", 1, 256, 256, 1019951 },
-	{ "Interface\\Garrison\\GarrBuildingWorkshop3HMap", "Garrison", 1, 128, 128, 1019954 },
-	{ "Interface\\Garrison\\GarrisonLandingPageMiddleTile", "Garrison", 1, 256, 256, 982841 },
-	{ "Interface\\Garrison\\GarrisonMapFrostfire1H", "Garrison", 1, 1024, 512, 978201 },
-	{ "Interface\\Garrison\\GarrisonMapFrostfire2H", "Garrison", 1, 1024, 512, 978202 },
-	{ "Interface\\Garrison\\GarrisonMapFrostfire3H", "Garrison", 1, 1024, 512, 978203 },
-	{ "Interface\\Garrison\\GarrisonMapFrostfire4H", "Garrison", 1, 1024, 512, 1001820 },
-	{ "Interface\\Garrison\\GarrisonMapShadowmoon1A", "Garrison", 1, 1024, 512, 939606 },
-	{ "Interface\\Garrison\\GarrisonMapShadowmoon2A", "Garrison", 1, 1024, 512, 939612 },
-	{ "Interface\\Garrison\\GarrisonMapShadowmoon3A", "Garrison", 1, 1024, 512, 939613 },
-	{ "Interface\\Garrison\\GarrisonMapShadowmoon4A", "Garrison", 1, 1024, 512, 1001822 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationArathiHighlands", "Garrison", 1, 1024, 512, 2167084 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationArdenweald", "Garrison", 1, 1024, 512, 3573773 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationArgus", "Garrison", 1, 1024, 512, 1710841 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationAshenvale", "Garrison", 1, 1024, 512, 2167090 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationAzshara", "Garrison", 1, 1024, 512, 2167087 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationAzsuna", "Garrison", 1, 1024, 512, 1394925 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationBastion", "Garrison", 1, 1024, 512, 3573776 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationDalaran", "Garrison", 1, 1024, 512, 1395048 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationDarkshore", "Garrison", 1, 1024, 512, 2167093 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationDrustvar", "Garrison", 1, 1024, 512, 2167121 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationDurotar", "Garrison", 1, 1024, 512, 2167098 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationHighmountain", "Garrison", 1, 1024, 512, 1395049 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationHillsbradFoothills", "Garrison", 1, 1024, 512, 2167077 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationIslands", "Garrison", 1, 1024, 512, 2466557 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationLegion", "Garrison", 1, 1024, 512, 1395051 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationMaldraxxus", "Garrison", 1, 1024, 512, 3573779 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationMaw", "Garrison", 1, 1024, 512, 3855898 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationMechagon", "Garrison", 1, 1024, 512, 3012246 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationNazjatar", "Garrison", 1, 1024, 512, 3012249 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationNazmir", "Garrison", 1, 1024, 512, 2167109 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationNorthernBarrens", "Garrison", 1, 1024, 512, 2167101 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationRevendreth", "Garrison", 1, 1024, 512, 3573782 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationSilverpineForest", "Garrison", 1, 1024, 512, 2167070 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationSouthernBarrens", "Garrison", 1, 1024, 512, 2167104 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationStormheim", "Garrison", 1, 1024, 512, 1395058 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationStormsong", "Garrison", 1, 1024, 512, 2167118 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationSuramar", "Garrison", 1, 1024, 512, 1395059 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationTiragardeSound", "Garrison", 1, 1024, 512, 2167123 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationValsharah", "Garrison", 1, 1024, 512, 1395060 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationVoldun", "Garrison", 1, 1024, 512, 2167115 },
-	{ "Interface\\Garrison\\GarrisonMissionLocationZuldazar", "Garrison", 1, 1024, 512, 2167112 },
-	{ "Interface\\Garrison\\GarrisonMissionParchment", "Garrison", 1, 256, 256, 953549 },
-	{ "Interface\\Garrison\\GarrisonMissionUIInfoBoxBackgroundTile", "Garrison", 1, 256, 256, 952659 },
-	{ "Interface\\Garrison\\GarrisonShipMissionParchment", "Garrison", 1, 256, 256, 1118640 },
-	{ "Interface\\Garrison\\GarrisonUIBackground", "Garrison", 1, 256, 256, 939610 },
-	{ "Interface\\Garrison\\GarrisonUIBackground2", "Garrison", 1, 256, 256, 939611 },
-	{ "Interface\\Garrison\\HordeBfAMissionFrame2", "Garrison", 1, 32, 256, 2147920 },
-	{ "Interface\\Garrison\\LegionMissionCombatAllyBackground", "Garrison", 1, 1024, 1024, 1395037 },
-	{ "Interface\\Garrison\\OrderHallLandingPageDeathKnight", "Garrison", 1, 256, 256, 1389451 },
-	{ "Interface\\Garrison\\OrderHallLandingPageDemonHunter", "Garrison", 1, 256, 256, 1389452 },
-	{ "Interface\\Garrison\\OrderHallLandingPageDruid", "Garrison", 1, 256, 256, 1389453 },
-	{ "Interface\\Garrison\\OrderHallLandingPageHunter", "Garrison", 1, 256, 256, 1389454 },
-	{ "Interface\\Garrison\\OrderHallLandingPageMage", "Garrison", 1, 256, 256, 1389455 },
-	{ "Interface\\Garrison\\OrderHallLandingPageMonk", "Garrison", 1, 256, 256, 1389456 },
-	{ "Interface\\Garrison\\OrderHallLandingPagePaladin", "Garrison", 1, 256, 256, 1389457 },
-	{ "Interface\\Garrison\\OrderHallLandingPagePriest", "Garrison", 1, 256, 256, 1389470 },
-	{ "Interface\\Garrison\\OrderHallLandingPageRogue", "Garrison", 1, 256, 256, 1389471 },
-	{ "Interface\\Garrison\\OrderHallLandingPageShaman", "Garrison", 1, 256, 256, 1389472 },
-	{ "Interface\\Garrison\\OrderHallLandingPageWarlock", "Garrison", 1, 256, 256, 1389473 },
-	{ "Interface\\Garrison\\OrderHallLandingPageWarrior", "Garrison", 1, 256, 256, 1389474 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteDeathKnight", "Garrison", 1, 1024, 512, 1388154 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteDemonHunter", "Garrison", 1, 1024, 512, 1388155 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteDruid", "Garrison", 1, 1024, 512, 1388156 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteHunter", "Garrison", 1, 1024, 512, 1388157 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteMage", "Garrison", 1, 1024, 512, 1388158 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteMonk", "Garrison", 1, 1024, 512, 1388159 },
-	{ "Interface\\Garrison\\OrderHallMissionCompletePaladin", "Garrison", 1, 1024, 512, 1388160 },
-	{ "Interface\\Garrison\\OrderHallMissionCompletePriest", "Garrison", 1, 1024, 512, 1388161 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteRogue", "Garrison", 1, 1024, 512, 1388162 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteShaman", "Garrison", 1, 1024, 512, 1388163 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteWarlock", "Garrison", 1, 1024, 512, 1388164 },
-	{ "Interface\\Garrison\\OrderHallMissionCompleteWarrior", "Garrison", 1, 1024, 512, 1388166 },
-	{ "Interface\\Garrison\\OrderHallTalentsDeathKnight", "Garrison", 1, 512, 512, 1360697 },
-	{ "Interface\\Garrison\\OrderHallTalentsDemonHunter", "Garrison", 1, 512, 512, 1360698 },
-	{ "Interface\\Garrison\\OrderHallTalentsDruid", "Garrison", 1, 512, 512, 1360699 },
-	{ "Interface\\Garrison\\OrderHallTalentsHunter", "Garrison", 1, 512, 512, 1360700 },
-	{ "Interface\\Garrison\\OrderHallTalentsMage", "Garrison", 1, 512, 512, 1360692 },
-	{ "Interface\\Garrison\\OrderHallTalentsMonk", "Garrison", 1, 512, 512, 1360701 },
-	{ "Interface\\Garrison\\OrderHallTalentsPaladin", "Garrison", 1, 512, 512, 1360710 },
-	{ "Interface\\Garrison\\OrderHallTalentsPriest", "Garrison", 1, 512, 512, 1360711 },
-	{ "Interface\\Garrison\\OrderHallTalentsRogue", "Garrison", 1, 512, 512, 1360713 },
-	{ "Interface\\Garrison\\OrderHallTalentsShaman", "Garrison", 1, 512, 512, 1360719 },
-	{ "Interface\\Garrison\\OrderHallTalentsWarlock", "Garrison", 1, 512, 512, 1360720 },
-	{ "Interface\\Garrison\\OrderHallTalentsWarrior", "Garrison", 1, 512, 512, 1360721 },
-	{ "Interface\\Garrison\\ShadowlandsMissionLandingPageBackgroundKyrian", "Garrison", 1, 256, 256, 3743740 },
-	{ "Interface\\Garrison\\ShadowlandsMissionLandingPageBackgroundNecrolord", "Garrison", 1, 256, 256, 3743746 },
-	{ "Interface\\Garrison\\ShadowlandsMissionLandingPageBackgroundNightFae", "Garrison", 1, 256, 256, 3743744 },
-	{ "Interface\\Garrison\\ShadowlandsMissionLandingPageBackgroundVenthyr", "Garrison", 1, 256, 256, 3743742 },
-	{ "Interface\\Garrison\\ShipsCargoShipMap", "Garrison", 1, 128, 128, 1119116 },
-	{ "Interface\\Garrison\\ShipsCarrierAMap", "Garrison", 1, 128, 128, 1130863 },
-	{ "Interface\\Garrison\\ShipsCarrierHMap", "Garrison", 1, 128, 128, 1130864 },
-	{ "Interface\\Garrison\\ShipsCarrierMap", "Garrison", 1, 128, 128, 1119119 },
-	{ "Interface\\Garrison\\ShipsDreadnaughtAMap", "Garrison", 1, 128, 128, 1137479 },
-	{ "Interface\\Garrison\\ShipsDreadnaughtHMap", "Garrison", 1, 128, 128, 1137481 },
-	{ "Interface\\Garrison\\ShipsDreadnaughtMap", "Garrison", 1, 128, 128, 1118746 },
-	{ "Interface\\Garrison\\ShipsEnemyCargoShipMission", "Garrison", 1, 256, 256, 1119117 },
-	{ "Interface\\Garrison\\ShipsEnemyCarrierAMission", "Garrison", 1, 256, 256, 1239906 },
-	{ "Interface\\Garrison\\ShipsEnemyCarrierHMission", "Garrison", 1, 256, 256, 1239907 },
-	{ "Interface\\Garrison\\ShipsEnemyCarrierMission", "Garrison", 1, 256, 256, 1119120 },
-	{ "Interface\\Garrison\\ShipsEnemyDreadnaughtAMission", "Garrison", 1, 256, 256, 1137483 },
-	{ "Interface\\Garrison\\ShipsEnemyDreadnaughtHMission", "Garrison", 1, 256, 256, 1137482 },
-	{ "Interface\\Garrison\\ShipsEnemyDreadnaughtMission", "Garrison", 1, 256, 256, 1118747 },
-	{ "Interface\\Garrison\\ShipsEnemyGalleonAMission", "Garrison", 1, 256, 256, 1118820 },
-	{ "Interface\\Garrison\\ShipsEnemyGalleonHMission", "Garrison", 1, 256, 256, 1118783 },
-	{ "Interface\\Garrison\\ShipsEnemySubmarineAMission", "Garrison", 1, 256, 256, 1118766 },
-	{ "Interface\\Garrison\\ShipsEnemySubmarineHMission", "Garrison", 1, 256, 256, 1118751 },
-	{ "Interface\\Garrison\\ShipsEnemyTroopTransportMission", "Garrison", 1, 256, 256, 1118742 },
-	{ "Interface\\Garrison\\ShipsGalleonAMap", "Garrison", 1, 128, 128, 1118818 },
-	{ "Interface\\Garrison\\ShipsGalleonHMap", "Garrison", 1, 128, 128, 1118723 },
-	{ "Interface\\Garrison\\ShipsSubmarineAMap", "Garrison", 1, 128, 128, 1118765 },
-	{ "Interface\\Garrison\\ShipsSubmarineHMap", "Garrison", 1, 128, 128, 1118750 },
-	{ "Interface\\Garrison\\ShipsTroopTransportMap", "Garrison", 1, 128, 128, 1118741 },
-	{ "Interface\\Garrison\\TalentTreeChromie", "Garrison", 1, 512, 512, 1671295 },
-	{ "Interface\\Garrison\\TalentTreeExpedition", "Garrison", 1, 512, 512, 4723960 },
-	{ "Interface\\Garrison\\TalentTreeHorrificVision", "Garrison", 1, 1024, 1024, 6789878 },
-	{ "Interface\\Garrison\\TalentTreePowerSystem", "Garrison", 1, 1024, 1024, 7833503 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateIcons", "Glues", 141, 2048, 1024, 1662186 },
-	{ "Interface\\Glues\\CharacterSelect\\UICharacterSelectGlues", "Glues", 118, 1024, 1024, 5648070 },
-	{ "Interface\\Glues\\CharacterSelect\\UICharacterSelectGlues2x", "Glues", 118, 2048, 2048, 5648073 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreate", "Glues", 71, 2048, 2048, 1253496 },
-	{ "Interface\\Glues\\Common\\CinematicButtonsLargeAtlas", "Glues", 34, 2048, 1024, 5548240 },
-	{ "Interface\\Glues\\CharacterSelect\\UICharacterSelectGluesGrayscale", "Glues", 28, 512, 512, 6870745 },
-	{ "Interface\\Glues\\CharacterSelect\\UICharacterSelectGluesGrayscale2x", "Glues", 28, 1024, 1024, 6870770 },
-	{ "Interface\\Glues\\Common\\CinematicButtonsAtlas", "Glues", 26, 1024, 512, 1030215 },
-	{ "Interface\\Glues\\AccountUpgrade\\ClassTrialThanksFrame", "Glues", 13, 1024, 1024, 1399006 },
-	{ "Interface\\Glues\\AccountUpgrade\\AccountUpgradeBanners", "Glues", 11, 1024, 512, 1030295 },
-	{ "Interface\\Glues\\UIWowLabsQueueWidget", "Glues", 11, 1024, 1024, 5456848 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateDropdown", "Glues", 9, 1024, 512, 3575404 },
-	{ "Interface\\Glues\\GearUpdate\\UIGearUpdate", "Glues", 9, 512, 1024, 5911899 },
-	{ "Interface\\Glues\\GearUpdate\\UIGearUpdate2x", "Glues", 9, 1024, 2048, 5911902 },
-	{ "Interface\\Glues\\CharacterSelect\\GlueAnnouncementPopup", "Glues", 8, 2048, 1024, 1444665 },
-	{ "Interface\\Glues\\CharacterUpdatePanel", "Glues", 8, 1024, 1024, 5201892 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateClassTrial", "Glues", 7, 256, 128, 1399780 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateStartingZones1", "Glues", 6, 2048, 2048, 3552990 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateStartingZones2", "Glues", 6, 2048, 2048, 3553247 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateStartingZones3", "Glues", 6, 2048, 2048, 3553268 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateStartingZones4", "Glues", 6, 2048, 2048, 3553272 },
-	{ "Interface\\Glues\\Common\\UIFrameGluesTextPanel", "Glues", 6, 64, 256, 4185749 },
-	{ "Interface\\Glues\\Common\\UIFrameTooltipGlues", "Glues", 6, 32, 128, 4185482 },
-	{ "Interface\\Glues\\CharacterCreate\\BlizzconCC2015", "Glues", 4, 1024, 1024, 1279522 },
-	{ "Interface\\Glues\\CharacterCreate\\BlizzconCC2017", "Glues", 4, 1024, 1024, 1726295 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateStartingZones5", "Glues", 4, 2048, 2048, 3553331 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateTest", "Glues", 4, 2048, 1024, 3259978 },
-	{ "Interface\\Glues\\AccountUpgrade\\ClassTrialTimer", "Glues", 3, 512, 256, 1399697 },
-	{ "Interface\\Glues\\Common\\LegionLogo", "Glues", 3, 512, 1024, 1260826 },
-	{ "Interface\\Glues\\CharacterCreate\\BlizzconCC2019", "Glues", 2, 2048, 2048, 3185348 },
-	{ "Interface\\Glues\\CharacterCreate\\NewCharacterNotification", "Glues", 2, 128, 128, 929716 },
-	{ "Interface\\Glues\\Common\\UIFrameGluesTextPanelVertical", "Glues", 2, 32, 32, 4185755 },
-	{ "Interface\\Glues\\Common\\UIFrameTooltipGluesVertical", "Glues", 2, 64, 16, 4185485 },
-	{ "Interface\\Glues\\CharacterCreate\\AlliedRacesAllianceandHordeBanner", "Glues", 1, 256, 1024, 1723114 },
-	{ "Interface\\Glues\\CharacterCreate\\BlizzconCC2015DH", "Glues", 1, 1024, 1024, 1279523 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateMetalFrameHorizontal", "Glues", 1, 256, 32, 1399691 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateMetalFrameVertical", "Glues", 1, 32, 256, 1399693 },
-	{ "Interface\\Glues\\CharacterCreate\\CharacterCreateStartingZonesExilesReach", "Glues", 1, 1024, 1024, 3553334 },
-	{ "Interface\\Glues\\CharacterSelect\\CharacterUndelete", "Glues", 1, 32, 32, 975752 },
-	{ "Interface\\Glues\\CharacterSelect\\GlueAnnouncementPopupBackground", "Glues", 1, 512, 512, 3775278 },
-	{ "Interface\\Glues\\Common\\UIFrameTooltipGluesBackground", "Glues", 1, 64, 64, 4185487 },
-	{ "Interface\\GroupOrganizer\\UIGroupOrganizer", "GroupOrganizer", 29, 2048, 1024, 5854942 },
-	{ "Interface\\GroupOrganizer1x\\UIGroupOrganizer1x", "GroupOrganizer1x", 29, 1024, 512, 5854945 },
-	{ "Interface\\GuildFrame\\Communities", "GuildFrame", 29, 1024, 512, 1981967 },
-	{ "Interface\\GuildFrame\\CommunitiesAddChat", "GuildFrame", 6, 1024, 1024, 1958313 },
-	{ "Interface\\GuildFrame\\CommunitiesFinder", "GuildFrame", 6, 1024, 512, 2565625 },
-	{ "Interface\\GuildFrame\\GuildLevelRing", "GuildFrame", 1, 64, 32, 1030382 },
-	{ "Interface\\HUD\\UIGroupManager", "HUD", 103, 1024, 1024, 5524935 },
-	{ "Interface\\HUD\\UIGroupManager2x", "HUD", 103, 2048, 2048, 5524932 },
-	{ "Interface\\HUD\\UIWowlabsActionBar", "HUD", 96, 2048, 2048, 5456935 },
-	{ "Interface\\HUD\\UICalendar", "HUD", 93, 256, 256, 4618663 },
-	{ "Interface\\HUD\\UIUnitFrame", "HUD", 87, 1024, 512, 4631591 },
-	{ "Interface\\HUD\\UIUnitFrame2x", "HUD", 71, 2048, 1024, 4642466 },
-	{ "Interface\\HUD\\UIMicroMenu2x", "HUD", 64, 1024, 512, 4708813 },
-	{ "Interface\\HUD\\UIDeathKnightRunes", "HUD", 58, 512, 256, 4876501 },
-	{ "Interface\\HUD\\UIDeathKnightRunes2x", "HUD", 58, 1024, 512, 4876498 },
-	{ "Interface\\HUD\\UIActionBar", "HUD", 47, 256, 1024, 4613342 },
-	{ "Interface\\HUD\\UIPaladinHolyPower", "HUD", 41, 512, 512, 4719247 },
-	{ "Interface\\HUD\\UIPaladinHolyPower2x", "HUD", 41, 1024, 1024, 4719244 },
-	{ "Interface\\HUD\\UIActionBar2x", "HUD", 40, 512, 2048, 4615764 },
-	{ "Interface\\HUD\\UIMinimap", "HUD", 37, 512, 512, 4618651 },
-	{ "Interface\\HUD\\UIMinimap2x", "HUD", 37, 512, 1024, 4618666 },
-	{ "Interface\\HUD\\UIWarlockSoulShard", "HUD", 34, 512, 256, 4715163 },
-	{ "Interface\\HUD\\UIWarlockSoulShard2x", "HUD", 34, 1024, 512, 4715166 },
-	{ "Interface\\HUD\\UIIconsWowlabsSquadSize", "HUD", 31, 2048, 2048, 5456860 },
-	{ "Interface\\HUD\\UIEvokerEssence", "HUD", 28, 512, 256, 4631562 },
-	{ "Interface\\HUD\\UICombatTimelineWarningIcons", "HUD", 27, 512, 256, 7494373 },
-	{ "Interface\\HUD\\UIEvokerEssence2x", "HUD", 27, 1024, 512, 4631565 },
-	{ "Interface\\HUD\\UIMapDropPlunderstorm", "HUD", 26, 1024, 1024, 6256022 },
-	{ "Interface\\HUD\\UIPartyFrame", "HUD", 22, 256, 256, 4681512 },
-	{ "Interface\\HUD\\UIUnitFrameBoss", "HUD", 18, 256, 256, 4703659 },
-	{ "Interface\\HUD\\UIUnitFrameBoss2x", "HUD", 18, 512, 512, 4703662 },
-	{ "Interface\\HUD\\UIUnitFrameHighContrast", "HUD", 18, 512, 512, 5154074 },
-	{ "Interface\\HUD\\UIDevourerDemonHunterResourceBars", "HUD", 17, 256, 128, 7331466 },
-	{ "Interface\\HUD\\UIDevourerDemonHunterResourceBars2x", "HUD", 17, 512, 256, 7331473 },
-	{ "Interface\\HUD\\UIPlunderstormTopMenu", "HUD", 17, 1024, 512, 6310284 },
-	{ "Interface\\HUD\\UIActionBarFX", "HUD", 15, 2048, 1024, 5199404 },
-	{ "Interface\\HUD\\UIActionBarFXx2", "HUD", 15, 2048, 2048, 4624242 },
-	{ "Interface\\HUD\\UICombatTimeline", "HUD", 15, 1024, 1024, 7389803 },
-	{ "Interface\\HUD\\UICombatTimeline2x", "HUD", 15, 2048, 2048, 7389773 },
-	{ "Interface\\HUD\\UIExperienceBar", "HUD", 15, 2048, 64, 4613345 },
-	{ "Interface\\HUD\\UIExperienceBar2x", "HUD", 15, 2048, 256, 4615784 },
-	{ "Interface\\HUD\\UIGroupFinderFlipbook", "HUD", 14, 2048, 1024, 4616456 },
-	{ "Interface\\HUD\\UIRogueCombPoints", "HUD", 14, 512, 512, 4902605 },
-	{ "Interface\\HUD\\UIRogueComboPoints2x", "HUD", 14, 1024, 1024, 4902602 },
-	{ "Interface\\HUD\\UIUnitFrameClassIcons2x", "HUD", 13, 512, 512, 5245923 },
-	{ "Interface\\HUD\\UICooldownManagerFX", "HUD", 12, 512, 1024, 6685874 },
-	{ "Interface\\HUD\\UICooldownManagerFX2x", "HUD", 12, 2048, 1024, 6693422 },
-	{ "Interface\\HUD\\UIGuildBanner", "HUD", 12, 128, 128, 4764688 },
-	{ "Interface\\HUD\\UIMageArcaneCharge", "HUD", 12, 512, 256, 5045210 },
-	{ "Interface\\HUD\\UIMageArcaneCharge2x", "HUD", 12, 1024, 512, 5042001 },
-	{ "Interface\\HUD\\UIMonkChi", "HUD", 12, 256, 256, 4744156 },
-	{ "Interface\\HUD\\UIMonkChi2x", "HUD", 12, 512, 512, 4743725 },
-	{ "Interface\\HUD\\UIDebuffFrames", "HUD", 11, 256, 128, 7553349 },
-	{ "Interface\\HUD\\UIDebuffFrames2x", "HUD", 11, 512, 256, 7582803 },
-	{ "Interface\\HUD\\UIDruidComboPoints", "HUD", 10, 256, 256, 4883273 },
-	{ "Interface\\HUD\\UIDruidComboPoints2x", "HUD", 10, 512, 512, 4883270 },
-	{ "Interface\\HUD\\UIUnitFrameBossCenter", "HUD", 10, 256, 256, 7864813 },
-	{ "Interface\\HUD\\UIUnitFrameBossCenter2x", "HUD", 10, 512, 512, 7864818 },
-	{ "Interface\\HUD\\CombatAssistantSingleButton", "HUD", 9, 1024, 2048, 6992986 },
-	{ "Interface\\HUD\\UIWowlabsSpectatorMode", "HUD", 9, 1024, 64, 5456932 },
-	{ "Interface\\HUD\\CombatAssistantSingleButton2x", "HUD", 8, 2048, 2048, 6992989 },
-	{ "Interface\\HUD\\UIDamageMeters", "HUD", 8, 512, 256, 7499559 },
-	{ "Interface\\HUD\\UIDamageMeters2x", "HUD", 8, 1024, 512, 7499557 },
-	{ "Interface\\HUD\\UIGuildBanner2x", "HUD", 8, 256, 256, 4764691 },
-	{ "Interface\\HUD\\UIWowlabsAbilityRarity", "HUD", 7, 256, 128, 5456927 },
-	{ "Interface\\HUD\\UIActionBarVertical", "HUD", 6, 256, 32, 4613348 },
-	{ "Interface\\HUD\\UICommonOpacityBackground", "HUD", 6, 32, 64, 5147221 },
-	{ "Interface\\HUD\\UICooldownManagerDebuffFrames", "HUD", 6, 256, 256, 7551598 },
-	{ "Interface\\HUD\\UICooldownManagerDebuffFrames2x", "HUD", 6, 512, 512, 7551600 },
-	{ "Interface\\HUD\\UIHUDWowLabsItemBelt", "HUD", 6, 256, 256, 5456764 },
-	{ "Interface\\HUD\\UINameplates", "HUD", 6, 512, 128, 7241122 },
-	{ "Interface\\HUD\\UIWowlabsLevelUp", "HUD", 5, 1024, 512, 5456854 },
-	{ "Interface\\HUD\\UIActionBarVertical2x", "HUD", 4, 256, 64, 4615769 },
-	{ "Interface\\HUD\\UICooldownManager", "HUD", 4, 256, 128, 6704514 },
-	{ "Interface\\HUD\\UICooldownManager2x", "HUD", 4, 512, 256, 6739577 },
-	{ "Interface\\HUD\\UIMinimapVertical", "HUD", 4, 64, 16, 4618654 },
-	{ "Interface\\HUD\\UIMinimapVertical2x", "HUD", 4, 64, 64, 4618675 },
-	{ "Interface\\HUD\\UIMonkStagger", "HUD", 4, 128, 64, 5412382 },
-	{ "Interface\\HUD\\UIMonkStagger2x", "HUD", 4, 256, 128, 5412376 },
-	{ "Interface\\HUD\\UIPriestInsanity", "HUD", 4, 1024, 1024, 5412495 },
-	{ "Interface\\HUD\\UIPriestInsanity2x", "HUD", 4, 2048, 2048, 5412318 },
-	{ "Interface\\HUD\\UIWoWLabsMinimapVoidTexturesLighting", "HUD", 4, 2048, 2048, 5607602 },
-	{ "Interface\\HUD\\CombatAssistantHighlight", "HUD", 3, 2048, 1024, 6992992 },
-	{ "Interface\\HUD\\CombatAssistantHighlight2x", "HUD", 3, 2048, 2048, 6992995 },
-	{ "Interface\\HUD\\UIEvokerEbonMight", "HUD", 3, 128, 64, 5174686 },
-	{ "Interface\\HUD\\UIEvokerEbonMight2x", "HUD", 3, 256, 64, 5174689 },
-	{ "Interface\\HUD\\UIIconsWowlabsSpellTypes", "HUD", 3, 128, 64, 5456857 },
-	{ "Interface\\HUD\\UIPendingSpinnerA", "HUD", 3, 512, 256, 5413429 },
-	{ "Interface\\HUD\\UIWowLabsMinimapVoidTextures", "HUD", 3, 2048, 2048, 5456845 },
-	{ "Interface\\HUD\\MinimapFilter", "HUD", 2, 128, 64, 5756295 },
-	{ "Interface\\HUD\\UICommonOpacityBackgroundVertical", "HUD", 2, 32, 32, 5147228 },
-	{ "Interface\\HUD\\UIDemonHunterFury", "HUD", 2, 128, 32, 5410910 },
-	{ "Interface\\HUD\\UIDemonHunterFury2x", "HUD", 2, 256, 64, 5410913 },
-	{ "Interface\\HUD\\UIDruidAstralPower", "HUD", 2, 128, 32, 5410916 },
-	{ "Interface\\HUD\\UIDruidAstralPower2x", "HUD", 2, 256, 64, 5410919 },
-	{ "Interface\\HUD\\UIExperienceBarFXBlue2x", "HUD", 2, 2048, 1024, 5014178 },
-	{ "Interface\\HUD\\UIExperienceBarFXGreen2x", "HUD", 2, 2048, 1024, 5014219 },
-	{ "Interface\\HUD\\UIExperienceBarFXPurple2x", "HUD", 2, 2048, 1024, 5014232 },
-	{ "Interface\\HUD\\UIExperienceBarFXRed2x", "HUD", 2, 2048, 1024, 5014235 },
-	{ "Interface\\HUD\\UIExperienceBarFXSand2x", "HUD", 2, 2048, 1024, 5014246 },
-	{ "Interface\\HUD\\UIMinimapMail", "HUD", 2, 256, 512, 5201351 },
-	{ "Interface\\HUD\\UIMinimapMail2x", "HUD", 2, 512, 1024, 5204928 },
-	{ "Interface\\HUD\\UIShamanMaelstrom", "HUD", 2, 128, 32, 5410922 },
-	{ "Interface\\HUD\\UIShamanMaelstrom2x", "HUD", 2, 256, 64, 5410927 },
-	{ "Interface\\HUD\\UIWowlabsCurrencyContainer", "HUD", 2, 256, 256, 5456851 },
-	{ "Interface\\HUD\\CombatAssistantHighlightSingleFrame", "HUD", 1, 128, 128, 7464534 },
-	{ "Interface\\HUD\\CombatAssistantSingleButtonMask", "HUD", 1, 64, 64, 6992998 },
-	{ "Interface\\HUD\\CombatAssistantSingleButtonMask2x", "HUD", 1, 128, 128, 6993001 },
-	{ "Interface\\HUD\\PlunderstormGlues2", "HUD", 1, 2048, 2048, 5656510 },
-	{ "Interface\\HUD\\PlunderstormPartyHealthbarMask", "HUD", 1, 128, 32, 5662682 },
-	{ "Interface\\HUD\\PlunderstormPlayerHealthbarMask", "HUD", 1, 128, 32, 5680790 },
-	{ "Interface\\HUD\\PlunderstormPlayerHealthbarMask2x", "HUD", 1, 256, 64, 5680793 },
-	{ "Interface\\HUD\\UIActionBarAutoCastMask", "HUD", 1, 32, 32, 5550114 },
-	{ "Interface\\HUD\\UIActionBarAutoCastMaskx2", "HUD", 1, 64, 64, 5550111 },
-	{ "Interface\\HUD\\UIActionBarBackground", "HUD", 1, 8, 8, 4615740 },
-	{ "Interface\\HUD\\UIActionBarCastingMaskx2", "HUD", 1, 128, 128, 4624362 },
-	{ "Interface\\HUD\\UIActionBarFXCastEndMask", "HUD", 1, 64, 64, 5199409 },
-	{ "Interface\\HUD\\UIActionBarFXCastEndMaskx2", "HUD", 1, 128, 128, 4624365 },
-	{ "Interface\\HUD\\UIActionBarFXProcMaskx2", "HUD", 1, 64, 64, 4624259 },
-	{ "Interface\\HUD\\UIActionBarFXStackCooldown", "HUD", 1, 256, 256, 5228478 },
-	{ "Interface\\HUD\\UIActionBarFrame2x", "HUD", 1, 128, 128, 5548548 },
-	{ "Interface\\HUD\\UIActionBarIconFrameMask", "HUD", 1, 64, 64, 4626072 },
-	{ "Interface\\HUD\\UIActionBarInterruptMask", "HUD", 1, 64, 64, 5199418 },
-	{ "Interface\\HUD\\UIActionBarInterruptMaskx2", "HUD", 1, 128, 128, 5145744 },
-	{ "Interface\\HUD\\UIActionBarTargetingMask", "HUD", 1, 64, 64, 5199425 },
-	{ "Interface\\HUD\\UIActionBarTargetingMaskx2", "HUD", 1, 64, 64, 5145742 },
-	{ "Interface\\HUD\\UIClassResourceBarMask", "HUD", 1, 128, 16, 5412773 },
-	{ "Interface\\HUD\\UIClassResourceBarMask2x", "HUD", 1, 256, 32, 5412776 },
-	{ "Interface\\HUD\\UICombatTimelineHighlightMask", "HUD", 1, 64, 64, 7393789 },
-	{ "Interface\\HUD\\UICombatTimelineHighlightMask2x", "HUD", 1, 128, 128, 7393791 },
-	{ "Interface\\HUD\\UICombatTimelineMask", "HUD", 1, 16, 16, 7390391 },
-	{ "Interface\\HUD\\UICombatTimelineMask2x", "HUD", 1, 32, 32, 7390350 },
-	{ "Interface\\HUD\\UICommonOpacityBackgroundCenter", "HUD", 1, 32, 32, 5147236 },
-	{ "Interface\\HUD\\UICooldownManagerMask", "HUD", 1, 64, 64, 6707800 },
-	{ "Interface\\HUD\\UICooldownManagerPandemicBarMask", "HUD", 1, 32, 32, 7553101 },
-	{ "Interface\\HUD\\UICooldownManagerPandemicBarMask2x", "HUD", 1, 64, 64, 7553107 },
-	{ "Interface\\HUD\\UICooldownManagerPandemicMask", "HUD", 1, 64, 64, 7552325 },
-	{ "Interface\\HUD\\UICooldownManagerPandemicMask2x", "HUD", 1, 128, 128, 7552328 },
-	{ "Interface\\HUD\\UIExperienceBarFXMASK2x", "HUD", 1, 1024, 1024, 5013775 },
-	{ "Interface\\HUD\\UIMicroMenuPortraitMask2x", "HUD", 1, 64, 128, 5228950 },
-	{ "Interface\\HUD\\UIMinimapBackground", "HUD", 1, 32, 32, 4618657 },
-	{ "Interface\\HUD\\UIMinimapBackground2x", "HUD", 1, 64, 64, 4618669 },
-	{ "Interface\\HUD\\UIMinimapDownBackground", "HUD", 1, 32, 32, 4618660 },
-	{ "Interface\\HUD\\UIMinimapDownBackground2x", "HUD", 1, 64, 64, 4618672 },
-	{ "Interface\\HUD\\UIMinimapMask", "HUD", 1, 256, 256, 4619240 },
-	{ "Interface\\HUD\\UIMinimapMask2x", "HUD", 1, 512, 512, 4619252 },
-	{ "Interface\\HUD\\UINameplatesMask", "HUD", 1, 256, 32, 7241129 },
-	{ "Interface\\HUD\\UIPartyFramePortraitOffHealthMask", "HUD", 1, 128, 16, 4691161 },
-	{ "Interface\\HUD\\UIPartyFramePortraitOffManaMask", "HUD", 1, 128, 16, 4691158 },
-	{ "Interface\\HUD\\UIPartyFramePortraitOnHealthMask", "HUD", 1, 128, 16, 4737301 },
-	{ "Interface\\HUD\\UIPartyFramePortraitOnManaMask", "HUD", 1, 128, 16, 4737298 },
-	{ "Interface\\HUD\\UIPartyFramePortraitOnVehicleHealthMask", "HUD", 1, 128, 16, 4869604 },
-	{ "Interface\\HUD\\UIPartyFramePortraitOnVehicleManaMask", "HUD", 1, 128, 16, 4824798 },
-	{ "Interface\\HUD\\UIUnitFrameHorizontal", "HUD", 1, 16, 16, 5143719 },
-	{ "Interface\\HUD\\UIUnitFrameHorizontal2x", "HUD", 1, 32, 32, 6380639 },
-	{ "Interface\\HUD\\UIUnitFrameMinusMobHealthMask", "HUD", 1, 128, 16, 4869601 },
-	{ "Interface\\HUD\\UIUnitFrameMinusMobHealthMask2x", "HUD", 1, 256, 32, 5321224 },
-	{ "Interface\\HUD\\UIUnitFramePlayerHealthMask", "HUD", 1, 128, 32, 4697851 },
-	{ "Interface\\HUD\\UIUnitFramePlayerHealthMask2x", "HUD", 1, 256, 64, 5321215 },
-	{ "Interface\\HUD\\UIUnitFramePlayerManaMask", "HUD", 1, 128, 16, 4697854 },
-	{ "Interface\\HUD\\UIUnitFramePlayerManaMask2x", "HUD", 1, 256, 32, 5321218 },
-	{ "Interface\\HUD\\UIUnitFramePlayerPortraitMask", "HUD", 1, 64, 64, 4682541 },
-	{ "Interface\\HUD\\UIUnitFramePlayerPortraitMask2x", "HUD", 1, 128, 128, 5321198 },
-	{ "Interface\\HUD\\UIUnitFramePlayerTempHPLossDividerMask", "HUD", 1, 32, 32, 5793171 },
-	{ "Interface\\HUD\\UIUnitFramePlayerTempHPLossDividerMask2x", "HUD", 1, 64, 64, 5793174 },
-	{ "Interface\\HUD\\UIUnitFrameRestingFlipbook", "HUD", 1, 512, 512, 4659635 },
-	{ "Interface\\HUD\\UIUnitFrameTargetHealthMask", "HUD", 1, 128, 32, 4680792 },
-	{ "Interface\\HUD\\UIUnitFrameTargetHealthMask2x", "HUD", 1, 256, 64, 5321212 },
-	{ "Interface\\HUD\\UIUnitFrameTargetManaMask", "HUD", 1, 256, 16, 4680795 },
-	{ "Interface\\HUD\\UIUnitFrameTargetManaMask2x", "HUD", 1, 512, 32, 5321221 },
-	{ "Interface\\HUD\\UIworldmaparrow2x", "HUD", 1, 128, 128, 6152823 },
-	{ "Interface\\HelpFrame\\NewPlayerExperienceParts", "HelpFrame", 42, 2048, 1024, 1065418 },
-	{ "Interface\\HelpFrame\\Helptip", "HelpFrame", 1, 128, 32, 3055481 },
-	{ "Interface\\HelpFrame\\HelptipArrowMask", "HelpFrame", 1, 64, 32, 3055484 },
-	{ "Interface\\Housing\\HousingItemCategoryNavigation", "Housing", 127, 1024, 1024, 6320240 },
-	{ "Interface\\Housing\\HousingItemCategoryNavigation2x", "Housing", 127, 2048, 2048, 6320692 },
-	{ "Interface\\Housing\\HouseUpgradePanel", "Housing", 46, 1024, 1024, 7242852 },
-	{ "Interface\\Housing\\HouseUpgradePanel2x", "Housing", 37, 2048, 2048, 7242868 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesPanel", "Housing", 37, 1024, 512, 6875169 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesPanel2x", "Housing", 37, 2048, 1024, 6875186 },
-	{ "Interface\\Housing\\HousingDecorAbilityIcons", "Housing", 37, 512, 512, 6653881 },
-	{ "Interface\\Housing\\HousingDecorAbilityIcons2x", "Housing", 37, 1024, 1024, 6653876 },
-	{ "Interface\\Housing\\HouseFinderPanel2x", "Housing", 29, 2048, 1024, 7012560 },
-	{ "Interface\\Housing\\HouseFinderPanel", "Housing", 28, 1024, 512, 7013569 },
-	{ "Interface\\Housing\\HousingDecorControls", "Housing", 25, 512, 128, 6654379 },
-	{ "Interface\\Housing\\HousingDecorControls2x", "Housing", 25, 1024, 256, 6654376 },
-	{ "Interface\\Housing\\HousingLayoutEditor2x", "Housing", 25, 1024, 512, 7361255 },
-	{ "Interface\\Housing\\HouseChestContainer", "Housing", 23, 1024, 2048, 6356256 },
-	{ "Interface\\Housing\\HousingLayoutEditor", "Housing", 23, 512, 256, 7361809 },
-	{ "Interface\\Housing\\HouseChestContainer2x", "Housing", 20, 1024, 2048, 6356253 },
-	{ "Interface\\Housing\\HousingArtisanalRoomIcons", "Housing", 20, 1024, 1024, 7525545 },
-	{ "Interface\\Housing\\HousingCatalogPanel", "Housing", 15, 1024, 1024, 7344956 },
-	{ "Interface\\Housing\\HousingCatalogPanel2x", "Housing", 15, 2048, 2048, 7344960 },
-	{ "Interface\\Housing\\HousingRoomIcons", "Housing", 15, 512, 512, 6648988 },
-	{ "Interface\\Housing\\HousingCelebratoryToast", "Housing", 14, 2048, 1024, 7320240 },
-	{ "Interface\\Housing\\HousingBasicPanel", "Housing", 10, 512, 512, 7184018 },
-	{ "Interface\\Housing\\HousingBasicPanel2x", "Housing", 10, 1024, 512, 7184694 },
-	{ "Interface\\Housing\\HousingHotKeys", "Housing", 10, 256, 128, 7508739 },
-	{ "Interface\\housing\\HousingHotKeys2x", "Housing", 9, 256, 256, 7508707 },
-	{ "Interface\\Housing\\HousingDyeTemplate", "Housing", 8, 256, 128, 6437722 },
-	{ "Interface\\Housing\\HousingMapIcons", "Housing", 8, 128, 128, 7336958 },
-	{ "Interface\\Housing\\HousingMapIcons2x", "Housing", 8, 256, 256, 7336950 },
-	{ "Interface\\Housing\\HousingCommonIcons", "Housing", 7, 256, 256, 8040088 },
-	{ "Interface\\Housing\\HousingShowcasePanel", "Housing", 6, 1024, 512, 7876410 },
-	{ "Interface\\Housing\\HousingShowcasePanel2x", "Housing", 6, 2048, 1024, 7876432 },
-	{ "Interface\\Housing\\HousingBulletinBoardPanel", "Housing", 5, 1024, 512, 7385647 },
-	{ "Interface\\Housing\\HousingBulletinBoardPanel2x", "Housing", 5, 2048, 1024, 7385629 },
-	{ "Interface\\Housing\\HousingLayoutEditorFX", "Housing", 5, 256, 256, 7386081 },
-	{ "Interface\\Housing\\HousingLayoutEditorFX2x", "Housing", 5, 512, 512, 7386088 },
-	{ "Interface\\Housing\\HousingUIAdvancedModeScale", "Housing", 5, 256, 128, 7382990 },
-	{ "Interface\\Housing\\HousingUIAdvancedModeScale2x", "Housing", 5, 512, 256, 7382987 },
-	{ "Interface\\housing\\HousingDecorAbilityBar", "Housing", 5, 256, 512, 6653697 },
-	{ "Interface\\Housing\\HousingCommonIcons2x", "Housing", 4, 256, 256, 8040086 },
-	{ "Interface\\Housing\\HousingMarketHearthSteelIcons", "Housing", 4, 128, 64, 7287923 },
-	{ "Interface\\Housing\\ExteriorCustomization", "Housing", 3, 256, 256, 7324299 },
-	{ "Interface\\Housing\\HousingTargetViewHousesPanel", "Housing", 3, 512, 256, 7428054 },
-	{ "Interface\\Housing\\HousingTargetViewHousesPanel2x", "Housing", 3, 1024, 512, 7428052 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFX", "Housing", 3, 2048, 2048, 7263653 },
-	{ "Interface\\Housing\\HousingSimplePanel", "Housing", 2, 256, 256, 7428047 },
-	{ "Interface\\Housing\\HousingSimplePanel2x", "Housing", 2, 512, 512, 7428036 },
-	{ "Interface\\Housing\\HouseChestContainerHighlightFlipbook", "Housing", 1, 512, 1024, 7163812 },
-	{ "Interface\\Housing\\HouseChestContainerHighlightFlipbook2x", "Housing", 1, 1024, 2048, 7163814 },
-	{ "Interface\\Housing\\HouseChestItemMask", "Housing", 1, 96, 98, 7152458 },
-	{ "Interface\\Housing\\HouseUpgradePanelBarMask", "Housing", 1, 128, 128, 7337251 },
-	{ "Interface\\Housing\\HouseUpgradePanelBarMask2x", "Housing", 1, 256, 256, 7337158 },
-	{ "Interface\\Housing\\HouseUpgradePanelFX", "Housing", 1, 1024, 1024, 7296099 },
-	{ "Interface\\Housing\\HouseUpgradePanelFX2x", "Housing", 1, 2048, 2048, 7273951 },
-	{ "Interface\\Housing\\HousingBasicPanelStoneBackground", "Housing", 1, 512, 512, 7193898 },
-	{ "Interface\\Housing\\HousingBasicPanelStoneBackground2x", "Housing", 1, 1024, 1024, 7193900 },
-	{ "Interface\\Housing\\HousingCelebratoryToastFlipbook", "Housing", 1, 1024, 2048, 7324228 },
-	{ "Interface\\Housing\\HousingCelebratoryToastRaysMask", "Housing", 1, 512, 512, 7322229 },
-	{ "Interface\\Housing\\HousingCelebratoryToastRevealMask", "Housing", 1, 512, 512, 7324260 },
-	{ "Interface\\Housing\\HousingCelebratoryToastSheenMask", "Housing", 1, 1024, 1024, 7320242 },
-	{ "Interface\\Housing\\HousingDashboardBackgroundEmpty", "Housing", 1, 1024, 512, 7291613 },
-	{ "Interface\\Housing\\HousingDashboardBackgroundEmpty2x", "Housing", 1, 2048, 1024, 7291565 },
-	{ "Interface\\Housing\\HousingDashboardBackgroundWelcome", "Housing", 1, 1024, 512, 7291562 },
-	{ "Interface\\Housing\\HousingDashboardBackgroundWelcome2x", "Housing", 1, 2048, 1024, 7291558 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesBackgroundDurotar", "Housing", 1, 1024, 512, 6891034 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesBackgroundDurotar2x", "Housing", 1, 2048, 1024, 6891038 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesBackgroundElwynn", "Housing", 1, 1024, 512, 6875179 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesBackgroundElwynn2x", "Housing", 1, 2048, 1024, 6875183 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesBarFlipbook", "Housing", 1, 1024, 512, 7195971 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesBarFlipbook2x", "Housing", 1, 2048, 1024, 7194186 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesDividerVert", "Housing", 1, 4, 16, 6892828 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesFXFlipbook", "Housing", 1, 1024, 1024, 7164282 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesFXFlipbook2x", "Housing", 1, 2048, 2048, 7164090 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesPipFlipbook", "Housing", 1, 512, 512, 7164262 },
-	{ "Interface\\Housing\\HousingDashboardInitiativesPipFlipbook2x", "Housing", 1, 1024, 1024, 7164119 },
-	{ "Interface\\Housing\\HousingKioskEndBackground", "Housing", 1, 2048, 2048, 7183976 },
-	{ "Interface\\Housing\\HousingKioskStartBackground", "Housing", 1, 2048, 2048, 7170840 },
-	{ "Interface\\Housing\\HousingLayoutEditorFXMask", "Housing", 1, 128, 128, 7386125 },
-	{ "Interface\\Housing\\HousingLayoutEditorFXMask2x", "Housing", 1, 256, 256, 7386194 },
-	{ "Interface\\Housing\\HousingMapAlerts", "Housing", 1, 1024, 256, 7507510 },
-	{ "Interface\\Housing\\HousingSimpleWoodFrame", "Housing", 1, 256, 256, 7431118 },
-	{ "Interface\\Housing\\HousingUIWoodSign", "Housing", 1, 256, 32, 7389035 },
-	{ "Interface\\Housing\\HousingUIWoodSign2x", "Housing", 1, 512, 64, 7388889 },
-	{ "Interface\\Housing\\HousingWoodFrame", "Housing", 1, 512, 512, 7012485 },
-	{ "Interface\\Housing\\HousingWoodFrame2x", "Housing", 1, 1024, 1024, 7012488 },
-	{ "Interface\\Housing\\UIMinimapHousingIndoor", "Housing", 1, 512, 512, 7429653 },
-	{ "Interface\\Housing\\WoodFrameBasicBackground", "Housing", 1, 256, 256, 7154167 },
-	{ "Interface\\Housing\\WoodframePanel", "Housing", 1, 512, 128, 7163726 },
-	{ "Interface\\housing\\HousingCornerstoneBackground", "Housing", 1, 512, 512, 7154224 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXHorzmoveMask", "Housing", 1, 64, 64, 7266217 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXHorzmoveMask2x", "Housing", 1, 128, 128, 7300404 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXRotateMask", "Housing", 1, 64, 64, 7266219 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXRotateMask2x", "Housing", 1, 128, 128, 7300414 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXScaleFreePlacementMask", "Housing", 1, 64, 64, 7300391 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXScaleFreePlacementMask2x", "Housing", 1, 128, 128, 7300397 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXScaleMask", "Housing", 1, 64, 64, 7266221 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXScaleMask2x", "Housing", 1, 128, 128, 7300416 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXSnapMask", "Housing", 1, 64, 64, 7300394 },
-	{ "Interface\\housing\\HousingDecorAbilityBarFXSnapMask2x", "Housing", 1, 128, 128, 7300426 },
-	{ "Interface\\housing\\HousingItemWoodIconFrame", "Housing", 1, 128, 128, 7498608 },
-	{ "Interface\\housing\\HousingStoneHouseSketchBackground", "Housing", 1, 1024, 512, 7447855 },
-	{ "Interface\\housing\\HousingStoneHouseSketchBackground2x", "Housing", 1, 2048, 1024, 7447853 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesFurbolgBlack", "InGameLanguagues", 36, 256, 256, 4900249 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesFurbolgDarkBrown", "InGameLanguagues", 36, 256, 256, 4900228 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesFurbolgWhite", "InGameLanguagues", 36, 256, 256, 4900225 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesProgenitor", "InGameLanguagues", 36, 256, 256, 4216982 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesProgenitorBlack", "InGameLanguagues", 36, 256, 256, 4224629 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesProgenitorBroadcastYellow", "InGameLanguagues", 36, 256, 256, 4226387 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesProgenitorWhite", "InGameLanguagues", 36, 256, 256, 4224626 },
-	{ "Interface\\InGameLanguagues\\InGameLanguagesProgenitorBlackDarkBrown", "InGameLanguagues", 35, 256, 256, 4226390 },
-	{ "Interface\\Interface\\FrameGeneral\\UIFrame", "Interface", 18, 128, 128, 1723831 },
-	{ "Interface\\ItemSocketingFrame\\Sockets", "ItemSocketingFrame", 33, 512, 256, 2958680 },
-	{ "Interface\\ItemTextFrame\\Book", "ItemTextFrame", 2, 512, 512, 1368285 },
-	{ "Interface\\Jailerstower\\EyeoftheJailer", "Jailerstower", 66, 1024, 1024, 3691471 },
-	{ "Interface\\Jailerstower\\Scenariopowerlistjailerstower", "Jailerstower", 30, 1024, 512, 3447177 },
-	{ "Interface\\Jailerstower\\Scorebarjailerstower", "Jailerstower", 21, 512, 512, 4087465 },
-	{ "Interface\\Jailerstower\\UIFramejailerstower", "Jailerstower", 19, 2048, 1024, 3431637 },
-	{ "Interface\\Jailerstower\\Wayfinderjailerstower", "Jailerstower", 15, 1024, 1024, 3730393 },
-	{ "Interface\\Jailerstower\\Scoreboardjailerstower", "Jailerstower", 13, 512, 1024, 4072825 },
-	{ "Interface\\Jailerstower\\WayfinderTierBackgroundsjailerstower", "Jailerstower", 7, 512, 256, 3730396 },
-	{ "Interface\\Jailerstower\\TalentTreejailerstower", "Jailerstower", 2, 512, 512, 4095174 },
-	{ "Interface\\Jailerstower\\ScenarioPowerListjailerstowervertical", "Jailerstower", 1, 256, 16, 3463232 },
-	{ "Interface\\Jailerstower\\Scoreboardjailerstowergemmask", "Jailerstower", 1, 32, 64, 4074825 },
-	{ "Interface\\Journey\\JourneysFrameEncountersButton", "Journey", 8, 1024, 1024, 7486951 },
-	{ "Interface\\Journeys\\JourneysFrame", "Journeys", 65, 1024, 1024, 7486929 },
-	{ "Interface\\Journeys\\JourneysFrame2x", "Journeys", 64, 2048, 2048, 7486942 },
-	{ "Interface\\Journeys\\JourneysFrameEncountersButton2x", "Journeys", 8, 2048, 2048, 7486954 },
-	{ "Interface\\Journeys\\JourneysFrameBackground", "Journeys", 1, 1024, 512, 7486947 },
-	{ "Interface\\Journeys\\JourneysFrameBackground2x", "Journeys", 1, 2048, 1024, 7486949 },
-	{ "Interface\\LFGFrame\\GroupFinder", "LFGFrame", 92, 2048, 1024, 985877 },
-	{ "Interface\\LFGFrame\\UILFGPrompts", "LFGFrame", 45, 2048, 2048, 5171843 },
-	{ "Interface\\LFGFrame\\RoleIcons", "LFGFrame", 3, 64, 32, 2134184 },
-	{ "Interface\\LFGFRAME\\UILFGProgressBar2x", "LFGFrame", 2, 1024, 64, 7129608 },
-	{ "Interface\\LFGFrame\\LFG", "LFGFrame", 2, 64, 32, 999232 },
-	{ "Interface\\LFGFrame\\UILFGProgressBar", "LFGFrame", 2, 512, 64, 7129606 },
-	{ "Interface\\LFGFrame\\LFGDungeonToast", "LFGFrame", 1, 512, 128, 3884129 },
-	{ "Interface\\Legionfall\\Legionfall", "Legionfall", 27, 1024, 1024, 1579862 },
-	{ "Interface\\Legionfall\\LegionfallHorizontal", "Legionfall", 3, 256, 64, 1579863 },
-	{ "Interface\\LemixArtifact\\LemixArtifact", "LemixArtifact", 32, 1024, 512, 7143238 },
-	{ "Interface\\LevelUp\\BossBanner", "LevelUp", 14, 512, 512, 1093802 },
-	{ "Interface\\LevelUp\\LevelUpUI", "LevelUp", 13, 1024, 512, 4000331 },
-	{ "Interface\\LevelUp\\MinorTalents", "LevelUp", 5, 512, 512, 974985 },
-	{ "Interface\\LoadScreens\\LoadingScreenHorizontal", "LoadScreens", 3, 512, 1024, 3007444 },
-	{ "Interface\\LoadScreens\\LoadingScreenAssets", "LoadScreens", 2, 512, 2048, 3007438 },
-	{ "Interface\\LoadScreens\\LoadingScreenBottomFill", "LoadScreens", 1, 2048, 1024, 3007441 },
-	{ "Interface\\LoadScreens\\LoadingScreenSideFill", "LoadScreens", 1, 2048, 2048, 3007474 },
-	{ "Interface\\LoadScreens\\LoadingScreenVertical", "LoadScreens", 1, 128, 512, 3007477 },
-	{ "Interface\\LoadScreens\\LoadingScreenleftBackground", "LoadScreens", 1, 2048, 2048, 3007466 },
-	{ "Interface\\LoadScreens\\LoadingScreenrightBackground", "LoadScreens", 1, 2048, 2048, 3007469 },
-	{ "Interface\\LootFrame\\LootToastAtlas", "LootFrame", 31, 1024, 512, 1005293 },
-	{ "Interface\\LootFrame\\LootGreatVault", "LootFrame", 30, 2048, 2048, 5322736 },
-	{ "Interface\\LootFrame\\LootRollFrame", "LootFrame", 30, 512, 512, 5148876 },
-	{ "Interface\\LootFrame\\LootGreatVaultFX", "LootFrame", 15, 2048, 2048, 6012160 },
-	{ "Interface\\LootFrame\\HousingItemToast", "LootFrame", 13, 512, 512, 6325342 },
-	{ "Interface\\LootFrame\\HousingItemToast2x", "LootFrame", 13, 1024, 1024, 6325339 },
-	{ "Interface\\LootFrame\\LootRolls100", "LootFrame", 12, 1024, 1024, 5464939 },
-	{ "Interface\\LootFrame\\LootFrame", "LootFrame", 8, 512, 1024, 4700716 },
-	{ "Interface\\LootFrame\\LegendaryToast", "LootFrame", 6, 512, 512, 1372870 },
-	{ "Interface\\LootFrame\\LootRollsAnimation", "LootFrame", 5, 2048, 1024, 5161789 },
-	{ "Interface\\LootFrame\\PvPRatedLootToast", "LootFrame", 2, 512, 256, 1536706 },
-	{ "Interface\\LootFrame\\RecipeToast", "LootFrame", 2, 512, 128, 1337565 },
-	{ "Interface\\LootFrame\\CosmeticToast", "LootFrame", 1, 512, 128, 4235929 },
-	{ "Interface\\LootFrame\\HousingItemToastFXFlipbook", "LootFrame", 1, 2048, 1024, 7083276 },
-	{ "Interface\\LootFrame\\HousingItemToastMask", "LootFrame", 1, 512, 512, 7083747 },
-	{ "Interface\\LootFrame\\LootGreatVaultFXPart2", "LootFrame", 1, 2048, 2048, 6018360 },
-	{ "Interface\\LootFrame\\MountToast", "LootFrame", 1, 512, 128, 1603845 },
-	{ "Interface\\LootFrame\\PetToast", "LootFrame", 1, 512, 128, 1603846 },
-	{ "Interface\\MOTHER_TalentTree\\MOTHERtalenttree", "MOTHER_TalentTree", 1, 512, 512, 3166662 },
-	{ "Interface\\MacroFrame\\MacroPopup", "MacroFrame", 14, 256, 256, 1538570 },
-	{ "Interface\\MacroFrame\\MacroPopupVertical", "MacroFrame", 3, 128, 256, 1538571 },
-	{ "Interface\\MainMenuBar\\MainMenuBar", "MainMenuBar", 55, 1024, 256, 1721259 },
-	{ "Interface\\MajorFaction\\EvergreenToastCelebration", "MajorFaction", 8, 512, 512, 7577832 },
-	{ "Interface\\MajorFaction\\EvergreenToastCelebrationMask", "MajorFaction", 1, 512, 512, 7577834 },
-	{ "Interface\\MajorFactions\\TheWarWithinMajorFactionsCelebration", "MajorFactions", 12, 1024, 512, 5930314 },
-	{ "Interface\\MajorFactions\\majorfactioncelebration", "MajorFactions", 11, 1024, 512, 4742693 },
-	{ "Interface\\MajorFactions\\TheWarWithinMajorFactionsIcons", "MajorFactions", 9, 2048, 2048, 5930301 },
-	{ "Interface\\MajorFactions\\MidnightMajorFactionsIcons", "MajorFactions", 8, 512, 512, 7446932 },
-	{ "Interface\\MajorFactions\\MajorFactionsIcons", "MajorFactions", 7, 2048, 2048, 4672345 },
-	{ "Interface\\MajorFactions\\MajorFactionEmissary", "MajorFactions", 2, 512, 256, 4869607 },
-	{ "Interface\\Map\\MapFogOfWar", "Map", 1, 128, 128, 2002950 },
-	{ "Interface\\Map\\MapFogOfWarMaskHardEdge", "Map", 1, 128, 128, 2015282 },
-	{ "Interface\\Map\\MapFogOfWarMaskSoftEdge", "Map", 1, 128, 128, 2015284 },
-	{ "Interface\\Masks\\CircleMask", "Masks", 1, 64, 64, 3528314 },
-	{ "Interface\\Masks\\CircleMaskScalable", "Masks", 1, 64, 64, 3605349 },
-	{ "Interface\\Masks\\ProgressBarDiamondPipMask", "Masks", 1, 64, 64, 5899865 },
-	{ "Interface\\Masks\\SquareMask", "Masks", 1, 64, 64, 4733159 },
-	{ "Interface\\Masks\\TransparentSquareMask", "Masks", 1, 64, 64, 5385291 },
-	{ "Interface\\MerchantFrame\\Merchant", "MerchantFrame", 5, 512, 256, 5222222 },
-	{ "Interface\\Minimap\\ObjectIconsAtlas", "Minimap", 499, 1024, 1024, 1121272 },
-	{ "Interface\\minimap\\UIEventPoiIcons", "Minimap", 28, 256, 256, 5937141 },
-	{ "Interface\\minimap\\UIEventPoiIcons2x", "Minimap", 28, 512, 512, 5946387 },
-	{ "Interface\\Minimap\\MapFyrakkEvent", "Minimap", 9, 512, 1024, 5144766 },
-	{ "Interface\\Minimap\\ArgusVindicaar", "Minimap", 6, 512, 256, 1859177 },
-	{ "Interface\\Minimap\\PartyRaidBlipsV2", "Minimap", 2, 64, 32, 1523129 },
-	{ "Interface\\Minimap\\MinimapClock", "Minimap", 1, 64, 32, 1068154 },
-	{ "Interface\\MixingPoolBar\\MixingPoolBar", "MixingPoolBar", 14, 256, 128, 3584377 },
-	{ "Interface\\MoneyFrame\\MoneyFrame", "MoneyFrame", 4, 256, 128, 1667824 },
-	{ "Interface\\Mount\\Motionsicknesspart1", "Mount", 2, 2048, 2048, 4919364 },
-	{ "Interface\\Mount\\Motionsicknesspart2", "Mount", 1, 2048, 2048, 4919367 },
-	{ "Interface\\Navigation\\IngameNavigationUI", "Navigation", 3, 64, 64, 3308452 },
-	{ "Interface\\Options\\OptionsExpandListButton", "Options", 7, 128, 128, 4571485 },
-	{ "Interface\\OptionsFrame\\Options", "OptionsFrame", 14, 1024, 1024, 1318750 },
-	{ "Interface\\OptionsFrame\\ColorblindSettings", "OptionsFrame", 4, 256, 256, 1102559 },
-	{ "Interface\\PVPScoreboard\\PVPScoreboardColumnStats", "PVPScoreboard", 15, 128, 128, 2994896 },
-	{ "Interface\\PaperDoll\\Inspect", "PaperDoll", 1, 64, 64, 1489023 },
-	{ "Interface\\PaperDollInfoFrame\\PaperDollInfoPart1", "PaperDollInfoFrame", 11, 1024, 1024, 1400895 },
-	{ "Interface\\PaperDollInfoFrame\\PaperDollInfoPart2", "PaperDollInfoFrame", 4, 1024, 512, 1400896 },
-	{ "Interface\\PaperDollInfoFrame\\ParagonReputation", "PaperDollInfoFrame", 3, 64, 64, 1575358 },
-	{ "Interface\\PETBATTLES\\PetBattleHUDAtlas", "PetBattles", 27, 1024, 1024, 878877 },
-	{ "Interface\\PetBattles\\PetJournalBits", "PetBattles", 23, 256, 512, 922390 },
-	{ "Interface\\PetBattles\\MountEquipment", "PetBattles", 6, 512, 512, 2918637 },
-	{ "Interface\\PetBattles\\PetJournalBigChunks", "PetBattles", 3, 512, 512, 922389 },
-	{ "Interface\\PetBattles\\MountJournalicons", "PetBattles", 2, 128, 64, 922037 },
-	{ "Interface\\PetStableFrame\\HunterPetStable", "PetStableFrame", 34, 2048, 2048, 5551744 },
-	{ "Interface\\PhotosensitivityWarning\\PhotosensitivityBackground", "PhotosensitivityWarning", 2, 512, 256, 5903054 },
-	{ "Interface\\PhotosensitivityWarning\\PhotosensitivityWarningParchment", "PhotosensitivityWarning", 1, 512, 512, 5907435 },
-	{ "Interface\\Picture\\SecretsoAzerothOhnahraStatue", "Picture", 1, 256, 512, 5332806 },
-	{ "Interface\\Picture\\SecretsoAzerothTuskarrMonument", "Picture", 1, 256, 512, 5244786 },
-	{ "Interface\\PlayerChoice\\CypherTalentPlayerChoice", "PlayerChoice", 25, 2048, 1024, 4329828 },
-	{ "Interface\\PlayerChoice\\GenericPlayerChoice", "PlayerChoice", 22, 2048, 2048, 4822549 },
-	{ "Interface\\PlayerChoice\\CypherTalentPlayerChoiceFXButtonMask", "PlayerChoice", 1, 256, 64, 4329830 },
-	{ "Interface\\PlayerChoice\\CypherTalentPlayerChoiceFXGlowMask", "PlayerChoice", 1, 256, 256, 4329832 },
-	{ "Interface\\PlayerChoice\\CypherTalentPlayerChoiceFXIconMask", "PlayerChoice", 1, 128, 128, 4329834 },
-	{ "Interface\\PlayerChoice\\CypherTalentPlayerChoiceFXLineMask", "PlayerChoice", 1, 512, 512, 4329836 },
-	{ "Interface\\PlayerChoice\\CypherTalentPlayerChoiceVerticalTile", "PlayerChoice", 1, 256, 512, 4329838 },
-	{ "Interface\\PlayerChoice\\GenericPlayerChoiceButtonHighlightMask", "PlayerChoice", 1, 256, 256, 5227822 },
-	{ "Interface\\PlayerChoice\\GenericPlayerChoiceGoldMask", "PlayerChoice", 1, 1024, 1024, 5224930 },
-	{ "Interface\\PlayerChoice\\GenericPlayerChoiceIconMask", "PlayerChoice", 1, 128, 128, 5224936 },
-	{ "Interface\\PlayerChoice\\GenericPlayerChoiceSilverMask", "PlayerChoice", 1, 1024, 1024, 5224933 },
-	{ "Interface\\PlayerChoice\\GenericPlayerChoiceTitanLinesMask", "PlayerChoice", 1, 256, 256, 5224939 },
-	{ "Interface\\PlayerChoice\\GenericPlayerChoiceTitanLinesVerticalTile", "PlayerChoice", 1, 512, 512, 5225358 },
-	{ "Interface\\PlayerFrame\\ClassOverlayComboPoints", "PlayerFrame", 14, 128, 128, 1273404 },
-	{ "Interface\\PlayerFrame\\DruidEclipse", "PlayerFrame", 14, 256, 128, 947347 },
-	{ "Interface\\PlayerFrame\\ClassOverlayHolyPower", "PlayerFrame", 11, 256, 64, 1273208 },
-	{ "Interface\\PlayerFrame\\PriestInsanityBar", "PlayerFrame", 10, 256, 256, 1252243 },
-	{ "Interface\\PlayerFrame\\PriestShadowUI", "PlayerFrame", 8, 256, 256, 962472 },
-	{ "Interface\\PlayerFrame\\ClassOverlayDeathKnightRunes", "PlayerFrame", 6, 128, 128, 1630812 },
-	{ "Interface\\PlayerFrame\\ClassOverlayDeathKnightRunesFill", "PlayerFrame", 6, 128, 128, 1634385 },
-	{ "Interface\\PlayerFrame\\ClassOverlayWarlockShards725", "PlayerFrame", 6, 256, 64, 1634969 },
-	{ "Interface\\PlayerFrame\\MageArcaneCharges", "PlayerFrame", 6, 256, 128, 1252029 },
-	{ "Interface\\PlayerFrame\\MonkUIAtlas", "PlayerFrame", 6, 256, 128, 969834 },
-	{ "Interface\\PlayerFrame\\PlayerFrameFX", "PlayerFrame", 4, 128, 64, 1260270 },
-	{ "Interface\\PlayerFrame\\ClassOverlayDeathKnight", "PlayerFrame", 3, 256, 32, 1273403 },
-	{ "Interface\\PlayerFrame\\ClassOverlayWarlockShards", "PlayerFrame", 3, 32, 64, 1310401 },
-	{ "Interface\\PlayerFrame\\ClassOverlayFury", "PlayerFrame", 2, 128, 32, 1273402 },
-	{ "Interface\\PlayerFrame\\DemonHunterBarHorizontal", "PlayerFrame", 2, 128, 32, 1237599 },
-	{ "Interface\\PlayerFrame\\DruidLunarBarHorizontal", "PlayerFrame", 1, 128, 16, 1251478 },
-	{ "Interface\\PlayerFrame\\ShamanMaelstromBarHorizontal", "PlayerFrame", 1, 128, 16, 1251477 },
-	{ "Interface\\Prey\\UIPrey", "Prey", 10, 256, 256, 7320502 },
-	{ "Interface\\Prey\\UIPrey2X", "Prey", 10, 512, 512, 7320504 },
-	{ "Interface\\Prey\\PreyThreatIndicator", "Prey", 3, 256, 128, 7194286 },
-	{ "Interface\\Prey\\UIpreyMask", "Prey", 1, 64, 64, 7441428 },
-	{ "Interface\\prey\\UIpreyMask2x", "Prey", 1, 128, 128, 7441453 },
-	{ "Interface\\Professions\\Professions", "Professions", 103, 2048, 2048, 4417031 },
-	{ "Interface\\Professions\\Professions12", "Professions", 15, 512, 256, 7487371 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewPips", "Professions", 11, 128, 128, 5005800 },
-	{ "Interface\\Professions\\ProfessionsQualityIcons", "Professions", 11, 128, 128, 4703464 },
-	{ "Interface\\Professions\\CraftingOrders", "Professions", 8, 1024, 512, 4853479 },
-	{ "Interface\\Professions\\ProfessionsFXAlchemy", "Professions", 5, 2048, 2048, 4696956 },
-	{ "Interface\\Professions\\ProfessionsFXBlacksmithing", "Professions", 5, 2048, 2048, 4683154 },
-	{ "Interface\\Professions\\ProfessionsFXEnchanting", "Professions", 5, 2048, 2048, 4693223 },
-	{ "Interface\\Professions\\ProfessionsFXEngineering", "Professions", 5, 2048, 2048, 4881558 },
-	{ "Interface\\Professions\\ProfessionsFXGearAugmentation", "Professions", 5, 1024, 1024, 5891205 },
-	{ "Interface\\Professions\\ProfessionsFXHerbalism", "Professions", 5, 2048, 2048, 4872270 },
-	{ "Interface\\Professions\\ProfessionsFXInscription", "Professions", 5, 2048, 2048, 4872264 },
-	{ "Interface\\Professions\\ProfessionsFXJewelcrafting", "Professions", 5, 2048, 2048, 4693237 },
-	{ "Interface\\Professions\\ProfessionsFXLeatherworking", "Professions", 5, 2048, 2048, 4696971 },
-	{ "Interface\\Professions\\ProfessionsFXMining", "Professions", 5, 2048, 2048, 4872225 },
-	{ "Interface\\Professions\\ProfessionsFXSkinning", "Professions", 5, 2048, 2048, 4872267 },
-	{ "Interface\\Professions\\ProfessionsFXTailoring", "Professions", 5, 2048, 2048, 4693230 },
-	{ "Interface\\Professions\\ProfessionsQualityT3", "Professions", 5, 2048, 1024, 4723395 },
-	{ "Interface\\Professions\\ProfessionsQuality12Tier1", "Professions", 4, 2048, 1024, 7487328 },
-	{ "Interface\\Professions\\ProfessionsQualityT1", "Professions", 4, 2048, 1024, 4723389 },
-	{ "Interface\\Professions\\ProfessionsQualityT5", "Professions", 4, 2048, 1024, 4723401 },
-	{ "Interface\\Professions\\ProfessionsQualityTier2", "Professions", 4, 2048, 1024, 4723392 },
-	{ "Interface\\Professions\\ProfessionsQualityTier4", "Professions", 4, 2048, 1024, 4723398 },
-	{ "Interface\\Professions\\ProfessionsQuality12Tier2", "Professions", 3, 2048, 1024, 7487369 },
-	{ "Interface\\Professions\\ProfessionsFXCooking", "Professions", 2, 2048, 1024, 4872261 },
-	{ "Interface\\Professions\\ProfessionsFXFishing", "Professions", 2, 2048, 1024, 4881612 },
-	{ "Interface\\Professions\\ProfessionsMinimizedView", "Professions", 2, 512, 1024, 5094125 },
-	{ "Interface\\Professions\\ProfessionBackgroundArt", "Professions", 1, 1024, 1024, 4659666 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtAlchemy", "Professions", 1, 1024, 1024, 4625450 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtBlacksmithing", "Professions", 1, 1024, 1024, 4625448 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtCooking", "Professions", 1, 1024, 1024, 4671747 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtEnchanting", "Professions", 1, 1024, 1024, 4723320 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtEngineering", "Professions", 1, 1024, 1024, 4722478 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtFishing", "Professions", 1, 1024, 1024, 4723316 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtHerbalism", "Professions", 1, 1024, 1024, 4723159 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtInscription", "Professions", 1, 1024, 1024, 4723119 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtJewelcrafting", "Professions", 1, 1024, 1024, 4723112 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtLeatherworking", "Professions", 1, 1024, 1024, 4723154 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtMining", "Professions", 1, 1024, 1024, 4723189 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtSkinning", "Professions", 1, 1024, 1024, 4723308 },
-	{ "Interface\\Professions\\ProfessionBackgroundArtTailoring", "Professions", 1, 1024, 1024, 4627497 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtAlchemy", "Professions", 1, 1024, 1024, 4723331 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtBlacksmithing", "Professions", 1, 1024, 1024, 4723325 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtCooking", "Professions", 1, 1024, 1024, 4723334 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtEnchanting", "Professions", 1, 1024, 1024, 4723337 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtEngineering", "Professions", 1, 1024, 1024, 4723340 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtFishing", "Professions", 1, 1024, 1024, 4723343 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtHerbalism", "Professions", 1, 1024, 1024, 4723346 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtInscription", "Professions", 1, 1024, 1024, 4723349 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtJewelcrafting", "Professions", 1, 1024, 1024, 4723352 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtLeatherworking", "Professions", 1, 1024, 1024, 4723355 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtMining", "Professions", 1, 1024, 1024, 4723364 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtSkinning", "Professions", 1, 1024, 1024, 4723358 },
-	{ "Interface\\Professions\\ProfessionSpecializationBackgroundArtTailoring", "Professions", 1, 1024, 1024, 4723361 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtAlchemy", "Professions", 1, 128, 128, 4734106 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtBlacksmithing", "Professions", 1, 128, 128, 4734100 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtEnchanting", "Professions", 1, 128, 128, 4734111 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtEngineering", "Professions", 1, 128, 128, 4755699 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtHerbalism", "Professions", 1, 128, 128, 4734118 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtInscription", "Professions", 1, 128, 128, 4734102 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtJewelcrafting", "Professions", 1, 128, 128, 4734114 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtLeatherworking", "Professions", 1, 128, 128, 4734108 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtMining", "Professions", 1, 128, 128, 4734120 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtSkinning", "Professions", 1, 128, 128, 4734131 },
-	{ "Interface\\Professions\\ProfessionSpecializationMiniDialArtTailoring", "Professions", 1, 128, 128, 4734097 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtAlchemy", "Professions", 1, 2048, 1024, 5004172 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtBlacksmithing", "Professions", 1, 2048, 1024, 5003191 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtEnchanting", "Professions", 1, 2048, 1024, 5004174 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtEngineering", "Professions", 1, 2048, 1024, 5004177 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtHerbalism", "Professions", 1, 2048, 1024, 5004180 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtInscription", "Professions", 1, 2048, 1024, 5004183 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtJewelcrafting", "Professions", 1, 2048, 1024, 5004186 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtLeatherworking", "Professions", 1, 2048, 1024, 5004235 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtMining", "Professions", 1, 2048, 1024, 5004238 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtSkinning", "Professions", 1, 2048, 1024, 5004241 },
-	{ "Interface\\Professions\\ProfessionSpecializationPreviewArtTailoring", "Professions", 1, 2048, 1024, 5004168 },
-	{ "Interface\\Professions\\ProfessionsFXAlchemyDialFill", "Professions", 1, 2048, 2048, 4696968 },
-	{ "Interface\\Professions\\ProfessionsFXBlacksmithingDialFill", "Professions", 1, 2048, 2048, 4687507 },
-	{ "Interface\\Professions\\ProfessionsFXEnchantingDialFill", "Professions", 1, 2048, 2048, 4693227 },
-	{ "Interface\\Professions\\ProfessionsFXEngineeringDialFill", "Professions", 1, 2048, 2048, 4881561 },
-	{ "Interface\\Professions\\ProfessionsFXGearAugmentationMask", "Professions", 1, 512, 512, 5891207 },
-	{ "Interface\\Professions\\ProfessionsFXHerbalismDialFill", "Professions", 1, 2048, 2048, 4881598 },
-	{ "Interface\\Professions\\ProfessionsFXInscriptionDialFill", "Professions", 1, 2048, 2048, 4881615 },
-	{ "Interface\\Professions\\ProfessionsFXJewelcraftingDialFill", "Professions", 1, 2048, 2048, 4693240 },
-	{ "Interface\\Professions\\ProfessionsFXLeatherworkingDialFill", "Professions", 1, 2048, 2048, 4696974 },
-	{ "Interface\\Professions\\ProfessionsFXMiningDialFill", "Professions", 1, 2048, 2048, 4881619 },
-	{ "Interface\\Professions\\ProfessionsFXSkinningDialFill", "Professions", 1, 2048, 2048, 4881622 },
-	{ "Interface\\Professions\\ProfessionsFXTailoringDialFill", "Professions", 1, 2048, 2048, 4693233 },
-	{ "Interface\\Professions\\ProfessionsSkillBarMask", "Professions", 1, 512, 512, 4626279 },
-	{ "Interface\\Professions\\ProfessionsSpecializationArrowLine", "Professions", 1, 16, 32, 4731066 },
-	{ "Interface\\Professions\\ProfessionsSpecializationDialEdgeMask", "Professions", 1, 512, 512, 4677142 },
-	{ "Interface\\Professions\\ProfessionsSpecializationDialFillMask", "Professions", 1, 512, 512, 4687047 },
-	{ "Interface\\Professions\\ProfessionsSpecializationDialLineMaskOuter", "Professions", 1, 512, 512, 4675866 },
-	{ "Interface\\Professions\\TabDividerTop", "Professions", 1, 16, 32, 4734154 },
-	{ "Interface\\Professions\\TabDividerTopHighlight", "Professions", 1, 256, 32, 4755345 },
-	{ "Interface\\PvPFrame\\TournamentOrganizer", "PvPFrame", 44, 1024, 1024, 1660611 },
-	{ "Interface\\PVPFrame\\PVPSeparation", "PvPFrame", 32, 256, 1024, 3583300 },
-	{ "Interface\\PvPFrame\\PvPQueue", "PvPFrame", 32, 1024, 1024, 2123218 },
-	{ "Interface\\PvPFrame\\Scoreboard", "PvPFrame", 24, 1024, 2048, 1970143 },
-	{ "Interface\\PVPFrame\\PvPHonorSystem", "PvPFrame", 19, 1024, 1024, 1249993 },
-	{ "Interface\\PVPFrame\\TitlePrestige", "PvPFrame", 15, 1024, 1024, 1267361 },
-	{ "Interface\\PVPFrame\\PvPPrestigeIcons", "PvPFrame", 14, 1024, 512, 1250929 },
-	{ "Interface\\PvPFrame\\TournamentOrganizer2", "PvPFrame", 10, 1024, 1024, 1660626 },
-	{ "Interface\\PvPFrame\\PvPQueueChestGreatVault", "PvPFrame", 6, 1024, 1024, 3720955 },
-	{ "Interface\\PVPFrame\\PvPScoreboard", "PvPFrame", 5, 2048, 1024, 2903992 },
-	{ "Interface\\PvPFrame\\Scoreboard2", "PvPFrame", 4, 128, 256, 2176619 },
-	{ "Interface\\PvPFrame\\PvPQueueChestAlliance", "PvPFrame", 3, 512, 1024, 2481469 },
-	{ "Interface\\PvPFrame\\PvPQueueChestHorde", "PvPFrame", 3, 512, 1024, 2481472 },
-	{ "Interface\\PVPFrame\\PvPHonorSystemHorizontal", "PvPFrame", 2, 256, 64, 1250768 },
-	{ "Interface\\PVPFrame\\PvPQueueBackgroundAlliance", "PvPFrame", 1, 512, 256, 1405824 },
-	{ "Interface\\PVPFrame\\PvPQueueBackgroundHorde", "PvPFrame", 1, 512, 256, 1405825 },
-	{ "Interface\\PvPFrame\\ScoreboardBackgroundDarkshoreWarfrontsAlliance", "PvPFrame", 1, 1024, 1024, 2470304 },
-	{ "Interface\\PvPFrame\\ScoreboardBackgroundDarkshoreWarfrontsHorde", "PvPFrame", 1, 1024, 1024, 2470300 },
-	{ "Interface\\PvPFrame\\ScoreboardBackgroundIslandsAlliance", "PvPFrame", 1, 1024, 1024, 1987789 },
-	{ "Interface\\PvPFrame\\ScoreboardBackgroundIslandsHorde", "PvPFrame", 1, 1024, 1024, 1987792 },
-	{ "Interface\\PvPFrame\\ScoreboardBackgroundWarfrontsAlliance", "PvPFrame", 1, 1024, 1024, 2132427 },
-	{ "Interface\\PvPFrame\\ScoreboardBackgroundWarfrontsHorde", "PvPFrame", 1, 1024, 1024, 2132421 },
-	{ "Interface\\QuestFrame\\WorldQuest", "QuestFrame", 68, 512, 512, 1339312 },
-	{ "Interface\\QuestFrame\\QuestMapLogAtlas", "QuestFrame", 48, 2048, 1024, 904010 },
-	{ "Interface\\Questframe\\QuestLogQuestTypeIcons", "QuestFrame", 29, 128, 128, 5151356 },
-	{ "Interface\\Questframe\\QuestLogQuestTypeIcons2x", "QuestFrame", 29, 256, 256, 6126723 },
-	{ "Interface\\Questframe\\QuestTracker", "QuestFrame", 27, 512, 256, 5320671 },
-	{ "Interface\\Questframe\\QuestTracker2x", "QuestFrame", 27, 1024, 512, 5320674 },
-	{ "Interface\\QuestFrame\\ObjectiveTracker", "QuestFrame", 25, 512, 512, 959719 },
-	{ "Interface\\QuestFrame\\QuestlogFrame", "QuestFrame", 25, 512, 512, 5684744 },
-	{ "Interface\\QuestFrame\\QuestlogFrame2x", "QuestFrame", 25, 1024, 1024, 5684767 },
-	{ "Interface\\QuestFrame\\TalkingHeads", "QuestFrame", 16, 1024, 1024, 1111217 },
-	{ "Interface\\QuestFrame\\BonusObjectives", "QuestFrame", 13, 512, 512, 1113812 },
-	{ "Interface\\QuestFrame\\EventScheduler", "QuestFrame", 13, 1024, 128, 6360427 },
-	{ "Interface\\QuestFrame\\EventScheduler2x", "QuestFrame", 13, 2048, 256, 6360430 },
-	{ "Interface\\QuestFrame\\QuestMapLogCampaignLore", "QuestFrame", 13, 1024, 1024, 3491683 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeaders", "QuestFrame", 12, 2048, 1024, 3448505 },
-	{ "Interface\\QuestFrame\\objectivewidget", "QuestFrame", 12, 256, 256, 1969120 },
-	{ "Interface\\QuestFrame\\QuestCampaignMapIcons", "QuestFrame", 10, 256, 128, 3459645 },
-	{ "Interface\\QuestFrame\\QuestImportantMapIcons", "QuestFrame", 9, 256, 128, 5201669 },
-	{ "Interface\\QuestFrame\\QuestImportantMapIcons2x", "QuestFrame", 9, 512, 256, 5333935 },
-	{ "Interface\\QuestFrame\\QuestLegendaryMapIcons", "QuestFrame", 9, 256, 128, 5148931 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeadersDragonflight", "QuestFrame", 9, 2048, 512, 4635671 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeadersTheWarWithin", "QuestFrame", 9, 2048, 512, 5803605 },
-	{ "Interface\\QuestFrame\\QuestRepeatableMapIcons", "QuestFrame", 9, 256, 128, 5382450 },
-	{ "Interface\\QuestFrame\\QuestRepeatableMapIcons2x", "QuestFrame", 9, 512, 256, 5386818 },
-	{ "Interface\\QuestFrame\\QuestWrapperMapIcons", "QuestFrame", 9, 256, 128, 5382453 },
-	{ "Interface\\QuestFrame\\QuestWrapperMapIcons2x", "QuestFrame", 9, 512, 256, 5386822 },
-	{ "Interface\\Questframe\\QuestLegendaryMapIcons2x", "QuestFrame", 9, 512, 256, 5412416 },
-	{ "Interface\\QuestFrame\\QuestCampaignMapIcons2X", "QuestFrame", 8, 512, 256, 5946380 },
-	{ "Interface\\QuestFrame\\QuestMapLogCampaignLore2x", "QuestFrame", 8, 2048, 2048, 5736907 },
-	{ "Interface\\QuestFrame\\QuestBackgroundHordeAlliance", "QuestFrame", 7, 1024, 1024, 1412268 },
-	{ "Interface\\Questframe\\QuestBannerNotification", "QuestFrame", 7, 512, 64, 5370151 },
-	{ "Interface\\Questframe\\QuestMapIcons", "QuestFrame", 7, 256, 128, 5320914 },
-	{ "Interface\\Questframe\\QuestMapIcons2x", "QuestFrame", 7, 512, 256, 5320937 },
-	{ "Interface\\questframe\\QuestBannerNotification2x", "QuestFrame", 7, 1024, 128, 5370167 },
-	{ "Interface\\QuestFrame\\QuestBackgroundParchment", "QuestFrame", 5, 1024, 1024, 3813080 },
-	{ "Interface\\QuestFrame\\QuestLogCallingsHeader", "QuestFrame", 5, 2048, 128, 3813339 },
-	{ "Interface\\QuestFrame\\Friendship", "QuestFrame", 4, 512, 64, 4216960 },
-	{ "Interface\\QuestFrame\\Callings", "QuestFrame", 3, 128, 64, 3573891 },
-	{ "Interface\\QuestFrame\\CallingsHighlight", "QuestFrame", 3, 128, 128, 3848054 },
-	{ "Interface\\QuestFrame\\QuestFrameQuestIcons", "QuestFrame", 3, 128, 64, 3509168 },
-	{ "Interface\\QuestFrame\\QuestInProgressIcons", "QuestFrame", 3, 128, 64, 5423563 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeadersMidnight", "QuestFrame", 3, 1024, 512, 7506092 },
-	{ "Interface\\Questframe\\QuestInProgressIcons2x", "QuestFrame", 3, 256, 128, 5423566 },
-	{ "Interface\\QuestFrame\\AutoQuest", "QuestFrame", 2, 256, 256, 1496043 },
-	{ "Interface\\QuestFrame\\DreamsurgeHighlight", "QuestFrame", 2, 128, 64, 5343807 },
-	{ "Interface\\QuestFrame\\Questlogbackground", "QuestFrame", 2, 1024, 512, 5684755 },
-	{ "Interface\\QuestFrame\\Questlogbackground2x", "QuestFrame", 2, 2048, 1024, 5684770 },
-	{ "Interface\\QuestFrame\\NewPlayerGuideSignup", "QuestFrame", 1, 512, 1024, 3640932 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflight1027", "QuestFrame", 1, 512, 512, 5730457 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightAzureSpan", "QuestFrame", 1, 512, 512, 4636004 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightDracthyrAwaken", "QuestFrame", 1, 512, 512, 4636060 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightDragonflight", "QuestFrame", 1, 512, 512, 4636066 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightEmeraldDream", "QuestFrame", 1, 512, 512, 5340525 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightOhnplains", "QuestFrame", 1, 512, 512, 4635880 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightThaldraszus", "QuestFrame", 1, 512, 512, 4636063 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightWalkingshore", "QuestFrame", 1, 512, 512, 4635827 },
-	{ "Interface\\QuestFrame\\QuestBackgroundDragonflightZaralekCavern", "QuestFrame", 1, 512, 512, 5053566 },
-	{ "Interface\\QuestFrame\\QuestBackgroundExilesReach", "QuestFrame", 1, 512, 512, 5153022 },
-	{ "Interface\\QuestFrame\\QuestBackgroundMidnightLegacyoftheAmani", "QuestFrame", 1, 512, 512, 7681052 },
-	{ "Interface\\QuestFrame\\QuestBackgroundMidnightLight", "QuestFrame", 1, 512, 512, 7549708 },
-	{ "Interface\\QuestFrame\\QuestBackgroundMidnightSky", "QuestFrame", 1, 512, 512, 7506329 },
-	{ "Interface\\QuestFrame\\QuestBackgroundPandaria", "QuestFrame", 1, 512, 512, 5708636 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionAlchemy", "QuestFrame", 1, 512, 512, 4619864 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionBlacksmithing", "QuestFrame", 1, 512, 512, 4619867 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionCooking", "QuestFrame", 1, 512, 512, 4619870 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionEnchanting", "QuestFrame", 1, 512, 512, 4619873 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionEngineering", "QuestFrame", 1, 512, 512, 4619876 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionFishing", "QuestFrame", 1, 512, 512, 4619879 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionHerbalism", "QuestFrame", 1, 512, 512, 4619882 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionInscription", "QuestFrame", 1, 512, 512, 4619885 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionJewelcrafting", "QuestFrame", 1, 512, 512, 4619888 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionLeatherworking", "QuestFrame", 1, 512, 512, 4619890 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionMining", "QuestFrame", 1, 512, 512, 4619892 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionSkinning", "QuestFrame", 1, 512, 512, 4619660 },
-	{ "Interface\\QuestFrame\\QuestBackgroundProfessionTailoring", "QuestFrame", 1, 512, 512, 4619696 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadow", "QuestFrame", 1, 512, 64, 5456202 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlands", "QuestFrame", 1, 512, 512, 3458578 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsArdenweald", "QuestFrame", 1, 512, 512, 3848062 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsBastion", "QuestFrame", 1, 512, 512, 3818767 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsCovenantsKyrian", "QuestFrame", 1, 512, 512, 3818912 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsCovenantsNecrolords", "QuestFrame", 1, 512, 512, 3818928 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsCovenantsNightFae", "QuestFrame", 1, 512, 512, 3848064 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsCovenantsVenthyr", "QuestFrame", 1, 512, 512, 3818997 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsMaldraxxus", "QuestFrame", 1, 512, 512, 3818829 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsOribos", "QuestFrame", 1, 512, 512, 3848066 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsRevendreth", "QuestFrame", 1, 512, 512, 3818859 },
-	{ "Interface\\QuestFrame\\QuestBackgroundShadowlandsSecretsoftheFirstOnes", "QuestFrame", 1, 512, 512, 4221532 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinArator", "QuestFrame", 1, 512, 512, 7257690 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinCandle", "QuestFrame", 1, 512, 512, 5797157 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinFist", "QuestFrame", 1, 512, 512, 6843928 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinFlame", "QuestFrame", 1, 512, 512, 5797189 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinPlanet", "QuestFrame", 1, 512, 512, 6997756 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinRocket", "QuestFrame", 1, 512, 512, 6080727 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinStorm", "QuestFrame", 1, 512, 512, 5796957 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTheWarWithinWeb", "QuestFrame", 1, 512, 512, 5797234 },
-	{ "Interface\\QuestFrame\\QuestBackgroundTradingPost", "QuestFrame", 1, 512, 512, 4742623 },
-	{ "Interface\\QuestFrame\\QuestBackgroundWoWLegion", "QuestFrame", 1, 512, 512, 6877666 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeadersExilesReach", "QuestFrame", 1, 1024, 256, 5153019 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeadersLorewalking", "QuestFrame", 1, 1024, 256, 6403406 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeadersPandaria", "QuestFrame", 1, 1024, 256, 5708591 },
-	{ "Interface\\QuestFrame\\QuestLogCampaignHeadersWoWLegion", "QuestFrame", 1, 1024, 256, 6877660 },
-	{ "Interface\\QuestSharing\\QuestSharingAssets", "QuestSharing", 26, 512, 128, 3064322 },
-	{ "Interface\\QuestionFrame\\Warboard", "QuestionFrame", 14, 1024, 1024, 1823881 },
-	{ "Interface\\QuestionFrame\\WarboardBackground", "QuestionFrame", 1, 1024, 512, 1823937 },
-	{ "Interface\\QuickKeybind\\QuickKeybindUI", "QuickKeybind", 12, 2048, 1024, 3761905 },
-	{ "Interface\\QuickKeybind\\QuickKeybindUI2x", "QuickKeybind", 4, 256, 128, 4700728 },
-	{ "Interface\\QuickKeybind\\QuickKeybindVertical", "QuickKeybind", 1, 512, 16, 3761915 },
-	{ "Interface\\RadialWheel\\UIPingSystem", "RadialWheel", 135, 1024, 1024, 5215295 },
-	{ "Interface\\RadialWheel\\UIPingSystem2x", "RadialWheel", 135, 2048, 2048, 5222583 },
-	{ "Interface\\RadialWheel\\UIRadialWheel", "RadialWheel", 20, 1024, 1024, 5215694 },
-	{ "Interface\\RadialWheel\\UIRadialWheel2x", "RadialWheel", 20, 2048, 2048, 5222590 },
-	{ "Interface\\RadialWheel\\UIPingSystemTutorial", "RadialWheel", 1, 1024, 1024, 5353645 },
-	{ "Interface\\RaidFrame\\RaidFrame", "RaidFrame", 20, 256, 128, 7526019 },
-	{ "Interface\\RaidFrame\\RaidFrameHorizontal", "RaidFrame", 3, 16, 64, 7539067 },
-	{ "Interface\\RaidFrame\\RaidFrameVertical", "RaidFrame", 2, 64, 32, 7539090 },
-	{ "Interface\\RaidFrame\\RaidFrameAbsorbFill", "RaidFrame", 1, 32, 32, 7539017 },
-	{ "Interface\\RaidFrame\\RaidFrameAbsorbOverlay", "RaidFrame", 1, 32, 32, 7539063 },
-	{ "Interface\\RaidFrame\\RaidFrameAntsCorners", "RaidFrame", 1, 64, 64, 8207108 },
-	{ "Interface\\RaidFrame\\RaidFrameAntsHorizontal", "RaidFrame", 1, 8, 16, 8207103 },
-	{ "Interface\\RaidFrame\\RaidFrameAntsVertical", "RaidFrame", 1, 16, 8, 8207101 },
-	{ "Interface\\RaidFrame\\RaidFrameDispelFill", "RaidFrame", 1, 32, 32, 7539065 },
-	{ "Interface\\RaidFrame\\RaidFrameHpBg", "RaidFrame", 1, 32, 32, 7539069 },
-	{ "Interface\\RaidFrame\\RaidFrameHpBgWhite", "RaidFrame", 1, 32, 32, 7658229 },
-	{ "Interface\\RaidFrame\\RaidFrameHpFill", "RaidFrame", 1, 32, 32, 7539072 },
-	{ "Interface\\RaidFrame\\RaidFrameMaximumHealthReductionOverlay", "RaidFrame", 1, 32, 32, 7829201 },
-	{ "Interface\\RaidFrame\\RaidFrameShieldFill", "RaidFrame", 1, 32, 32, 7539076 },
-	{ "Interface\\RaidFrame\\RaidFrameShieldOverlay", "RaidFrame", 1, 32, 32, 7539079 },
-	{ "Interface\\RecruitAFriend\\RecruitAFriend", "RecruitAFriend", 31, 1024, 512, 3070196 },
-	{ "Interface\\RecruitAFriend\\RecruitAFriendv2Assets", "RecruitAFriend", 8, 1024, 512, 4821657 },
-	{ "Interface\\RecruitAFriend\\RecruitAFriendV3Assets", "RecruitAFriend", 6, 512, 256, 4828108 },
-	{ "Interface\\Reforging\\ItemUpgrade", "Reforging", 14, 2048, 1024, 4236961 },
-	{ "Interface\\Reforging\\CypherSetItemUpgrade", "Reforging", 9, 512, 512, 4371348 },
-	{ "Interface\\Reforging\\UpgradeFrame", "Reforging", 5, 256, 128, 3032443 },
-	{ "Interface\\Reforging\\ItemUpgradeFXTooltipGlow", "Reforging", 3, 64, 128, 4239760 },
-	{ "Interface\\Reforging\\ItemUpgradeFXTooltipGlowVertical", "Reforging", 2, 128, 32, 4239645 },
-	{ "Interface\\Reforging\\UpgradeFrameHorizontal", "Reforging", 2, 32, 32, 3032440 },
-	{ "Interface\\Reforging\\ItemUpgradeFXDecorLinesGlow", "Reforging", 1, 1024, 1024, 4238204 },
-	{ "Interface\\Reforging\\ItemUpgradeFXMaskDecorLines", "Reforging", 1, 1024, 1024, 4238189 },
-	{ "Interface\\Reforging\\ItemUpgradeFXMaskDecorMica", "Reforging", 1, 512, 512, 4238139 },
-	{ "Interface\\Reforging\\ItemUpgradeFrameDecor", "Reforging", 1, 1024, 1024, 4239647 },
-	{ "Interface\\Reforging\\ItemUpgradeTooltipFullMask", "Reforging", 1, 256, 256, 4239639 },
-	{ "Interface\\Reforging\\ItemUpgradeTooltipMask", "Reforging", 1, 32, 32, 4239643 },
-	{ "Interface\\Runecarving\\RuneCarvingUI", "Runecarving", 36, 1024, 2048, 3636375 },
-	{ "Interface\\Runecarving\\RuneCarvingTooltip", "Runecarving", 7, 128, 128, 3636397 },
-	{ "Interface\\Runecarving\\RuneCarvingTooltipVertical", "Runecarving", 2, 32, 32, 4211460 },
-	{ "Interface\\Runecarving\\RuneCarvingKyrianSigilMask", "Runecarving", 1, 32, 32, 4071453 },
-	{ "Interface\\Runecarving\\RuneCarvingNecrolordSigilMask", "Runecarving", 1, 32, 32, 4071456 },
-	{ "Interface\\Runecarving\\RuneCarvingNightfaeSigilMask", "Runecarving", 1, 32, 32, 4071459 },
-	{ "Interface\\Runecarving\\RuneCarvingTooltipBackground", "Runecarving", 1, 64, 64, 4211466 },
-	{ "Interface\\Runecarving\\RuneCarvingVenthyrSigilMask", "Runecarving", 1, 32, 32, 4071450 },
-	{ "Interface\\Scenario\\ScoreboardDragonflight", "Scenario", 3, 512, 512, 4695774 },
-	{ "Interface\\Scenarios\\IslandsQueue", "Scenarios", 19, 2048, 512, 2053904 },
-	{ "Interface\\scenarios\\ScenarioTheWarWithin", "Scenarios", 14, 512, 512, 6006905 },
-	{ "Interface\\scenarios\\ScenarioTheWarWithin2x", "Scenarios", 14, 1024, 1024, 6006908 },
-	{ "Interface\\Scenarios\\ScenarioMidnight2x", "Scenarios", 13, 1024, 1024, 7318904 },
-	{ "Interface\\scenarios\\ScenarioMidnight", "Scenarios", 13, 512, 512, 7318906 },
-	{ "Interface\\scenarios\\UIThemedScenario", "Scenarios", 12, 512, 512, 7824803 },
-	{ "Interface\\scenarios\\UIThemedScenario2x", "Scenarios", 12, 1024, 1024, 7824805 },
-	{ "Interface\\scenarios\\ScenarioEvergreen", "Scenarios", 11, 512, 512, 5735970 },
-	{ "Interface\\scenarios\\ScenarioEvergreen2x", "Scenarios", 11, 1024, 1024, 5735973 },
-	{ "Interface\\Scenarios\\ScenarioParts", "Scenarios", 10, 512, 512, 1061073 },
-	{ "Interface\\scenarios\\UIScenarioChallenge", "Scenarios", 8, 512, 256, 7678309 },
-	{ "Interface\\scenarios\\UIScenarioChallenge2x", "Scenarios", 8, 1024, 512, 7680114 },
-	{ "Interface\\Scenarios\\LegionInvasion", "Scenarios", 6, 512, 512, 1243535 },
-	{ "Interface\\Scenarios\\IslandsQueueMoltenCay", "Scenarios", 5, 1024, 1024, 2145050 },
-	{ "Interface\\Scenarios\\RitualSitesEntryUI", "Scenarios", 5, 512, 128, 7741880 },
-	{ "Interface\\Scenarios\\RitualSitesEntryUI2x", "Scenarios", 5, 1024, 256, 7741897 },
-	{ "Interface\\Scenarios\\ScoreboardMidnight", "Scenarios", 5, 1024, 512, 7517520 },
-	{ "Interface\\Scenarios\\IslandsQueueCrestfall", "Scenarios", 4, 1024, 1024, 3033975 },
-	{ "Interface\\Scenarios\\IslandsQueueDreadChain", "Scenarios", 4, 1024, 1024, 2145024 },
-	{ "Interface\\Scenarios\\IslandsQueueHavenswood", "Scenarios", 4, 1024, 1024, 2576964 },
-	{ "Interface\\Scenarios\\IslandsQueueJorundall", "Scenarios", 4, 1024, 1024, 2576961 },
-	{ "Interface\\Scenarios\\IslandsQueueRottingMire", "Scenarios", 4, 1024, 1024, 2145058 },
-	{ "Interface\\Scenarios\\IslandsQueueSkitteringHollow", "Scenarios", 4, 1024, 1024, 2145060 },
-	{ "Interface\\Scenarios\\IslandsQueueSnowblossom", "Scenarios", 4, 1024, 1024, 3033978 },
-	{ "Interface\\Scenarios\\IslandsQueueUngolRuins", "Scenarios", 4, 1024, 1024, 2145067 },
-	{ "Interface\\Scenarios\\IslandsQueueVerdantWilds", "Scenarios", 4, 1024, 1024, 2145069 },
-	{ "Interface\\Scenarios\\IslandsQueueWhisperingReef", "Scenarios", 4, 1024, 1024, 2145071 },
-	{ "Interface\\Scenarios\\ScenarioDragonflight", "Scenarios", 4, 512, 256, 4694314 },
-	{ "Interface\\Scenarios\\ScenarioEmberCourt", "Scenarios", 4, 512, 256, 3723496 },
-	{ "Interface\\Scenarios\\ScenarioHordeAlliance", "Scenarios", 4, 512, 512, 2128641 },
-	{ "Interface\\Scenarios\\Scenario0Nzoth2x", "Scenarios", 3, 1024, 512, 6727007 },
-	{ "Interface\\Scenarios\\ScenarioNzoth", "Scenarios", 3, 512, 256, 3194385 },
-	{ "Interface\\Scenarios\\ScenarioEvergreenWidgetShort", "Scenarios", 2, 256, 128, 8127985 },
-	{ "Interface\\Scenarios\\ScenarioEvergreenWidgetShort2x", "Scenarios", 2, 512, 256, 8127994 },
-	{ "Interface\\Scenarios\\ScenarioKyrian", "Scenarios", 2, 512, 256, 3752255 },
-	{ "Interface\\Scenarios\\Scenariojailerstower", "Scenarios", 2, 512, 256, 3487405 },
-	{ "Interface\\Scenarios\\hordeallianceincursions", "Scenarios", 2, 256, 128, 2463872 },
-	{ "Interface\\Scenarios\\BattleForAzerothThreatsMap", "Scenarios", 1, 2048, 1024, 3073281 },
-	{ "Interface\\Scenarios\\IslandsQueueBackground", "Scenarios", 1, 1024, 1024, 2055293 },
-	{ "Interface\\Scenarios\\LegionInvasionMap", "Scenarios", 1, 1024, 1024, 1243609 },
-	{ "Interface\\Scenarios\\RitualSitesEntryUIBackgroundBrokenThrone", "Scenarios", 1, 1024, 512, 7741901 },
-	{ "Interface\\Scenarios\\RitualSitesEntryUIBackgroundDaggerspine", "Scenarios", 1, 1024, 512, 7741899 },
-	{ "Interface\\Scenarios\\ShowdownsWorldTierBackgroundNaigtal", "Scenarios", 1, 1024, 512, 7802240 },
-	{ "Interface\\Scenarios\\ShowdownsWorldTierBackgroundVal", "Scenarios", 1, 1024, 512, 7802242 },
-	{ "Interface\\scenarios\\ScenarioEvergreenWidget", "Scenarios", 1, 256, 128, 7320092 },
-	{ "Interface\\scenarios\\ScenarioEvergreenWidget2x", "Scenarios", 1, 512, 256, 7320098 },
-	{ "Interface\\scenarios\\ScenarioLorewalking", "Scenarios", 1, 256, 128, 6403817 },
-	{ "Interface\\scenarios\\ScenarioLorewalking2x", "Scenarios", 1, 512, 256, 6403824 },
-	{ "Interface\\Shop\\CatalogShopHousingCategoryIcons", "Shop", 66, 1024, 512, 7345792 },
-	{ "Interface\\Shop\\CatalogShopHousingCategoryIcons2x", "Shop", 66, 2048, 1024, 7337944 },
-	{ "Interface\\Shop\\CatalogShop", "Shop", 34, 2048, 1024, 6725697 },
-	{ "Interface\\Shop\\CatalogShop128RedButton", "Shop", 34, 512, 2048, 7367529 },
-	{ "Interface\\Shop\\CatalogShopCameraControlIcons", "Shop", 30, 256, 256, 7278156 },
-	{ "Interface\\Shop\\CatalogShopCameraControlIcons2x", "Shop", 30, 512, 256, 7278154 },
-	{ "Interface\\Shop\\CatalogShopHeaderMenu", "Shop", 22, 512, 256, 7241108 },
-	{ "Interface\\Shop\\CatalogShopHeaderMenu2x", "Shop", 22, 1024, 512, 7241110 },
-	{ "Interface\\Shop\\CatalogShop128GoldRedButton", "Shop", 12, 512, 1024, 7367531 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFX", "Shop", 11, 1024, 512, 7644230 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFX2x", "Shop", 11, 2048, 1024, 7644228 },
-	{ "Interface\\Shop\\CatalogShopTempCards", "Shop", 9, 2048, 1024, 6725700 },
-	{ "Interface\\Shop\\CatalogShopCarouselButtonIcons", "Shop", 8, 256, 128, 7370727 },
-	{ "Interface\\Shop\\CatalogShopCarouselButtonIcons2x", "Shop", 8, 512, 256, 7370725 },
-	{ "Interface\\Shop\\CatalogShopFX", "Shop", 8, 2048, 1024, 6938224 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelCurrencyCountIcons2x", "Shop", 8, 2048, 2048, 7746249 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelCurrencyCountlIcons", "Shop", 8, 1024, 1024, 7746247 },
-	{ "Interface\\Shop\\CatalogShopMountCategoryIcons", "Shop", 8, 256, 256, 7274304 },
-	{ "Interface\\Shop\\CatalogShopMountCategoryIcons2x", "Shop", 8, 512, 512, 7274206 },
-	{ "Interface\\Shop\\CatalogShopCarouselFrames", "Shop", 7, 1024, 1024, 7370730 },
-	{ "Interface\\Shop\\CatalogShopHearthSteelIcons", "Shop", 7, 1024, 1024, 7522791 },
-	{ "Interface\\Shop\\CatalogShopHearthSteelIcons2x", "Shop", 7, 2048, 2048, 7522793 },
-	{ "Interface\\Shop\\CatalogShopLoadingScreen", "Shop", 7, 2048, 2048, 7065392 },
-	{ "Interface\\Shop\\CatalogShopWideCardBG", "Shop", 6, 2048, 1024, 6984619 },
-	{ "Interface\\Shop\\CatalogShopTenderIcons", "Shop", 5, 1024, 1024, 7406903 },
-	{ "Interface\\Shop\\CatalogShopTenderIcons2x", "Shop", 5, 2048, 2048, 7406907 },
-	{ "Interface\\Shop\\CatalogShopMinimalScrollbarVertical", "Shop", 4, 64, 1024, 7367534 },
-	{ "Interface\\Shop\\CatalogShopWideCardSubBundles", "Shop", 4, 2048, 1024, 7413774 },
-	{ "Interface\\Shop\\CatalogShopWowGameTimeIcons", "Shop", 4, 1024, 1024, 7431493 },
-	{ "Interface\\Shop\\CatalogShopWowGameTimeIcons2x", "Shop", 4, 2048, 2048, 7431495 },
-	{ "Interface\\Shop\\CatalogShopBundleIcons", "Shop", 3, 1024, 512, 7406912 },
-	{ "Interface\\Shop\\CatalogShopBundleIcons2x", "Shop", 3, 2048, 1024, 7406916 },
-	{ "Interface\\Shop\\CatalogShopFXTokenRays", "Shop", 3, 2048, 2048, 7259854 },
-	{ "Interface\\Shop\\CatalogShopTempBGGuide", "Shop", 3, 2048, 2048, 6777833 },
-	{ "Interface\\Shop\\CatalogShopWideCardBurningCrusadeClassicAnniversaryEdition", "Shop", 3, 1024, 1024, 7546973 },
-	{ "Interface\\Shop\\CatalogShopWideCardMOPClassicShaBundles", "Shop", 3, 1024, 1024, 7426749 },
-	{ "Interface\\Shop\\CatalogShopWideCardYoA2025Bundles", "Shop", 3, 1024, 1024, 7499492 },
-	{ "Interface\\Shop\\CatalogShopMysteryProductIcons", "Shop", 2, 1024, 512, 7878462 },
-	{ "Interface\\Shop\\CatalogShopMysteryProductIcons2x", "Shop", 2, 2048, 1024, 7878464 },
-	{ "Interface\\Shop\\CatalogShopProductLogos", "Shop", 2, 1024, 512, 7312138 },
-	{ "Interface\\Shop\\CatalogShopProductLogos2x", "Shop", 2, 2048, 1024, 7312237 },
-	{ "Interface\\Shop\\CatalogShopWowSubIcons", "Shop", 2, 1024, 512, 7320640 },
-	{ "Interface\\Shop\\CatalogShopWowSubIcons2x", "Shop", 2, 2048, 1024, 7320642 },
-	{ "Interface\\Shop\\ModelSceneEditorTool", "Shop", 2, 1024, 512, 7116350 },
-	{ "Interface\\Shop\\CatalogShopBGEnvironmentGrass", "Shop", 1, 2048, 1024, 7214375 },
-	{ "Interface\\Shop\\CatalogShopBGEnvironmentLava", "Shop", 1, 2048, 1024, 7214383 },
-	{ "Interface\\Shop\\CatalogShopBGEnvironmentMagical", "Shop", 1, 2048, 1024, 7214345 },
-	{ "Interface\\Shop\\CatalogShopBGEnvironmentSnow", "Shop", 1, 2048, 1024, 7214385 },
-	{ "Interface\\Shop\\CatalogShopBGMapToys", "Shop", 1, 2048, 1024, 7197171 },
-	{ "Interface\\Shop\\CatalogShopCarouselFramesMask", "Shop", 1, 138, 78, 7745442 },
-	{ "Interface\\Shop\\CatalogShopCarouselScrollviewMask", "Shop", 1, 621, 115, 7738267 },
-	{ "Interface\\Shop\\CatalogShopFG1000Tender", "Shop", 1, 2048, 1024, 7568378 },
-	{ "Interface\\Shop\\CatalogShopFG12MonthEarlyHousingAccess", "Shop", 1, 2048, 1024, 7499602 },
-	{ "Interface\\Shop\\CatalogShopFG1500Tender", "Shop", 1, 2048, 1024, 7568380 },
-	{ "Interface\\Shop\\CatalogShopFG180DayGameTime", "Shop", 1, 2048, 1024, 7568366 },
-	{ "Interface\\Shop\\CatalogShopFG2000Tender", "Shop", 1, 2048, 1024, 7543089 },
-	{ "Interface\\Shop\\CatalogShopFG30DayGameTime", "Shop", 1, 2048, 1024, 7552248 },
-	{ "Interface\\Shop\\CatalogShopFG30DayGameTimePreview", "Shop", 1, 2048, 1024, 7552408 },
-	{ "Interface\\Shop\\CatalogShopFG365DaySub", "Shop", 1, 2048, 1024, 7499606 },
-	{ "Interface\\Shop\\CatalogShopFG500Tender", "Shop", 1, 2048, 1024, 7568376 },
-	{ "Interface\\Shop\\CatalogShopFG6MonthEarlyHousingAccess", "Shop", 1, 2048, 1024, 7499604 },
-	{ "Interface\\Shop\\CatalogShopFG700Tender", "Shop", 1, 2048, 1024, 7711817 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel100", "Shop", 1, 2048, 1024, 7745995 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel1000", "Shop", 1, 2048, 1024, 7745999 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel10000", "Shop", 1, 2048, 1024, 7746009 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel1500", "Shop", 1, 2048, 1024, 7746001 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel2000", "Shop", 1, 2048, 1024, 7746003 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel2500", "Shop", 1, 2048, 1024, 7746005 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel500", "Shop", 1, 2048, 1024, 7745997 },
-	{ "Interface\\Shop\\CatalogShopFGHearthSteel5000", "Shop", 1, 2048, 1024, 7746007 },
-	{ "Interface\\Shop\\CatalogShopFGMidnightExpansionBase", "Shop", 1, 2048, 1024, 7384778 },
-	{ "Interface\\Shop\\CatalogShopFGMidnightExpansionBaseEpic", "Shop", 1, 2048, 1024, 7427063 },
-	{ "Interface\\Shop\\CatalogShopFGMidnightExpansionBaseHeroic", "Shop", 1, 2048, 1024, 7427044 },
-	{ "Interface\\Shop\\CatalogShopFGMidnightExpansionEpic", "Shop", 1, 2048, 1024, 7384774 },
-	{ "Interface\\Shop\\CatalogShopFGMidnightExpansionHeroic", "Shop", 1, 2048, 1024, 7384776 },
-	{ "Interface\\Shop\\CatalogShopFGMidnightExpansionHeroicEpic", "Shop", 1, 2048, 1024, 7427061 },
-	{ "Interface\\Shop\\CatalogShopFGMoPEpicBundle", "Shop", 1, 2048, 1024, 7429659 },
-	{ "Interface\\Shop\\CatalogShopFGMoPHeroicEpicBundle", "Shop", 1, 2048, 1024, 7429661 },
-	{ "Interface\\Shop\\CatalogShopFGSubBundle12Mo", "Shop", 1, 2048, 1024, 7439092 },
-	{ "Interface\\Shop\\CatalogShopFGSubBundle6Mo", "Shop", 1, 2048, 1024, 7439086 },
-	{ "Interface\\Shop\\CatalogShopFXClockIconMask", "Shop", 1, 32, 32, 7649145 },
-	{ "Interface\\Shop\\CatalogShopFXSaleTagMask", "Shop", 1, 64, 64, 7649147 },
-	{ "Interface\\Shop\\CatalogShopFXToastMask", "Shop", 1, 512, 512, 6940170 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXFlipbook", "Shop", 1, 1024, 2048, 7645826 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXFlipbook2x", "Shop", 1, 2048, 2048, 7645759 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXFlipbookLG", "Shop", 1, 1024, 1024, 7873431 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXFlipbookLG2x", "Shop", 1, 2048, 2048, 7873402 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXLGMask", "Shop", 1, 256, 256, 7787518 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXLGMask2X", "Shop", 1, 512, 512, 7787514 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXLMask01", "Shop", 1, 128, 128, 7644232 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXLMask02", "Shop", 1, 256, 256, 7644234 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXLMask03", "Shop", 1, 256, 256, 7644236 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXLMask04", "Shop", 1, 256, 256, 7787459 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXLMask042x", "Shop", 1, 512, 512, 7787516 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXXLMask01", "Shop", 1, 512, 512, 7644238 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXXLMask02", "Shop", 1, 128, 128, 7644240 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXXLMask03", "Shop", 1, 256, 256, 7787535 },
-	{ "Interface\\Shop\\CatalogShopHearthsteelFXXXLMask032x", "Shop", 1, 512, 512, 7787533 },
-	{ "Interface\\Shop\\CatalogShopLoadingScreenMask", "Shop", 1, 512, 512, 7141649 },
-	{ "Interface\\Shop\\CatalogShopLoadingScreenSparkleFlipbook", "Shop", 1, 1024, 1024, 7141562 },
-	{ "Interface\\Shop\\CatalogShopTempBG1", "Shop", 1, 2048, 1024, 6725703 },
-	{ "Interface\\Shop\\CatalogShopTempBG2", "Shop", 1, 2048, 1024, 6725706 },
-	{ "Interface\\Shop\\CatalogShopTempBGLoading", "Shop", 1, 2048, 1024, 6935603 },
-	{ "Interface\\Shop\\CatalogShopTempBGMapBlue", "Shop", 1, 2048, 1024, 6934279 },
-	{ "Interface\\Shop\\CatalogShopTempBGMapGreen", "Shop", 1, 2048, 1024, 6934286 },
-	{ "Interface\\Shop\\CatalogShopTempBGMapMagenta", "Shop", 1, 2048, 1024, 6934259 },
-	{ "Interface\\Shop\\CatalogShopTempBGMapPurple", "Shop", 1, 2048, 1024, 6934276 },
-	{ "Interface\\Shop\\CatalogShopTempBGMapRed", "Shop", 1, 2048, 1024, 6934224 },
-	{ "Interface\\Shop\\CatalogShopTempBGMapTeal", "Shop", 1, 2048, 1024, 6934282 },
-	{ "Interface\\Shop\\CatalogShopUnavailableEmpty", "Shop", 1, 2048, 1024, 7384244 },
-	{ "Interface\\Shop\\CatalogShopUnavailableMurloc", "Shop", 1, 2048, 1024, 7384241 },
-	{ "Interface\\Shop\\CatalogShopVirtualCurrencyMenuBackground", "Shop", 1, 2048, 1024, 7570997 },
-	{ "Interface\\Shop\\CatalogShopWideCardBrutosaurComebackCN", "Shop", 1, 1024, 512, 7542722 },
-	{ "Interface\\Shop\\CatalogShopWideCardBrutosaurComebackROW", "Shop", 1, 1024, 512, 7532584 },
-	{ "Interface\\Shop\\CatalogShopWideCardKRTWRecurringSubs", "Shop", 1, 1024, 512, 7538133 },
-	{ "Interface\\Shop\\CatalogShopWideCardMask", "Shop", 1, 532, 299, 7353785 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightBase", "Shop", 1, 1024, 512, 7409735 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightBaseAPAC", "Shop", 1, 1024, 512, 7409741 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightBaseEpic", "Shop", 1, 1024, 512, 7411004 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightBaseHeroic", "Shop", 1, 1024, 512, 7411001 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightEpic", "Shop", 1, 1024, 512, 7409731 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightEpicAPAC", "Shop", 1, 1024, 512, 7409739 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightHeroic", "Shop", 1, 1024, 512, 7409733 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightHeroicAPAC", "Shop", 1, 1024, 512, 7409737 },
-	{ "Interface\\Shop\\CatalogShopWideCardMidnightHeroicEpic", "Shop", 1, 1024, 512, 7411006 },
-	{ "Interface\\Shop\\CatalogShopWideCardPlaceholder", "Shop", 1, 1024, 512, 7524286 },
-	{ "Interface\\Soulbinds\\SoulbindsAssets", "Soulbinds", 63, 2048, 2048, 3517890 },
-	{ "Interface\\Soulbinds\\SoulbindsBackgroundFX", "Soulbinds", 3, 2048, 2048, 3920342 },
-	{ "Interface\\Soulbinds\\SoulbindsBackgrounds", "Soulbinds", 3, 2048, 2048, 3515910 },
-	{ "Interface\\Soulbinds\\SoulbindsShotsFey", "Soulbinds", 3, 2048, 1024, 3502458 },
-	{ "Interface\\Soulbinds\\SoulbindsShotsKyrian", "Soulbinds", 3, 2048, 1024, 3610100 },
-	{ "Interface\\Soulbinds\\SoulbindsShotsNecrolords", "Soulbinds", 3, 2048, 1024, 3502527 },
-	{ "Interface\\Soulbinds\\SoulbindsShotsVenthyr", "Soulbinds", 3, 2048, 1024, 3502464 },
-	{ "Interface\\Soulbinds\\SoulbindsBackgrounds2", "Soulbinds", 2, 2048, 1024, 3515913 },
-	{ "Interface\\Soulbinds\\SoulbindsConduitIconBorder", "Soulbinds", 2, 256, 128, 3735314 },
-	{ "Interface\\Soulbinds\\SoulbindsBackgroundFXMask", "Soulbinds", 1, 1024, 1024, 3920325 },
-	{ "Interface\\Soulbinds\\SoulbindsConduitCollectionsIconMask", "Soulbinds", 1, 64, 64, 3750798 },
-	{ "Interface\\Soulbinds\\SoulbindsConduitPendingAnimationMask", "Soulbinds", 1, 64, 64, 3753526 },
-	{ "Interface\\Soulbinds\\SoulbindsEnhancedConduitMask", "Soulbinds", 1, 128, 128, 4050213 },
-	{ "Interface\\Soulbinds\\SoulbindsHorizontal", "Soulbinds", 1, 16, 128, 3524957 },
-	{ "Interface\\Soulbinds\\SoulbindsLineDiagonalCloseMask", "Soulbinds", 1, 128, 128, 3540094 },
-	{ "Interface\\Soulbinds\\SoulbindsLineDiagonalFarMask", "Soulbinds", 1, 128, 256, 3540097 },
-	{ "Interface\\Soulbinds\\SoulbindsLineSpirits", "Soulbinds", 1, 256, 1024, 3722234 },
-	{ "Interface\\Soulbinds\\SoulbindsLineVerticalMask", "Soulbinds", 1, 128, 128, 3539892 },
-	{ "Interface\\Soulbinds\\SoulbindsVertical", "Soulbinds", 1, 128, 16, 3524954 },
-	{ "Interface\\Spellbook\\SpellbookElements", "Spellbook", 16, 1024, 1024, 5506565 },
-	{ "Interface\\Spellbook\\SpellbookBackgroundEvergreen", "Spellbook", 4, 2048, 1024, 5834697 },
-	{ "Interface\\Spellbook\\GlyphIconSpellbook", "Spellbook", 1, 32, 32, 1337433 },
-	{ "Interface\\Spellbook\\SpellbookElementsAutoCastMask", "Spellbook", 1, 64, 64, 5922242 },
-	{ "Interface\\Spellbook\\SpellbookElementsIconMask", "Spellbook", 1, 64, 64, 5899876 },
-	{ "Interface\\Spellbook\\SpellbookElementsIconSheenMask", "Spellbook", 1, 128, 128, 5794906 },
-	{ "Interface\\Spellbook\\UIFrameTabsSpellbook", "Spellbook", 1, 64, 64, 4200162 },
-	{ "Interface\\Splash\\CompletionDialogDragonflightCampaign", "Splash", 5, 1024, 1024, 4872851 },
-	{ "Interface\\Splash\\CompletionDialogMidnightCampaign", "Splash", 5, 1024, 1024, 7318898 },
-	{ "Interface\\Splash\\CompletionDialogWarWithinCampaign", "Splash", 5, 1024, 1024, 5740328 },
-	{ "Interface\\Splash\\CompletionDialogWarWithinPact", "Splash", 5, 1024, 1024, 6033891 },
-	{ "Interface\\Splash\\Splash1001", "Splash", 3, 512, 1024, 4734080 },
-	{ "Interface\\Splash\\Splash1002", "Splash", 3, 512, 1024, 4734083 },
-	{ "Interface\\Splash\\Splash1003", "Splash", 3, 512, 1024, 4734086 },
-	{ "Interface\\Splash\\Splash1004", "Splash", 3, 512, 1024, 4863762 },
-	{ "Interface\\Splash\\Splash1005", "Splash", 3, 512, 1024, 4996468 },
-	{ "Interface\\Splash\\Splash1007", "Splash", 3, 512, 1024, 5053599 },
-	{ "Interface\\Splash\\Splash1010", "Splash", 3, 512, 1024, 5160904 },
-	{ "Interface\\Splash\\Splash10102", "Splash", 3, 512, 1024, 5160907 },
-	{ "Interface\\Splash\\Splash1015", "Splash", 3, 512, 1024, 5245580 },
-	{ "Interface\\Splash\\Splash1017", "Splash", 3, 512, 1024, 5364368 },
-	{ "Interface\\Splash\\Splash1020", "Splash", 3, 512, 1024, 5486644 },
-	{ "Interface\\Splash\\Splash10202", "Splash", 3, 512, 1024, 5486651 },
-	{ "Interface\\Splash\\Splash1025", "Splash", 3, 512, 1024, 5550332 },
-	{ "Interface\\Splash\\Splash1026", "Splash", 3, 512, 1024, 5738893 },
-	{ "Interface\\Splash\\Splash10262", "Splash", 3, 512, 1024, 5688789 },
-	{ "Interface\\Splash\\Splash1027", "Splash", 3, 512, 1024, 5841401 },
-	{ "Interface\\Splash\\Splash10271", "Splash", 3, 512, 1024, 5840192 },
-	{ "Interface\\Splash\\Splash1100", "Splash", 3, 512, 1024, 5946378 },
-	{ "Interface\\Splash\\Splash11001", "Splash", 3, 512, 1024, 6031825 },
-	{ "Interface\\Splash\\Splash1100Release", "Splash", 3, 512, 1024, 6031822 },
-	{ "Interface\\Splash\\Splash11052", "Splash", 3, 512, 1024, 6158776 },
-	{ "Interface\\Splash\\Splash1107", "Splash", 3, 512, 1024, 6354257 },
-	{ "Interface\\Splash\\Splash1110", "Splash", 3, 512, 1024, 6438677 },
-	{ "Interface\\Splash\\Splash11102", "Splash", 3, 512, 1024, 6438680 },
-	{ "Interface\\Splash\\Splash1115", "Splash", 3, 512, 1024, 6736668 },
-	{ "Interface\\Splash\\Splash11152", "Splash", 3, 512, 1024, 6783554 },
-	{ "Interface\\Splash\\Splash1117", "Splash", 3, 512, 1024, 7117548 },
-	{ "Interface\\Splash\\Splash112", "Splash", 3, 512, 1024, 7235517 },
-	{ "Interface\\Splash\\Splash1122", "Splash", 3, 512, 1024, 7235527 },
-	{ "Interface\\Splash\\Splash1127", "Splash", 3, 512, 1024, 7467535 },
-	{ "Interface\\Splash\\Splash1200", "Splash", 3, 512, 1024, 7520369 },
-	{ "Interface\\Splash\\Splash1201", "Splash", 3, 512, 1024, 7639743 },
-	{ "Interface\\Splash\\Splash12012", "Splash", 3, 512, 1024, 7639745 },
-	{ "Interface\\Splash\\Splash1205", "Splash", 3, 512, 1024, 7798225 },
-	{ "Interface\\Splash\\Splash1207", "Splash", 3, 512, 1024, 7975988 },
-	{ "Interface\\Splash\\Splash600", "Splash", 3, 512, 1024, 1019183 },
-	{ "Interface\\Splash\\Splash601", "Splash", 3, 512, 1024, 1019182 },
-	{ "Interface\\Splash\\Splash610", "Splash", 3, 512, 1024, 1100257 },
-	{ "Interface\\Splash\\Splash620", "Splash", 3, 512, 1024, 1137606 },
-	{ "Interface\\Splash\\Splash703", "Splash", 3, 512, 1024, 1486743 },
-	{ "Interface\\Splash\\Splash704", "Splash", 3, 512, 1024, 1486744 },
-	{ "Interface\\Splash\\Splash705", "Splash", 3, 512, 1024, 1486745 },
-	{ "Interface\\Splash\\Splash710", "Splash", 3, 512, 1024, 1541550 },
-	{ "Interface\\Splash\\Splash720", "Splash", 3, 512, 1024, 1596434 },
-	{ "Interface\\Splash\\Splash725", "Splash", 3, 512, 1024, 1671634 },
-	{ "Interface\\Splash\\Splash730", "Splash", 3, 512, 1024, 1716290 },
-	{ "Interface\\Splash\\Splash735", "Splash", 3, 512, 1024, 1847088 },
-	{ "Interface\\Splash\\Splash801", "Splash", 3, 512, 1024, 2167717 },
-	{ "Interface\\Splash\\Splash801A", "Splash", 3, 512, 1024, 2167720 },
-	{ "Interface\\Splash\\Splash801H", "Splash", 3, 512, 1024, 2167723 },
-	{ "Interface\\Splash\\Splash810", "Splash", 3, 512, 1024, 2490916 },
-	{ "Interface\\Splash\\Splash8102", "Splash", 3, 512, 1024, 2490922 },
-	{ "Interface\\Splash\\Splash815", "Splash", 3, 512, 1024, 2901927 },
-	{ "Interface\\Splash\\Splash820", "Splash", 3, 512, 1024, 3014091 },
-	{ "Interface\\Splash\\Splash8202", "Splash", 3, 512, 1024, 3014096 },
-	{ "Interface\\Splash\\Splash825", "Splash", 3, 512, 1024, 3152423 },
-	{ "Interface\\Splash\\Splash830", "Splash", 3, 512, 1024, 3257935 },
-	{ "Interface\\Splash\\Splash8302", "Splash", 3, 512, 1024, 3257939 },
-	{ "Interface\\Splash\\Splash901", "Splash", 3, 512, 1024, 3813345 },
-	{ "Interface\\Splash\\Splash902", "Splash", 3, 512, 1024, 3813348 },
-	{ "Interface\\Splash\\Splash910", "Splash", 3, 512, 1024, 4185778 },
-	{ "Interface\\Splash\\Splash9102", "Splash", 3, 512, 1024, 4191596 },
-	{ "Interface\\Splash\\Splash915", "Splash", 3, 512, 1024, 4287483 },
-	{ "Interface\\Splash\\Splash920", "Splash", 3, 512, 1024, 4419136 },
-	{ "Interface\\Splash\\Splash9202", "Splash", 3, 512, 1024, 4419138 },
-	{ "Interface\\Splash\\Splash925", "Splash", 3, 512, 1024, 4553278 },
-	{ "Interface\\Splash\\Splash9252", "Splash", 3, 512, 1024, 4553281 },
-	{ "Interface\\Splash\\SplashBoost", "Splash", 3, 512, 1024, 1019181 },
-	{ "Interface\\splash\\splash1210", "Splash", 3, 512, 1024, 8171907 },
-	{ "Interface\\splash\\splash12102", "Splash", 3, 512, 1024, 8176582 },
-	{ "Interface\\Splash\\Splash", "Splash", 2, 512, 128, 1019184 },
-	{ "Interface\\Store\\Perks", "Store", 75, 1024, 2048, 4329247 },
-	{ "Interface\\Store\\PerksActivities", "Store", 64, 2048, 1024, 4499236 },
-	{ "Interface\\Store\\UITokens", "Store", 32, 512, 512, 5891357 },
-	{ "Interface\\Store\\UITokens2x", "Store", 32, 1024, 1024, 5891360 },
-	{ "Interface\\Store\\NewShop", "Store", 27, 2048, 2048, 6368253 },
-	{ "Interface\\Store\\PerksFreeze", "Store", 26, 1024, 512, 4898396 },
-	{ "Interface\\Store\\ServicesAtlas", "Store", 26, 1024, 1024, 1146909 },
-	{ "Interface\\Store\\ShopBundlesNT915", "Store", 26, 2048, 2048, 4283880 },
-	{ "Interface\\Store\\UIVAS", "Store", 24, 1024, 512, 5891941 },
-	{ "Interface\\Store\\UIVAS2x", "Store", 24, 2048, 1024, 5891944 },
-	{ "Interface\\Store\\Shop", "Store", 17, 512, 256, 1130222 },
-	{ "Interface\\Store\\ShopBundles1017rf68", "Store", 16, 2048, 1024, 5367713 },
-	{ "Interface\\Store\\ShopCards", "Store", 12, 2048, 1024, 3073147 },
-	{ "Interface\\Store\\BoostPopup", "Store", 9, 512, 512, 1251711 },
-	{ "Interface\\Store\\UISubsUpgradeBanner", "Store", 8, 1024, 1024, 6188645 },
-	{ "Interface\\Store\\UISubsUpgradeBanner2x", "Store", 8, 2048, 2048, 6188888 },
-	{ "Interface\\Store\\PerksThemeNoblegarden", "Store", 7, 1024, 1024, 6402484 },
-	{ "Interface\\Store\\PerksCurrencyGlow", "Store", 6, 1024, 512, 4900519 },
-	{ "Interface\\Store\\PerksTheme20thAnniversary", "Store", 6, 1024, 1024, 6156205 },
-	{ "Interface\\Store\\PerksThemeBrewfest", "Store", 6, 1024, 512, 6891182 },
-	{ "Interface\\Store\\PerksThemeChildrensWeek", "Store", 6, 1024, 512, 6637908 },
-	{ "Interface\\Store\\PerksThemeHallowsend", "Store", 6, 1024, 1024, 5922431 },
-	{ "Interface\\Store\\PerksThemeHordevsalliance", "Store", 6, 1024, 512, 6438383 },
-	{ "Interface\\Store\\PerksThemeLoveIsInTheAir", "Store", 6, 1024, 1024, 6156351 },
-	{ "Interface\\Store\\PerksThemeTrialofstyle", "Store", 6, 1024, 512, 6438303 },
-	{ "Interface\\Store\\ShopBundles", "Store", 6, 1024, 512, 1738753 },
-	{ "Interface\\Store\\SimpleCheckout", "Store", 6, 128, 64, 1692903 },
-	{ "Interface\\Store\\PerksThemeMidsummerfestival", "Store", 5, 1024, 512, 6840672 },
-	{ "Interface\\Store\\PerksThemePirateDay", "Store", 5, 1024, 512, 5700715 },
-	{ "Interface\\Store\\PerksThemeWinterveil", "Store", 5, 1024, 1024, 5382884 },
-	{ "Interface\\Store\\BoostPopupBfa", "Store", 4, 512, 256, 1854762 },
-	{ "Interface\\Store\\BoostPopupLegion", "Store", 4, 512, 256, 1252268 },
-	{ "Interface\\Store\\ExpansionTrialPopupBfa", "Store", 4, 1024, 512, 2175264 },
-	{ "Interface\\Store\\ShopBundleCelebrationCollection", "Store", 4, 1024, 512, 3949595 },
-	{ "Interface\\Store\\ShopBundles1002p74", "Store", 4, 1024, 1024, 4925543 },
-	{ "Interface\\Store\\ShopBundles1115PlayerAcquisitionSKU", "Store", 4, 1024, 1024, 6877669 },
-	{ "Interface\\Store\\ShopGameUpgradesLegion2", "Store", 4, 1024, 1024, 1847961 },
-	{ "Interface\\Store\\ShopGames", "Store", 4, 512, 256, 1261160 },
-	{ "Interface\\Store\\BoostPopupWoD", "Store", 3, 512, 256, 1259407 },
-	{ "Interface\\Store\\InterstitialNewPlayerExperience", "Store", 3, 2048, 2048, 3750070 },
-	{ "Interface\\Store\\PerksVertical", "Store", 3, 256, 16, 4331660 },
-	{ "Interface\\Store\\ShopBundlesCN1100YearlyDeluxe", "Store", 3, 2048, 512, 6033710 },
-	{ "Interface\\Store\\ShopGameUpgradesLegionDeluxe2", "Store", 3, 1024, 512, 1847959 },
-	{ "Interface\\Store\\ShopBundles1000a32", "Store", 2, 1024, 1024, 4757727 },
-	{ "Interface\\Store\\ShopBundles1015fm24", "Store", 2, 1024, 1024, 5279606 },
-	{ "Interface\\Store\\ShopBundles1017hto12", "Store", 2, 1024, 1024, 5368857 },
-	{ "Interface\\Store\\ShopBundles1020rx1", "Store", 2, 1024, 1024, 5485977 },
-	{ "Interface\\Store\\ShopBundles1027July202412MonthSubBundle", "Store", 2, 1024, 1024, 6008883 },
-	{ "Interface\\Store\\ShopBundles1027July20246MonthSubBundle", "Store", 2, 1024, 1024, 6008880 },
-	{ "Interface\\Store\\ShopBundles1102YearofAzeroth2024", "Store", 2, 1024, 1024, 6215850 },
-	{ "Interface\\Store\\ShopBundles1125YearOfAzeroth2025", "Store", 2, 1024, 1024, 7461352 },
-	{ "Interface\\Store\\ShopFeatured", "Store", 2, 1024, 512, 2923780 },
-	{ "Interface\\Store\\ShopFullCardGeneric1", "Store", 2, 1024, 1024, 5567029 },
-	{ "Interface\\Store\\ShopGameUpgradesBrownBox", "Store", 2, 1024, 512, 1721941 },
-	{ "Interface\\Store\\ShopGameUpgradesLegion", "Store", 2, 1024, 512, 1721942 },
-	{ "Interface\\Store\\ShopGameUpgradesSubscription", "Store", 2, 1024, 512, 2399105 },
-	{ "Interface\\Store\\ShopMbpBundle", "Store", 2, 1024, 512, 4238249 },
-	{ "Interface\\Store\\ShopNewPlayerExperience", "Store", 2, 1024, 1024, 3747951 },
-	{ "Interface\\store\\shopgametimebundlelunarnewyear", "Store", 2, 1024, 1024, 4239633 },
-	{ "Interface\\Store\\PerksActivitiesDecorMask", "Store", 1, 256, 256, 4898391 },
-	{ "Interface\\Store\\PerksActivitiesMask", "Store", 1, 64, 64, 4872258 },
-	{ "Interface\\Store\\PerksListDecalMask", "Store", 1, 512, 512, 4901703 },
-	{ "Interface\\Store\\PerksListMask", "Store", 1, 512, 512, 4899746 },
-	{ "Interface\\Store\\PerksSquareGoldMask", "Store", 1, 128, 128, 6715404 },
-	{ "Interface\\Store\\PerksThemePirateDayNineslice", "Store", 1, 1024, 1024, 5747583 },
-	{ "Interface\\Store\\ShopBundleLastChanceFeatured", "Store", 1, 1024, 512, 2578740 },
-	{ "Interface\\Store\\ShopBundles1002h71", "Store", 1, 1024, 512, 4871319 },
-	{ "Interface\\Store\\ShopBundles1002t27", "Store", 1, 1024, 512, 4871241 },
-	{ "Interface\\Store\\ShopBundles1005b06", "Store", 1, 1024, 512, 5048257 },
-	{ "Interface\\Store\\ShopBundles1007y46", "Store", 1, 1024, 512, 5154329 },
-	{ "Interface\\Store\\ShopBundles1007y47", "Store", 1, 1024, 512, 5154332 },
-	{ "Interface\\Store\\ShopBundles1010gs1", "Store", 1, 1024, 512, 5193783 },
-	{ "Interface\\Store\\ShopBundles1015cf67", "Store", 1, 1024, 512, 5279669 },
-	{ "Interface\\Store\\ShopBundles1015dk33", "Store", 1, 1024, 512, 5279599 },
-	{ "Interface\\Store\\ShopBundles1015j95", "Store", 1, 1024, 512, 5221755 },
-	{ "Interface\\Store\\ShopBundles1015ku72", "Store", 1, 1024, 512, 5279615 },
-	{ "Interface\\Store\\ShopBundles1015wsg7", "Store", 1, 1024, 512, 5278581 },
-	{ "Interface\\Store\\ShopBundles1017h35", "Store", 1, 1024, 512, 5368788 },
-	{ "Interface\\Store\\ShopBundles1017lb74", "Store", 1, 1024, 512, 5368795 },
-	{ "Interface\\Store\\ShopBundles1017ro64", "Store", 1, 1024, 512, 5368798 },
-	{ "Interface\\Store\\ShopBundles1020az1", "Store", 1, 1024, 512, 5485996 },
-	{ "Interface\\Store\\ShopBundles1020ba1", "Store", 1, 1024, 512, 5485983 },
-	{ "Interface\\Store\\ShopBundles1020mq1", "Store", 1, 1024, 512, 5485980 },
-	{ "Interface\\Store\\ShopBundles1025dr1", "Store", 1, 1024, 512, 5633790 },
-	{ "Interface\\Store\\ShopBundles1025mu1", "Store", 1, 1024, 512, 5633788 },
-	{ "Interface\\Store\\ShopBundles1025tw1", "Store", 1, 1024, 512, 5633777 },
-	{ "Interface\\Store\\ShopBundles1026gr45", "Store", 1, 1024, 512, 5738203 },
-	{ "Interface\\Store\\ShopBundles1027MrlgrlPack", "Store", 1, 1024, 512, 5901455 },
-	{ "Interface\\Store\\ShopBundles1027MurlocRomperGreen", "Store", 1, 1024, 512, 5900924 },
-	{ "Interface\\Store\\ShopBundles1027ap27", "Store", 1, 1024, 512, 5873976 },
-	{ "Interface\\Store\\ShopBundles1027cm40", "Store", 1, 1024, 512, 5868378 },
-	{ "Interface\\Store\\ShopBundles1027fp27", "Store", 1, 1024, 512, 5873945 },
-	{ "Interface\\Store\\ShopBundles1100AnnualEssenceGiftPack", "Store", 1, 1024, 512, 6067148 },
-	{ "Interface\\Store\\ShopBundles1100CosmicWeaponsCache", "Store", 1, 1024, 512, 6026310 },
-	{ "Interface\\Store\\ShopBundles1100WelcometoAzeroth14Day", "Store", 1, 1024, 512, 5901972 },
-	{ "Interface\\Store\\ShopBundles1100WelcometoAzeroth60Day", "Store", 1, 1024, 512, 5901975 },
-	{ "Interface\\Store\\ShopBundles1100WelcometoAzeroth90Day", "Store", 1, 1024, 512, 5901978 },
-	{ "Interface\\Store\\ShopBundles1102GhastlyCharger", "Store", 1, 1024, 512, 6099982 },
-	{ "Interface\\Store\\ShopBundles1102TravelingRepairBear", "Store", 1, 1024, 512, 6027050 },
-	{ "Interface\\Store\\ShopBundles1105AnniversaryBrutosaur", "Store", 1, 1024, 512, 6237634 },
-	{ "Interface\\Store\\ShopBundles1105BrutosaurBundle", "Store", 1, 1024, 512, 6310501 },
-	{ "Interface\\Store\\ShopBundles1105RevenIbelinCharityPet", "Store", 1, 1024, 512, 6237485 },
-	{ "Interface\\Store\\ShopBundles1105WinterWitch", "Store", 1, 1024, 512, 6215859 },
-	{ "Interface\\Store\\ShopBundles110712MoSubBundle", "Store", 1, 1024, 512, 6428712 },
-	{ "Interface\\Store\\ShopBundles1107180DaysSubBundleAPAC", "Store", 1, 1024, 512, 6439172 },
-	{ "Interface\\Store\\ShopBundles1107180DaysSubBundleCN", "Store", 1, 1024, 512, 6447509 },
-	{ "Interface\\Store\\ShopBundles1107365SubBundleAPAC", "Store", 1, 1024, 512, 6427438 },
-	{ "Interface\\Store\\ShopBundles11076MonthsSubBundle", "Store", 1, 1024, 512, 6439267 },
-	{ "Interface\\Store\\ShopBundles1107CN365DaysSubBundle", "Store", 1, 1024, 512, 6438376 },
-	{ "Interface\\Store\\ShopBundles1107CNPandaTeleportPet", "Store", 1, 1024, 512, 6405990 },
-	{ "Interface\\Store\\ShopBundles1107MOPPreorder", "Store", 1, 1024, 256, 6710206 },
-	{ "Interface\\Store\\ShopBundles1107MOPPreorderShaHeroic", "Store", 1, 1024, 512, 6718269 },
-	{ "Interface\\Store\\ShopBundles1107WitchBroomBundle", "Store", 1, 1024, 512, 6642680 },
-	{ "Interface\\Store\\ShopBundles1110MOPPreorderBundleShaHeroic", "Store", 1, 1024, 512, 6718260 },
-	{ "Interface\\Store\\ShopBundles1110OpulentTransmogBundle", "Store", 1, 1024, 512, 6670119 },
-	{ "Interface\\Store\\ShopBundles1110RedPandaMountMegaBundle", "Store", 1, 1024, 512, 6670792 },
-	{ "Interface\\Store\\ShopBundles1115GreenFireSet", "Store", 1, 1024, 512, 6855761 },
-	{ "Interface\\Store\\ShopBundles1115MedivhCrowMount", "Store", 1, 1024, 512, 6877782 },
-	{ "Interface\\Store\\ShopBundles1115SpringSupreme", "Store", 1, 1024, 512, 6855743 },
-	{ "Interface\\Store\\ShopBundles111712MonthSubRefresh", "Store", 1, 1024, 512, 7129729 },
-	{ "Interface\\Store\\ShopBundles1117180DaySubRefresh", "Store", 1, 1024, 512, 7129663 },
-	{ "Interface\\Store\\ShopBundles1117180SubCN", "Store", 1, 1024, 512, 7232418 },
-	{ "Interface\\Store\\ShopBundles1117365DaySubCN", "Store", 1, 1024, 512, 7232465 },
-	{ "Interface\\Store\\ShopBundles111736DaySubRefreshAPAC", "Store", 1, 1024, 512, 7129738 },
-	{ "Interface\\Store\\ShopBundles11176MonthSubRefresh", "Store", 1, 1024, 512, 7129611 },
-	{ "Interface\\Store\\ShopBundles1117888BundleCN", "Store", 1, 1024, 512, 7232414 },
-	{ "Interface\\Store\\ShopBundles1117SwimSuitTransmog", "Store", 1, 1024, 512, 7129791 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionBase", "Store", 1, 1024, 512, 7341277 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionBaseEpic", "Store", 1, 1024, 512, 7343570 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionBaseHeroic", "Store", 1, 1024, 512, 7343130 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionEpic", "Store", 1, 1024, 512, 7341490 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionEpicAPAC", "Store", 1, 1024, 512, 7341800 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfBase", "Store", 1, 512, 512, 7342548 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfBaseEpic", "Store", 1, 512, 512, 7343589 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfBaseHeroic", "Store", 1, 512, 512, 7343572 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfEpic", "Store", 1, 512, 512, 7342581 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfEpicAPAC", "Store", 1, 512, 512, 7342956 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfHeroic", "Store", 1, 512, 512, 7342579 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfHeroicAPAC", "Store", 1, 512, 512, 7342586 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHalfHeroicEpic", "Store", 1, 512, 512, 7344226 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHeroic", "Store", 1, 1024, 512, 7341468 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHeroicAPAC", "Store", 1, 1024, 512, 7341493 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionHeroicEpic", "Store", 1, 1024, 512, 7344222 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeBase", "Store", 1, 1024, 256, 7344147 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeBaseEpic", "Store", 1, 1024, 256, 7343648 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeBaseHeroic", "Store", 1, 1024, 256, 7343627 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeEpic", "Store", 1, 1024, 256, 7343859 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeEpicAPAC", "Store", 1, 1024, 256, 7344141 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeHeroic", "Store", 1, 1024, 256, 7344149 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeHeroicAPAC", "Store", 1, 1024, 256, 7344062 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionLargeHeroicEpic", "Store", 1, 1024, 256, 7344034 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallBase", "Store", 1, 512, 256, 7341818 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallBaseEpic", "Store", 1, 512, 256, 7344005 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallBaseHeroic", "Store", 1, 512, 256, 7343945 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallEpic", "Store", 1, 512, 256, 7342413 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallEpicAPAC", "Store", 1, 512, 256, 7342431 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallHeroic", "Store", 1, 512, 256, 7342204 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallHeroicAPAC", "Store", 1, 512, 256, 7342415 },
-	{ "Interface\\Store\\ShopBundles1120MidnightNonExpansionSmallHeroicEpic", "Store", 1, 512, 256, 7344155 },
-	{ "Interface\\Store\\ShopBundles1120SpiritplumeMegaBundle", "Store", 1, 1024, 512, 7353099 },
-	{ "Interface\\Store\\ShopBundles1125AmethystFelfirePack", "Store", 1, 1024, 512, 7455830 },
-	{ "Interface\\Store\\ShopBundles1125BloodQueenBundle", "Store", 1, 1024, 512, 7455660 },
-	{ "Interface\\Store\\ShopBundles9152", "Store", 1, 512, 512, 4255513 },
-	{ "Interface\\Store\\ShopBundles925m64", "Store", 1, 1024, 512, 4544398 },
-	{ "Interface\\Store\\ShopBundles925m68", "Store", 1, 1024, 512, 4544403 },
-	{ "Interface\\Store\\ShopCard15thAnniversary", "Store", 1, 1024, 512, 3032792 },
-	{ "Interface\\Store\\ShopCardBlizzCon2020VirtualTicket", "Store", 1, 1024, 512, 3288061 },
-	{ "Interface\\Store\\ShopCardGenericBlueSky", "Store", 1, 1024, 512, 5937397 },
-	{ "Interface\\Store\\ShopCardGenericDarkRed", "Store", 1, 1024, 512, 5937400 },
-	{ "Interface\\Store\\ShopCardGenericForest", "Store", 1, 1024, 512, 5937403 },
-	{ "Interface\\Store\\ShopCardGenericGreen", "Store", 1, 1024, 512, 5937395 },
-	{ "Interface\\Store\\ShopCardGenericPurpleTrees", "Store", 1, 1024, 512, 5937406 },
-	{ "Interface\\Store\\ShopCardGenericSnowy", "Store", 1, 1024, 512, 5937409 },
-	{ "Interface\\Store\\ShopCardGenericTradingPost", "Store", 1, 1024, 512, 5937429 },
-	{ "Interface\\Store\\ShopCardGenericWater", "Store", 1, 1024, 512, 5937424 },
-	{ "Interface\\Store\\ShopGameUpgrades", "Store", 1, 512, 512, 1722520 },
-	{ "Interface\\Store\\ShopGameUpgradesLegionDeluxe", "Store", 1, 1024, 512, 1721943 },
-	{ "Interface\\Store\\ShopGametimeBundle", "Store", 1, 1024, 512, 2202656 },
-	{ "Interface\\Store\\ShopGametimeBundle2", "Store", 1, 1024, 512, 2615803 },
-	{ "Interface\\Store\\ShopGametimeBundle3", "Store", 1, 1024, 512, 2615801 },
-	{ "Interface\\Store\\ShopVC10", "Store", 1, 512, 256, 5246191 },
-	{ "Interface\\Store\\ShopVC11", "Store", 1, 512, 256, 5246201 },
-	{ "Interface\\Store\\ShopVC12", "Store", 1, 512, 512, 5246209 },
-	{ "Interface\\Store\\ShopVC13", "Store", 1, 512, 512, 5246211 },
-	{ "Interface\\Store\\ShopVC14", "Store", 1, 512, 512, 5246213 },
-	{ "Interface\\Store\\ShopVC15", "Store", 1, 512, 512, 5246215 },
-	{ "Interface\\Store\\ShopVC16", "Store", 1, 512, 512, 5246217 },
-	{ "Interface\\Store\\ShopVC17", "Store", 1, 512, 512, 5246219 },
-	{ "Interface\\Store\\ShopVC2", "Store", 1, 512, 256, 5246135 },
-	{ "Interface\\Store\\ShopVC3", "Store", 1, 512, 256, 5246138 },
-	{ "Interface\\Store\\ShopVC4", "Store", 1, 512, 256, 5246146 },
-	{ "Interface\\Store\\ShopVC5", "Store", 1, 512, 256, 5246148 },
-	{ "Interface\\Store\\ShopVC6", "Store", 1, 512, 256, 5246150 },
-	{ "Interface\\Store\\ShopVC7", "Store", 1, 512, 256, 5246152 },
-	{ "Interface\\Store\\ShopVC8", "Store", 1, 512, 256, 5246159 },
-	{ "Interface\\Store\\ShopVC9", "Store", 1, 512, 256, 5246180 },
-	{ "Interface\\Store\\WoWTokenGold", "Store", 1, 512, 512, 7239051 },
-	{ "Interface\\Store\\WoWTokenGold2x", "Store", 1, 1024, 1024, 7239049 },
-	{ "Interface\\store\\shopbundles915", "Store", 1, 1024, 512, 4236523 },
-	{ "Interface\\store\\shopcardblizzcon2019virtualticket", "Store", 1, 1024, 512, 3070199 },
-	{ "Interface\\store\\shopgametimebundle4", "Store", 1, 1024, 512, 2981946 },
-	{ "Interface\\TalentFrame\\Talents", "TalentFrame", 93, 2048, 1024, 4556093 },
-	{ "Interface\\TalentFrame\\TalentsHeroClassIcons", "TalentFrame", 41, 2048, 1024, 5740021 },
-	{ "Interface\\TalentFrame\\SpecializationClassThumbnails", "TalentFrame", 40, 2048, 2048, 4626025 },
-	{ "Interface\\TalentFrame\\TalentFrameAtlas", "TalentFrame", 32, 256, 1024, 921230 },
-	{ "Interface\\TalentFrame\\TalentsHeroClass", "TalentFrame", 17, 2048, 1024, 5740409 },
-	{ "Interface\\TalentFrame\\Specialization", "TalentFrame", 15, 2048, 2048, 4626004 },
-	{ "Interface\\TalentFrame\\TalentsAnimations3", "TalentFrame", 13, 2048, 2048, 4734301 },
-	{ "Interface\\TalentFrame\\TalentsAnimations4", "TalentFrame", 7, 2048, 2048, 4741460 },
-	{ "Interface\\TalentFrame\\TalentsArrowLine", "TalentFrame", 5, 16, 128, 4636998 },
-	{ "Interface\\TalentFrame\\TalentsAnimations2", "TalentFrame", 3, 2048, 2048, 4732064 },
-	{ "Interface\\TalentFrame\\TalentsProgress", "TalentFrame", 3, 128, 64, 7532048 },
-	{ "Interface\\TalentFrame\\TalentsProgressActive", "TalentFrame", 3, 256, 4, 7532050 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsSheen", "TalentFrame", 2, 2048, 2048, 4723109 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundDeathKnight1", "TalentFrame", 2, 2048, 2048, 4631290 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundDemonHunter", "TalentFrame", 2, 2048, 2048, 4631296 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundDruid1", "TalentFrame", 2, 2048, 2048, 4631299 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundDruid2", "TalentFrame", 2, 2048, 2048, 4631304 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundEvoker", "TalentFrame", 2, 2048, 2048, 4631307 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundHunter1", "TalentFrame", 2, 2048, 2048, 4631310 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundMage1", "TalentFrame", 2, 2048, 2048, 4631318 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundMonk1", "TalentFrame", 2, 2048, 2048, 4631324 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundPaladin1", "TalentFrame", 2, 2048, 2048, 4631337 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundPriest1", "TalentFrame", 2, 2048, 2048, 4631348 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundRogue1", "TalentFrame", 2, 2048, 2048, 4631374 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundShaman1", "TalentFrame", 2, 2048, 2048, 4631381 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundWarlock1", "TalentFrame", 2, 2048, 2048, 4631386 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundWarrior1", "TalentFrame", 2, 2048, 2048, 4631392 },
-	{ "Interface\\TalentFrame\\Specialization2", "TalentFrame", 1, 2048, 1024, 4707858 },
-	{ "Interface\\TalentFrame\\TalentsAnimationMaskNodeSheenLargeSquare", "TalentFrame", 1, 128, 128, 7532037 },
-	{ "Interface\\TalentFrame\\TalentsAnimationMaskNodeSheenSmallCircle", "TalentFrame", 1, 32, 32, 7532039 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskFiligree", "TalentFrame", 1, 2048, 1024, 4726163 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskFiligreeActivate", "TalentFrame", 1, 2048, 1024, 4734349 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskFull", "TalentFrame", 1, 1024, 1024, 4722778 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenChoice", "TalentFrame", 1, 128, 128, 4731582 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenChoiceFlyoutCircle", "TalentFrame", 1, 64, 64, 4731585 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenChoiceFlyoutSquare", "TalentFrame", 1, 128, 128, 4731588 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenCircle", "TalentFrame", 1, 64, 64, 4731579 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenHeroClassBackplateFull", "TalentFrame", 1, 256, 512, 5907428 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenHeroClassBackplateFullExpanded", "TalentFrame", 1, 512, 1024, 7531969 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenHeroClassMainPaneRing", "TalentFrame", 1, 128, 128, 5790026 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenLargeCircle", "TalentFrame", 1, 128, 128, 7532035 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskNodeSheenSquare", "TalentFrame", 1, 128, 128, 4731572 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskSpecArt", "TalentFrame", 1, 2048, 1024, 4726182 },
-	{ "Interface\\TalentFrame\\TalentsAnimationsMaskSpecArtMid", "TalentFrame", 1, 2048, 1024, 4732062 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundDeathKnight2", "TalentFrame", 1, 2048, 1024, 4631293 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundDemonHunterDevourer", "TalentFrame", 1, 2048, 1024, 7323575 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundEvoker2", "TalentFrame", 1, 2048, 1024, 5179179 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundHunter2", "TalentFrame", 1, 2048, 1024, 4631313 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundMage2", "TalentFrame", 1, 2048, 1024, 4631321 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundMonk2", "TalentFrame", 1, 2048, 1024, 4631329 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundPaladin2", "TalentFrame", 1, 2048, 1024, 4631340 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundPriest2", "TalentFrame", 1, 2048, 1024, 4631371 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundRogue2", "TalentFrame", 1, 2048, 1024, 4631377 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundShaman2", "TalentFrame", 1, 2048, 1024, 4631383 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundWarlock2", "TalentFrame", 1, 2048, 1024, 4631389 },
-	{ "Interface\\TalentFrame\\TalentsClassBackgroundWarrior2", "TalentFrame", 1, 2048, 1024, 4631395 },
-	{ "Interface\\TalentFrame\\TalentsMaskApexNodeLargeCircle", "TalentFrame", 1, 128, 128, 7532041 },
-	{ "Interface\\TalentFrame\\TalentsMaskApexNodeLargeSquare", "TalentFrame", 1, 128, 128, 7532043 },
-	{ "Interface\\TalentFrame\\TalentsMaskApexNodeSmallCircle", "TalentFrame", 1, 32, 32, 7532046 },
-	{ "Interface\\TalentFrame\\TalentsMaskNodeChoice", "TalentFrame", 1, 64, 64, 4633071 },
-	{ "Interface\\TalentFrame\\TalentsMaskNodeChoiceFlyout", "TalentFrame", 1, 64, 64, 4638369 },
-	{ "Interface\\TalentFrame\\TalentsMaskNodeChoiceHalf", "TalentFrame", 1, 64, 64, 4641164 },
-	{ "Interface\\TalentFrame\\TalentsMaskNodeCircle", "TalentFrame", 1, 64, 64, 4633068 },
-	{ "Interface\\TargetingFrame\\Nameplates", "TargetingFrame", 25, 256, 256, 1300837 },
-	{ "Interface\\TargetingFrame\\PlayerFrame", "TargetingFrame", 2, 256, 256, 1729779 },
-	{ "Interface\\TargetingFrame\\NameplateFill", "TargetingFrame", 1, 256, 32, 1734278 },
-	{ "Interface\\TargetingFrame\\TargetFrame", "TargetingFrame", 1, 256, 128, 1729973 },
-	{ "Interface\\TargetingFrame\\TargetFrameElite", "TargetingFrame", 1, 256, 128, 1730125 },
-	{ "Interface\\TargetingFrame\\TargetFrameRare", "TargetingFrame", 1, 256, 128, 1730124 },
-	{ "Interface\\TargetingFrame\\TargetFrameRareElite", "TargetingFrame", 1, 256, 128, 1730123 },
-	{ "Interface\\TargetingFrame\\UnitFrameBoss", "TargetingFrame", 1, 256, 128, 1730126 },
-	{ "Interface\\TargetingFrame\\UnitFrameIcons", "TargetingFrame", 1, 64, 64, 3638173 },
-	{ "Interface\\TaxiFrame\\ArgusTaxi", "TaxiFrame", 12, 512, 256, 1686753 },
-	{ "Interface\\TaxiFrame\\taxiassets", "TaxiFrame", 8, 128, 512, 1455734 },
-	{ "Interface\\TaxiFrame\\BastionTaxi", "TaxiFrame", 4, 128, 128, 3888633 },
-	{ "Interface\\TaxiFrame\\ProgenitorObeliskTaxi", "TaxiFrame", 4, 128, 128, 4390922 },
-	{ "Interface\\TaxiFrame\\AncientWaygateTaxi", "TaxiFrame", 3, 128, 64, 4760657 },
-	{ "Interface\\TaxiFrame\\ProgenitorTaxi", "TaxiFrame", 3, 128, 64, 4240724 },
-	{ "Interface\\TaxiFrame\\CaveTaxi", "TaxiFrame", 1, 128, 128, 5098426 },
-	{ "Interface\\TaxiFrame\\taxiassets2", "TaxiFrame", 1, 64, 32, 1455735 },
-	{ "Interface\\Timer\\Countdown", "Timer", 2, 1024, 512, 1699066 },
-	{ "Interface\\Tooltip\\TooltipLabel", "Tooltip", 1, 128, 32, 7304549 },
-	{ "Interface\\Tooltips\\ChatBubble", "Tooltips", 8, 128, 256, 3891059 },
-	{ "Interface\\Tooltips\\UIFrameTooltip", "Tooltips", 7, 32, 64, 4185447 },
-	{ "Interface\\TOOLTIPS\\AchievementCompare", "Tooltips", 2, 32, 16, 962479 },
-	{ "Interface\\Tooltips\\ChatBubbleVertical", "Tooltips", 2, 128, 32, 3891062 },
-	{ "Interface\\Tooltips\\Tooltip", "Tooltips", 2, 32, 32, 2975691 },
-	{ "Interface\\Tooltips\\UIFrameTooltipVertical", "Tooltips", 2, 32, 16, 4185474 },
-	{ "Interface\\Tooltips\\UIFrameTooltipBackground", "Tooltips", 1, 64, 64, 4185455 },
-	{ "Interface\\TradeSkillFrame\\CapacitanceUIGeneral", "TradeSkillFrame", 10, 256, 128, 973338 },
-	{ "Interface\\TradeSkillFrame\\Tradeskills", "TradeSkillFrame", 8, 1024, 512, 1319046 },
-	{ "Interface\\TradeSkillFrame\\CapacitanceUIBlacksmithing", "TradeSkillFrame", 6, 512, 512, 973339 },
-	{ "Interface\\TradeSkillFrame\\ObliterumForge", "TradeSkillFrame", 3, 512, 256, 1333023 },
-	{ "Interface\\TradeSkillFrame\\ScrappingMachine", "TradeSkillFrame", 3, 1024, 1024, 2101171 },
-	{ "Interface\\TradeSkillFrame\\LegendaryScrapper", "TradeSkillFrame", 2, 512, 256, 4237069 },
-	{ "Interface\\Transmogrify\\UITransmogrify", "Transmogrify", 90, 1024, 1024, 7344437 },
-	{ "Interface\\Transmogrify\\UITransmogrify2x", "Transmogrify", 90, 2048, 2048, 7344439 },
-	{ "Interface\\Transmogrify\\Transmogrify", "Transmogrify", 45, 512, 512, 1116940 },
-	{ "Interface\\Transmogrify\\UITransmogrifySetB", "Transmogrify", 14, 1024, 512, 7535872 },
-	{ "Interface\\Transmogrify\\UITransmogrifySetB2x", "Transmogrify", 14, 2048, 1024, 7535874 },
-	{ "Interface\\Transmogrify\\UITransmogrifyFlipbookSetA2x", "Transmogrify", 8, 2048, 2048, 7509175 },
-	{ "Interface\\Transmogrify\\TransmogSetsVendor", "Transmogrify", 6, 512, 512, 1569530 },
-	{ "Interface\\Transmogrify\\UITransmogrifyFlipbookSetA", "Transmogrify", 6, 1024, 512, 7508997 },
-	{ "Interface\\Transmogrify\\UITransmogrifyFlipbookSetB", "Transmogrify", 5, 1024, 1024, 7509149 },
-	{ "Interface\\Transmogrify\\UITransmogrifyFlipbookSetB2x", "Transmogrify", 5, 2048, 2048, 7509201 },
-	{ "Interface\\Transmogrify\\UITransmogrifyFlipbookSetC", "Transmogrify", 4, 1024, 1024, 7514883 },
-	{ "Interface\\Transmogrify\\UITransmogrifyFlipbookSetC2x", "Transmogrify", 4, 2048, 2048, 7514885 },
-	{ "Interface\\Transmogrify\\TransmogHorizontal", "Transmogrify", 2, 128, 128, 1261542 },
-	{ "Interface\\Transmogrify\\TransmogSets", "Transmogrify", 2, 512, 256, 1566820 },
-	{ "Interface\\Transmogrify\\UITransmogrifyLocationBackground", "Transmogrify", 2, 2048, 1024, 7357546 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundBloodElf", "Transmogrify", 1, 512, 512, 1381649 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundDarkIronDwarf", "Transmogrify", 1, 512, 512, 2055041 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundDracthyr", "Transmogrify", 1, 512, 512, 4721838 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundDraenei", "Transmogrify", 1, 512, 512, 1381662 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundDwarf", "Transmogrify", 1, 512, 512, 1381663 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundEarthen", "Transmogrify", 1, 512, 512, 5904915 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundGnome", "Transmogrify", 1, 512, 512, 1381664 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundGoblin", "Transmogrify", 1, 512, 512, 1381665 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundHighmountain", "Transmogrify", 1, 512, 512, 1918532 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundHuman", "Transmogrify", 1, 512, 512, 1381650 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundKultiran", "Transmogrify", 1, 512, 512, 2736143 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundLightforged", "Transmogrify", 1, 512, 512, 1918535 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundMaghar", "Transmogrify", 1, 512, 512, 2055027 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundMechagnome", "Transmogrify", 1, 512, 512, 3209335 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundNightElf", "Transmogrify", 1, 512, 512, 1381673 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundNightborne", "Transmogrify", 1, 512, 512, 1918537 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundOrc", "Transmogrify", 1, 512, 512, 1381675 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundPandaren", "Transmogrify", 1, 512, 512, 1381678 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundTauren", "Transmogrify", 1, 512, 512, 1381679 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundTroll", "Transmogrify", 1, 512, 512, 1381680 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundUndead", "Transmogrify", 1, 512, 512, 1381681 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundVoidElf", "Transmogrify", 1, 512, 512, 1918539 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundVulpera", "Transmogrify", 1, 512, 512, 3209332 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundWorgen", "Transmogrify", 1, 512, 512, 1381682 },
-	{ "Interface\\Transmogrify\\TransmogBackgroundZandalari", "Transmogrify", 1, 512, 512, 2751166 },
-	{ "Interface\\Transmogrify\\TransmogToast", "Transmogrify", 1, 256, 128, 1260227 },
-	{ "Interface\\TutorialFrame\\UIFrameTutorialGlow", "TutorialFrame", 6, 32, 128, 4190179 },
-	{ "Interface\\TutorialFrame\\UITutorialTemplate", "TutorialFrame", 6, 2048, 2048, 7577153 },
-	{ "Interface\\TutorialFrame\\UITutorialNameplates", "TutorialFrame", 4, 1024, 1024, 7637874 },
-	{ "Interface\\TutorialFrame\\UIFrameTutorialGlowVertical", "TutorialFrame", 2, 64, 16, 4190182 },
-	{ "Interface\\UICrosshairEngineerSkin2x\\UICrosshairEngineerSkin2x", "UICrosshairEngineerSkin2x", 10, 512, 256, 7958211 },
-	{ "Interface\\UIEditorIcons\\UIEditorIcons", "UIEditorIcons", 1, 16, 16, 3151383 },
-	{ "Interface\\UITools\\UITools", "UITools", 73, 1024, 256, 5400310 },
-	{ "Interface\\UnitPowerBarAlt\\QueenAzsharaEncounter", "UnitPowerBarAlt", 26, 512, 512, 2994347 },
-	{ "Interface\\Warbands\\UIWarbandsIcons", "Warbands", 2, 64, 64, 5855104 },
-	{ "Interface\\Warbands\\UIWarbandsIcons2x", "Warbands", 2, 128, 64, 5855107 },
-	{ "Interface\\Warfront\\WarfrontAssetIcons", "Warfront", 57, 1024, 512, 2060728 },
-	{ "Interface\\Warfront\\WarfrontMapIcons", "Warfront", 29, 256, 256, 1847091 },
-	{ "Interface\\Warfront\\WarfrontHUD", "Warfront", 6, 512, 256, 1786095 },
-	{ "Interface\\Warfront\\WarfrontPrototypeSBMap", "Warfront", 2, 128, 64, 1629918 },
-	{ "Interface\\Warfront\\WarfrontWidgets", "Warfront", 2, 64, 32, 2006838 },
-	{ "Interface\\Waypoint\\WaypoinMapPinUI", "Waypoint", 5, 128, 64, 3500068 },
-	{ "Interface\\WeeklyReward\\EvergreenWeeklyRewardUI", "WeeklyReward", 31, 2048, 2048, 5948234 },
-	{ "Interface\\WeeklyReward\\WeeklyRewardUI", "WeeklyReward", 29, 2048, 512, 3614246 },
-	{ "Interface\\WeeklyReward\\EvergreenWeeklyRewardUIOverlayMask", "WeeklyReward", 1, 512, 512, 6008946 },
-	{ "Interface\\WeeklyReward\\EvergreenWeeklyRewardUISelectionMask", "WeeklyReward", 1, 256, 256, 6008949 },
-	{ "Interface\\Widgets\\pvpcapturewidgeticons", "Widgets", 293, 512, 512, 2829779 },
-	{ "Interface\\Widgets\\StormCaptureBar", "Widgets", 27, 256, 256, 4956404 },
-	{ "Interface\\Widgets\\worldstateuitextures", "Widgets", 24, 512, 256, 1982561 },
-	{ "Interface\\Widgets\\DragonridingSGVigorWidget2x", "Widgets", 18, 2048, 1024, 5334458 },
-	{ "Interface\\Widgets\\WidgetStatusBar", "Widgets", 16, 256, 256, 4352554 },
-	{ "Interface\\Widgets\\GenericWidgetBar", "Widgets", 13, 256, 128, 5334713 },
-	{ "Interface\\Widgets\\Scorebar111RaidJunkyard", "Widgets", 13, 256, 512, 6355780 },
-	{ "Interface\\Widgets\\CosmicEnergyBar", "Widgets", 12, 512, 256, 4336332 },
-	{ "Interface\\Widgets\\GenericWidgetBar111RaidMugZee", "Widgets", 12, 256, 128, 6234930 },
-	{ "Interface\\Widgets\\WidgetStatusBar111RaidPromoter", "Widgets", 12, 256, 256, 6235071 },
-	{ "Interface\\Widgets\\DragonridingVigorWidgets", "Widgets", 8, 512, 512, 4730866 },
-	{ "Interface\\Widgets\\MapPinWidget", "Widgets", 4, 128, 128, 5583385 },
-	{ "Interface\\Widgets\\UnitPowerBarWidget", "Widgets", 4, 512, 256, 4306880 },
-	{ "Interface\\Widgets\\CommonUIWidget", "Widgets", 3, 64, 64, 7278003 },
-	{ "Interface\\Widgets\\DragonridingWidgets", "Widgets", 2, 512, 64, 4697252 },
-	{ "Interface\\Widgets\\RadiantEchoes", "Widgets", 2, 128, 64, 5912725 },
-	{ "Interface\\Widgets\\CosmicEnergyBarSparkMask", "Widgets", 1, 242, 37, 4485862 },
-	{ "Interface\\Widgets\\DragonridingSGVigorWidgetMask", "Widgets", 1, 128, 128, 5334461 },
-	{ "Interface\\Widgets\\DragonridingVigorWidgetMask", "Widgets", 1, 128, 128, 4734089 },
-	{ "Interface\\Widgets\\pvpmidnight", "Widgets", 1, 128, 128, 7707413 },
-	{ "Interface\\WorldMap\\WorldMapHighlightCosmic", "WorldMap", 4, 1024, 1024, 2180811 },
-	{ "Interface\\WorldMap\\Argus\\ArgusHighlightZoneAntoran", "WorldMap", 1, 512, 512, 1717838 },
-	{ "Interface\\WorldMap\\Argus\\ArgusHighlightZoneKrokuun", "WorldMap", 1, 1024, 512, 1717839 },
-	{ "Interface\\WorldMap\\Argus\\ArgusHighlightZoneMacAree", "WorldMap", 1, 1024, 512, 1717840 },
-	{ "Interface\\WorldMap\\Argus\\BrokenIslesArgusHighlight", "WorldMap", 1, 512, 512, 1721024 },
-	{ "Interface\\WorldStateFrame\\WorldStateCaptureBar", "WorldStateFrame", 85, 256, 1024, 1671341 },
-	{ "Interface\\Gossipframe\\InProgressGossipIcons", "gossipframe", 6, 64, 64, 5666025 },
-	{ "Interface\\GossipFrame\\CampaignGossipIcons", "gossipframe", 5, 128, 64, 3595324 },
-	{ "Interface\\GossipFrame\\LegendaryGossipIcons", "gossipframe", 3, 64, 64, 5148964 },
-	{ "Interface\\gossipframe\\ImportantGossipIcons", "gossipframe", 3, 64, 64, 5201675 },
-	{ "Interface\\gossipframe\\RepeatableGossipIcons", "gossipframe", 3, 64, 64, 5382316 },
-	{ "Interface\\gossipframe\\WrapperGossipIcons", "gossipframe", 3, 64, 64, 5382319 },
-}
+-- path, art count, width, height, fileID[, label if unnamed] -- tab-separated
+ns.SHEET_DATA = [[
+Interface\ Garrison\DragonflightLandingPage	23	2048	1024	4723680
+	2	2048	2048	5426612	kiosk
+	2	2048	2048	8116297	housing-multiselect-fx
+	1	512	512	8116299	housing-multiselect-fx
+Interface\AchievementFrame\AchievementToast	35	1024	1024	4035524
+Interface\AchievementFrame\UIFrameAchievementWood	6	128	512	4190829
+Interface\AchievementFrame\UIFrameAchievementWoodVertical	2	256	64	4190831
+Interface\AdventureMap\AdventureMap	29	1024	1024	1251991
+Interface\AdventureMap\AdventureMapBorder	1	1024	1024	1270719
+Interface\AdventureMap\AdventureMapParchmentTile	1	512	512	1710518
+Interface\AdventureMap\AdventureMapTileBg	1	512	512	1270720
+Interface\AlliedRaces\AlliedRacesUnlockingFrame	15	1024	1024	1699827
+Interface\AlliedRaces\AlliedRacesUnlockingFrameCrests	12	512	256	1699829
+Interface\AlliedRaces\AlliedRacesUnlockingFrameModelBackgroundPart2	7	1024	2048	1721812
+Interface\AlliedRaces\AlliedRacesUnlockingFrameModelBackground	5	2048	1024	1699828
+Interface\AlliedRaces\AlliedRacesUnlockingFramePart2	2	512	1024	1721752
+Interface\AlliedRaces\AlliedRacesUnlockingFrameVertical	1	512	16	2406898
+Interface\AnimCreate\AnimCreateIcons	7	128	128	4070896
+Interface\AnimaChannelingDevice\AnimaChannelingDevice	38	512	512	3566441
+Interface\AnimaChannelingDevice\AnimaChannelingDeviceLineAnima	6	1024	512	3794129
+Interface\AnimaChannelingDevice\AnimaChannelingDeviceVertical	2	32	32	3566465
+Interface\AnimaChannelingDevice\AnimaChannelingDeviceLineReinforceVerticalMask	1	64	64	3801271
+Interface\AnimaChannelingDevice\AnimaChannelingDeviceLineVerticalMask	1	64	64	3798337
+Interface\Animations\PowerSwirlAnimation	10	512	512	3026061
+Interface\ArenaEnemyFrame\UIFrameArena	6	64	256	4190843
+Interface\ArenaEnemyFrame\UIFrameArenaVertical	2	128	32	4190845
+Interface\Artifacts\RelicForge	87	1024	1024	1692887
+Interface\Artifacts\Artifacts	80	1024	1024	1114519
+Interface\Artifacts\ArtifactRunes	22	512	512	1269412
+Interface\Artifacts\ArtifactForge	12	512	1024	1264908
+Interface\Artifacts\ArtifactUIDeathKnightFrost	5	1024	1024	1137838
+Interface\Artifacts\ArtifactUIDemonHunter	5	1024	1024	1127036
+Interface\Artifacts\ArtifactUIDruid	5	1024	1024	1137880
+Interface\Artifacts\ArtifactUIHunter	5	1024	1024	1254001
+Interface\Artifacts\ArtifactUIMageArcane	5	1024	1024	1133995
+Interface\Artifacts\ArtifactUIMonk	5	1024	1024	1254011
+Interface\Artifacts\ArtifactUIPaladin	5	1024	1024	1127060
+Interface\Artifacts\ArtifactUIPriest	5	1024	1024	1254010
+Interface\Artifacts\ArtifactUIPriestShadow	5	1024	1024	1270728
+Interface\Artifacts\ArtifactUIRogue	5	1024	1024	1137867
+Interface\Artifacts\ArtifactUIShaman	5	1024	1024	1253950
+Interface\Artifacts\ArtifactUIWarlock	5	1024	1024	1254012
+Interface\Artifacts\ArtifactUIWarrior	5	1024	1024	1137853
+Interface\Artifacts\ArtifactAnim	3	1024	1024	1593052
+Interface\Artifacts\ArtifactsHorizontal	2	256	256	1237423
+Interface\Artifacts\RelicForgePreviewTraits	2	512	512	1717764
+Interface\Artifacts\ArtifactAnim2	1	512	512	1604223
+Interface\Artifacts\ArtifactUIShadow	1	1024	1024	1401662
+Interface\Artifacts\ArtifactsVertical	1	32	256	1237424
+Interface\AubrieTestingAtlas\AubrieTestingAtlas	1	128	128	3554762
+Interface\AuctionFrame\AuctionHouse	49	1024	1024	3046538
+Interface\AuctionFrame\AuctionHouseBackgrounds	10	2048	1024	3054898
+Interface\AuctionFrame\Token	6	1024	512	1090721
+Interface\Azerite\HeartOfAzeroth	36	2048	2048	2907423
+Interface\Azerite\Azerite	22	256	1024	1850060
+Interface\Azerite\HeartOfAzeroth2	22	2048	2048	2957979
+Interface\Azerite\AzeriteCenterBGRanks	17	2048	1024	1940745
+Interface\Azerite\AzeriteTooltip	8	128	128	2145052
+Interface\Azerite\AzeriteTitanBGRanks	6	2048	2048	1949857
+Interface\Azerite\HeartOfAzerothTooltip	5	32	16	3009120
+Interface\Azerite\AzeriteTitanBGGearRanks	3	2048	1024	2127652
+Interface\Azerite\AzeriteTitanBGGlowRanks	3	2048	2048	1949859
+Interface\Azerite\AzeriteTitanBGLights	3	2048	2048	2130975
+Interface\Azerite\AzeriteReforger	2	512	256	2130730
+Interface\Azerite\AzeriteTooltipVertical	2	32	32	4211373
+Interface\Azerite\Azeritebackground	2	2048	1024	1953314
+Interface\Azerite\AzeriteCenterBGEffect	1	128	128	2147885
+Interface\Azerite\AzeriteCenterBGFillingMask	1	128	512	2149101
+Interface\Azerite\AzeriteCenterBGGold	1	64	512	2148071
+Interface\Azerite\AzeriteCenterBGMask	1	1024	1024	2147844
+Interface\Azerite\AzeriteCenterBGMaskRank5	1	1024	1024	2442270
+Interface\Azerite\AzeriteCenterBGParticles	1	128	512	2147991
+Interface\Azerite\AzeriteGoldRingRanks	1	512	512	1949861
+Interface\Azerite\AzeriteGoldRingRanks2	1	1024	1024	2394219
+Interface\Azerite\AzeriteGoldRingRanks3	1	1024	1024	2394222
+Interface\Azerite\AzeriteGoldRingRanks4	1	2048	2048	2442273
+Interface\Azerite\AzeriteTitanBGGearRanks2	1	2048	2048	2442276
+Interface\Azerite\AzeriteTitanBGGlowRanks2	1	2048	2048	2442279
+Interface\Azerite\AzeriteTitanBGLights2	1	2048	2048	2451068
+Interface\Azerite\AzeriteTitanBGRanks2	1	2048	2048	2442314
+Interface\Azerite\AzeriteTitanBGRanks3	1	2048	2048	2442325
+Interface\Azerite\AzeriteTitanBGRanks31Gear	1	2048	2048	2451029
+Interface\Azerite\AzeriteTooltipBackground	1	64	64	4211375
+Interface\BankFrame\BankFrame	7	256	256	5782246
+Interface\BankFrame\Bank	2	256	512	997675
+Interface\BankFrame\BankFrameBackground	1	256	256	5782252
+Interface\BankFrame\BankFrameVertical	1	128	256	5779392
+Interface\Barbershop\DragonRidingCustomization	16	1024	512	4636184
+Interface\Barbershop\Barbershop	4	1024	512	1076034
+Interface\Barbershop\ChihuahuaBarbershopIcon	1	256	256	6783768
+Interface\Barbershop\DragonRidingCustomizationCompanionROC	1	256	256	7525967
+Interface\Barbershop\DragonRidingCustomizationPanthera	1	256	256	7259256
+Interface\Barbershop\DragonRidingCustomizationPantheraIronHorde	1	256	256	7259716
+Interface\Barbershop\DragonRidingSGIcon	1	256	256	5340912
+Interface\BattlefieldFrame\BattlefieldMinimap	8	256	256	2103955
+Interface\BehaviorNotification\UIBehaviorNotification	15	128	128	3074451
+Interface\BehaviorNotification\UIBehaviorNotificationHorizontal	9	256	256	3074454
+Interface\BehaviorNotification\UIBehaviorNotificationVertical	6	64	256	3074457
+Interface\Buttons\128RedButton	34	512	2048	1536801
+Interface\Buttons\ScrollBarProportional	34	256	128	4032003
+Interface\Buttons\128RedButtonPart2	24	1024	512	5933889
+Interface\Buttons\MinimalScrollbarProportional	17	128	64	4331838
+Interface\Buttons\MinimalScrollbarSmallProportional	17	64	64	5142787
+Interface\buttons\redbutton2x	13	256	128	4698972
+Interface\buttons\redbuttons	13	128	64	5262907
+Interface\Buttons\128GoldRedButton	12	512	1024	3856481
+Interface\Buttons\Dropdown	10	32	512	4336006
+Interface\Buttons\ListButtons	7	512	512	922036
+Interface\Buttons\RedButtonClassic	7	512	256	6795001
+Interface\Buttons\UIFrameSliderBar	7	16	128	4187261
+Interface\Buttons\BlueGoldButton	6	256	128	1093410
+Interface\Buttons\MinimalSliderBar	6	32	128	4567914
+Interface\Buttons\UIFrameButtons	6	128	128	3151826
+Interface\Buttons\MinimalScrollbarSmallVertical	4	64	1024	5142784
+Interface\Buttons\MinimalScrollbarVertical	4	64	1024	4332072
+Interface\Buttons\RedButtonRetail	4	256	128	6794850
+Interface\Buttons\ScrollBarProportionalHorizontal	4	1024	128	4033725
+Interface\Buttons\ScrollBarProportionalVertical	4	128	1024	4008100
+Interface\Buttons\128RedButton9Sliced	3	512	512	6794983
+Interface\Buttons\UIFrameSliderBarVertical	2	32	8	4187278
+Interface\Buttons\AdventureGuideMicrobuttonAlert	1	32	32	1377275
+Interface\Buttons\UIFrameSliderBarBackground	1	16	16	4187281
+Interface\CDM\CDMAdvanced	6	512	128	7289697
+Interface\ChatFrame\ChatFrame	23	256	128	1706035
+Interface\CHATFRAME\UIChatIcon	22	256	256	4559068
+Interface\CURSOR\UICampaignQuestCursor2x	20	512	512	4624272
+Interface\CURSOR\UIImportantQuestCursor2x	20	512	512	5201666
+Interface\CURSOR\UILegendaryQuestCursor2x	20	512	512	5148916
+Interface\CURSOR\UIQuestCursor2x	20	512	512	6009167
+Interface\Cursor\Crosshair\UICampaignQuestCrosshair2x	20	512	512	6074863
+Interface\Cursor\Crosshair\UIImportantQuestCrosshair2x	20	512	512	6074860
+Interface\Cursor\Crosshair\UILegendaryQuestCrosshair2x	20	512	512	6074857
+Interface\Cursor\Crosshair\UIQuestCrosshair2x	20	512	512	6074842
+Interface\Cursor\Crosshair\UIRecurringQuestCrosshair2x	20	512	512	6074839
+Interface\Cursor\Crosshair\UIWrapperQuestCrosshair2x	20	512	512	6074836
+Interface\cursor\UIRepeatableQuestCursor2x	20	512	512	5376508
+Interface\cursor\UIWrapperQuestCursor2x	20	512	512	5376505
+Interface\CURSOR\UITransmogrifyCursor2x	11	512	256	6119960
+Interface\CURSOR\CROSSHAIR\UIInnkeeperCrosshair2x	10	512	256	6152862
+Interface\CURSOR\Crosshair\UIInspectCrosshair2x	10	512	256	6838848
+Interface\CURSOR\UIAttackCursor2x	10	512	256	6006445
+Interface\CURSOR\UIBroomCursor2x	10	512	256	6718444
+Interface\CURSOR\UIBuyCursor2x	10	512	256	5008295
+Interface\CURSOR\UICastCursor2x	10	512	256	5008297
+Interface\CURSOR\UICrosshairsCursor2x	10	512	256	6158300
+Interface\CURSOR\UICursor2x	10	512	256	4489300
+Interface\CURSOR\UICursorArchitect2x	10	512	256	7959537
+Interface\CURSOR\UICursorBastionTeleporter2x	10	512	256	7958132
+Interface\CURSOR\UICursorDisarmTrap2x	10	512	256	7958133
+Interface\CURSOR\UICursorEngineerSkin2x	10	512	256	7958135
+Interface\CURSOR\UICursorFishing2x	10	512	256	7958139
+Interface\CURSOR\UICursorGather2x	10	512	256	7958141
+Interface\CURSOR\UICursorGunner2x	10	512	256	7958143
+Interface\CURSOR\UICursorMapPin2x	10	512	256	7958145
+Interface\CURSOR\UICursorMine2x	10	512	256	7958147
+Interface\CURSOR\UICursorMissions2x	10	512	256	7958149
+Interface\CURSOR\UICursorMove2x	10	512	256	7958151
+Interface\CURSOR\UICursorPVP2x	10	512	256	7958159
+Interface\CURSOR\UICursorPetBattleGreen2x	10	512	256	7958153
+Interface\CURSOR\UICursorPetBattleYellow2x	10	512	256	7958155
+Interface\CURSOR\UICursorPetting2x	10	512	256	7958157
+Interface\CURSOR\UICursorReforge2x	10	512	256	7958161
+Interface\CURSOR\UICursorSawBlade2x	10	512	256	7958163
+Interface\CURSOR\UICursorSizeLeft2x	10	512	256	7958165
+Interface\CURSOR\UICursorSizeRight2x	10	512	256	7958192
+Interface\CURSOR\UICursorSkin2x	10	512	256	7958194
+Interface\CURSOR\UICursorSkinAlliance2x	10	512	256	7958196
+Interface\CURSOR\UICursorSkinHorde2x	10	512	256	7958198
+Interface\CURSOR\UICursorThumbsup2x	10	512	256	7958200
+Interface\CURSOR\UICursorWorkOrders2x	10	512	256	7958202
+Interface\CURSOR\UIDirectionsCursor2x	10	512	256	6158309
+Interface\CURSOR\UIDriverCursor2x	10	512	256	6914202
+Interface\CURSOR\UIGearEnchantCursor2x	10	512	256	5650059
+Interface\CURSOR\UIInnkeeperCursor2x	10	512	256	6152859
+Interface\CURSOR\UIInspectCursor2x	10	512	256	6838828
+Interface\CURSOR\UIInteractCursor2x	10	512	256	4891904
+Interface\CURSOR\UILockCursor2x	10	512	256	4954108
+Interface\CURSOR\UILootAllCursor2x	10	512	256	5008300
+Interface\CURSOR\UIMailCursor2x	10	512	256	5008302
+Interface\CURSOR\UIPaletteCursor2x	10	512	256	6718453
+Interface\CURSOR\UIPickupCursor2x	10	512	256	5159888
+Interface\CURSOR\UIPingCursor2x	10	512	256	5347561
+Interface\CURSOR\UIRepairCursor2x	10	512	256	6119904
+Interface\CURSOR\UIRepairnpcCursor2x	10	512	256	6119898
+Interface\CURSOR\UISpeakCursor2x	10	512	256	6158317
+Interface\CURSOR\UIStableMasterCursor2x	10	512	256	6161842
+Interface\CURSOR\UITrackCrosshair2x	10	512	256	6393129
+Interface\CURSOR\UITrackCursor2x	10	512	256	5204801
+Interface\CURSOR\UITrainerCursor2x	10	512	256	5008304
+Interface\CURSOR\UIVehicleCursor2x	10	512	256	6119968
+Interface\CURSOR\UIWildPetsCursor2x	10	512	256	7791861
+Interface\CURSOR\crosshair\UIDriverCrosshair2x	10	512	256	6914207
+Interface\Cursor\Crosshair\OpenhandCrosshair2x	10	512	256	6075270
+Interface\Cursor\Crosshair\UIAttackCrosshair2x	10	512	256	6075088
+Interface\Cursor\Crosshair\UIBroomCrosshair2x	10	512	256	7382286
+Interface\Cursor\Crosshair\UIBuyCrosshair2x	10	512	256	6075043
+Interface\Cursor\Crosshair\UICastCrosshair2x	10	512	256	6116529
+Interface\Cursor\Crosshair\UICrosshair2x	10	512	256	6116532
+Interface\Cursor\Crosshair\UICrosshairArchitect2x	10	512	256	7959502
+Interface\Cursor\Crosshair\UICrosshairBastionTeleporter2x	10	512	256	7958206
+Interface\Cursor\Crosshair\UICrosshairDisarmTrap2x	10	512	256	7958209
+Interface\Cursor\Crosshair\UICrosshairFishing2x	10	512	256	7958213
+Interface\Cursor\Crosshair\UICrosshairGather2x	10	512	256	7958221
+Interface\Cursor\Crosshair\UICrosshairGunner2x	10	512	256	7958223
+Interface\Cursor\Crosshair\UICrosshairMapPin2x	10	512	256	7958225
+Interface\Cursor\Crosshair\UICrosshairMine2x	10	512	256	7958227
+Interface\Cursor\Crosshair\UICrosshairMissions2x	10	512	256	7958571
+Interface\Cursor\Crosshair\UICrosshairMove2x	10	512	256	7958573
+Interface\Cursor\Crosshair\UICrosshairPVP2x	10	512	256	7958581
+Interface\Cursor\Crosshair\UICrosshairPetBattleGreen2x	10	512	256	7958575
+Interface\Cursor\Crosshair\UICrosshairPetBattleYellow2x	10	512	256	7958577
+Interface\Cursor\Crosshair\UICrosshairPetting2x	10	512	256	7958579
+Interface\Cursor\Crosshair\UICrosshairReforge2x	10	512	256	7958583
+Interface\Cursor\Crosshair\UICrosshairSawBlade2x	10	512	256	7958585
+Interface\Cursor\Crosshair\UICrosshairSizeLeft2x	10	512	256	7958587
+Interface\Cursor\Crosshair\UICrosshairSizeRight2x	10	512	256	7958589
+Interface\Cursor\Crosshair\UICrosshairSkin2x	10	512	256	7958594
+Interface\Cursor\Crosshair\UICrosshairSkinAlliance2x	10	512	256	7958603
+Interface\Cursor\Crosshair\UICrosshairSkinHorde2x	10	512	256	7958610
+Interface\Cursor\Crosshair\UICrosshairThumbsup2x	10	512	256	7958619
+Interface\Cursor\Crosshair\UICrosshairWorkOrders2x	10	512	256	7958632
+Interface\Cursor\Crosshair\UIGearEnchantCrosshair2x	10	512	256	6116631
+Interface\Cursor\Crosshair\UIInteractCrosshair2x	10	512	256	6075055
+Interface\Cursor\Crosshair\UILockCrosshair2x	10	512	256	6075469
+Interface\Cursor\Crosshair\UILootAllCrosshair2x	10	512	256	6116514
+Interface\Cursor\Crosshair\UIMailCrosshair2x	10	512	256	6075016
+Interface\Cursor\Crosshair\UIOpenhandCrosshair2x	10	512	256	6075273
+Interface\Cursor\Crosshair\UIOpenhandglowCrosshair2x	10	512	256	6075276
+Interface\Cursor\Crosshair\UIPaletteCrosshair2x	10	512	256	7380706
+Interface\Cursor\Crosshair\UIPickLockCrosshair2x	10	512	256	6075466
+Interface\Cursor\Crosshair\UIPickupCrosshair2x	10	512	256	6075058
+Interface\Cursor\Crosshair\UIQuestinteractCrosshair2x	10	512	256	6075065
+Interface\Cursor\Crosshair\UIRepairCrosshair2x	10	512	256	6119907
+Interface\Cursor\Crosshair\UIRepairnpcCrosshair2x	10	512	256	6119901
+Interface\Cursor\Crosshair\UIStableMasterCrosshair2x	10	512	256	6161863
+Interface\Cursor\Crosshair\UITaxiCrosshair2x	10	512	256	6075030
+Interface\Cursor\Crosshair\UITrainerCrosshair2x	10	512	256	6075035
+Interface\Cursor\Crosshair\UITransmogrifyCrosshair2x	10	512	256	6119963
+Interface\Cursor\Crosshair\UIVehicleCrosshair2x	10	512	256	6119971
+Interface\Cursor\OpenhandCursor2x	10	512	256	6033665
+Interface\Cursor\UIPickLockCursor2x	10	512	256	6075457
+Interface\Cursor\UIResizeCursor2x	10	512	256	6726947
+Interface\Cursor\UITaxiCursor2x	10	512	256	6075027
+Interface\Cursor\crosshair\UIGrabbinghandCrosshair2x	10	512	256	6727029
+Interface\cursor\UIAxeCursor2x	10	512	256	7704507
+Interface\cursor\UIGrabbinghandCursor2x	10	512	256	6727026
+Interface\cursor\UIHoldinghandCursor2x	10	512	256	6727032
+Interface\cursor\UIOpenhandCursor2x	10	512	256	5196718
+Interface\cursor\UIOpenhandglowCursor2x	10	512	256	5224859
+Interface\cursor\UIQuestinteractCursor2x	10	512	256	5196721
+Interface\cursor\crosshair\UIAxeCrosshair2x	10	512	256	7704509
+Interface\cursor\crosshair\UIHoldinghandCrosshair2x	10	512	256	6727202
+Interface\CURSOR\UIItemCursor2x	5	256	256	4627473
+Interface\Calendar\Calendar	1	128	128	986189
+Interface\CameraGuy\CameraGuyAssets	34	256	256	3307666
+Interface\CastingBar\UICastingBar	37	512	256	4505182
+Interface\CastingBar\UICastingBar2x	36	1024	512	4505194
+Interface\CastingBar\UICastingBarFX	22	1024	512	4549775
+Interface\CastingBar\UICastingBarChannelMask	1	128	128	4550462
+Interface\CastingBar\UICastingBarCraftMask	1	512	32	4549874
+Interface\CastingBar\UICastingBarFullMask	1	512	32	4550035
+Interface\CastingBar\UICastingBarStandardEnergyMask	1	420	24	4550359
+Interface\CastingBar\UICastingBarStandardFlipbook	1	1024	256	4549096
+Interface\Challenges\ChallengeModeHud	19	1024	512	1061072
+Interface\Challenges\ChallengeMode	14	1024	1024	1336637
+Interface\Challenges\ChallengeModeRunes	13	1024	1024	1337560
+Interface\Challenges\ChallengeModeTab	11	2048	1024	2134158
+Interface\Challenges\ChallengeModeMedals	6	512	512	5220977
+Interface\CharacterSelection\TimerunningGlues	15	2048	2048	5735000
+Interface\CharacterSelection\TimerunningGluesLegion	14	2048	1024	7333277
+Interface\CharacterSelection\TimerunningFX	7	1024	1024	5755614
+Interface\CharacterSelection\CharacterSelectionHordeAllianceIcon	2	64	64	3061439
+Interface\CharacterSelection\CharacterSelectionAssets	1	512	128	5216552
+Interface\CharacterSelection\TimerunningFXActiveEventMask	1	512	512	5772713
+Interface\CharacterSelection\TimerunningFXButtonMask	1	256	256	5755628
+Interface\CharacterSelection\TimerunningFXFixedSizeFrameMask	1	512	512	5761492
+Interface\CharacterSelection\TimerunningFXFlipbook	1	2048	2048	5755612
+Interface\CharacterSelection\TimerunningFXFrameMask	1	128	128	5758112
+Interface\CharacterSelection\TimerunningFXTopHUDMask	1	512	512	5875463
+Interface\Characterframe\UIFrameCharacterParty	6	64	256	4187221
+Interface\Characterframe\UIFrameCharacterPartyVertical	2	128	32	4187257
+Interface\CharacterFrame\EquipmentManager	1	32	32	1585761
+Interface\Characterframe\UIFrameCharacterPartyBackground	1	32	32	4187254
+Interface\ChromieTime\ChromieTimeUI	25	2048	2048	3489247
+Interface\Clickcast\ClickCast	5	512	512	4238849
+Interface\Collections\UICampCollection	18	1024	1024	6375814
+Interface\Collections\UICampCollection2x	18	2048	2048	6375817
+Interface\Collections\Collections	17	512	512	984826
+Interface\Collections\CollectionsBackgroundTile	1	256	256	984835
+Interface\Common\CommonDropdown	52	512	256	5390329
+Interface\Common\CommonDropdown2x	52	1024	512	5412379
+Interface\Common\VoiceChat	41	512	256	1677861
+Interface\Common\CommonIcons	34	2048	1024	3487944
+Interface\Common\OptionsLanguages	30	1024	1024	5454851
+Interface\Common\CommonButtonTertiary	24	256	256	5534021
+Interface\Common\CommonButtonTertiary2x	24	512	512	5534024
+Interface\Common\ParchmentPopup	14	1024	1024	2460936
+Interface\Common\CommonButtonAssets	7	128	64	7152002
+Interface\Common\CommonButtonAssets2x	7	256	128	7152005
+Interface\Common\CurrencyWindow	7	1024	512	5882640
+Interface\Common\CommonDropdownSettings	6	128	64	7518377
+Interface\Common\CommonDropdownSettings2x	6	256	128	7518368
+Interface\Common\CommonDropdownShareToChat	6	128	64	7951648
+Interface\Common\CommonDropdownShareToChat2x	6	256	128	7951658
+Interface\Common\CommonForms	6	512	256	3488277
+Interface\Common\CommonSearch	6	256	128	3281887
+Interface\Common\CommonButtons	5	1024	1024	3534438
+Interface\Common\Search	5	512	128	1047875
+Interface\Common\XPBarAnim	5	128	64	1098846
+Interface\Common\CommonButtonsDropdown	4	64	64	4496242
+Interface\Common\CommonButtonGreenGlow	3	256	64	4927890
+Interface\Common\CommonButtonGreenGlowHorizontal	3	16	128	4952341
+Interface\Common\CommonButtonList	3	128	32	8033673
+Interface\Common\CommonButtonList2x	3	256	64	8033671
+Interface\Common\CommonCoinbox	3	32	128	4701877
+Interface\Common\CommonCurrencybox	3	32	128	4701880
+Interface\Common\CommonSideTab	3	128	128	8033669
+Interface\Common\CommonSideTab2x	3	256	256	8033667
+Interface\common\MinimalCheckbox	3	64	64	4614134
+Interface\Common\CommonSearchBar	2	64	32	7523984
+Interface\Common\CommonSearchBar2x	2	128	64	7524021
+Interface\COMMON\FavoritesIcon	1	32	32	922035
+Interface\Common\BlueMenuRing	1	128	128	922034
+Interface\Common\CommonCheckbox	1	32	32	2565635
+Interface\Common\CommonCurrencyBoxAssets	1	32	32	7368705
+Interface\Common\CommonCurrencyBoxAssets2x	1	64	64	7368707
+Interface\Common\CommonIconMask	1	64	64	2922100
+Interface\Common\CommonInsideFrame	1	128	128	8033665
+Interface\Common\CommonInsideFrame2x	1	256	256	8033663
+Interface\Common\CommonLoadingSpinnerCircle	1	512	512	4861554
+Interface\Common\CommonMaskCircle	1	256	256	5757702
+Interface\Common\CommonMaskSemicircleLeft	1	256	256	5752111
+Interface\Common\CommonMaskSemicircleRight	1	256	256	5752114
+Interface\Common\CommonRoundHighlight	1	128	128	2962127
+Interface\Common\InsetShadow	1	512	512	1412307
+Interface\ContainerFrame\Bags	28	512	256	969828
+Interface\ContainerFrame\BagSlots2x	10	512	128	4691255
+Interface\ContainerFrame\BagsItemBankSlot2x	1	64	64	4731887
+Interface\ContainerFrame\BagsItemSlot2x	1	64	64	4701874
+Interface\ContainerFrame\CosmeticIconBorder	1	128	128	3892705
+Interface\CorruptedItems\CorruptedTooltip	7	128	128	3176481
+Interface\CorruptedItems\CorruptedCharacterSheet	3	256	128	3176469
+Interface\CorruptedItems\CorruptedCleanseReforger	3	512	512	3174636
+Interface\CorruptedItems\CorruptedTooltipVertical	2	32	32	4211377
+Interface\CorruptedItems\CorruptedInventoryIcon	1	128	128	3176475
+Interface\CorruptedItems\CorruptedTooltipBackground	1	64	64	4211393
+Interface\CovenantChoice\CovenantChoiceCelebration	20	1024	512	3743728
+Interface\CovenantChoice\CovenantChoiceUI	14	512	2048	3533320
+Interface\CovenantChoice\CovenantChoiceOfferingsKyrian	9	1024	1024	3533392
+Interface\CovenantChoice\CovenantChoiceOfferingsNecrolords	9	1024	1024	3641162
+Interface\CovenantChoice\CovenantChoiceOfferingsNightFae	9	1024	1024	3641160
+Interface\CovenantChoice\CovenantChoiceOfferingsVenthyr	9	1024	1024	3533399
+Interface\CovenantChoice\CovenantChoiceScrollingBackgroundNecrolords	2	2048	2048	3533413
+Interface\CovenantChoice\CovenantChoiceScrollingBackgroundKyrian	1	2048	1024	3533406
+Interface\CovenantChoice\CovenantChoiceScrollingBackgroundNightFae	1	2048	1024	3533416
+Interface\CovenantChoice\CovenantChoiceScrollingBackgroundVenthyr	1	2048	1024	3533409
+Interface\CovenantChoice\CovenantChoiceUIMask	1	1024	1024	3562818
+Interface\CovenantRenown\CovenantRenownUI	20	1024	512	3893175
+Interface\CovenantRenown\CovenantRenownVenthyr	18	2048	512	3893178
+Interface\CovenantRenown\CovenantRenownNecrolord	17	2048	1024	3893184
+Interface\CovenantRenown\CovenantRenownKyrian	16	1024	1024	3893187
+Interface\CovenantRenown\CovenantRenownNightfae	16	1024	1024	3893181
+Interface\CovenantRenown\DragonflightMajorFactionsCentaur	8	1024	1024	4726580
+Interface\CovenantRenown\DragonflightMajorFactionsDream	8	1024	1024	5389682
+Interface\CovenantRenown\DragonflightMajorFactionsExpedition	8	1024	1024	4726588
+Interface\CovenantRenown\DragonflightMajorFactionsNiffen	8	1024	1024	5104078
+Interface\CovenantRenown\DragonflightMajorFactionsPlunderstorm	8	1024	1024	5607489
+Interface\CovenantRenown\DragonflightMajorFactionsTuskarr	8	1024	1024	4726586
+Interface\CovenantRenown\DragonflightMajorFactionsValdrakken	8	1024	1024	4726583
+Interface\CovenantRenown\TheWarWithinMajorFactionsCandle	8	1024	1024	5931776
+Interface\CovenantRenown\TheWarWithinMajorFactionsFlame	8	1024	1024	5931813
+Interface\CovenantRenown\TheWarWithinMajorFactionsKaresh	8	1024	1024	6917685
+Interface\CovenantRenown\TheWarWithinMajorFactionsManaforgeVandals	8	1024	1024	7241931
+Interface\CovenantRenown\TheWarWithinMajorFactionsNightfall	8	1024	1024	6660921
+Interface\CovenantRenown\TheWarWithinMajorFactionsRocket	8	1024	1024	6252696
+Interface\CovenantRenown\TheWarWithinMajorFactionsStars	8	1024	1024	6351802
+Interface\CovenantRenown\TheWarWithinMajorFactionsStorm	8	1024	1024	5930263
+Interface\CovenantRenown\TheWarWithinMajorFactionsWeb	8	1024	1024	5931967
+Interface\CovenantRenown\CovenantRenownHexagonMask	1	64	64	3893512
+Interface\CovenantRenown\CovenantRenownScrollMask	1	1024	128	3894493
+Interface\CovenantRenown\DragonflightMajorFactionsCentaurBackground	1	1024	1024	4726196
+Interface\CovenantRenown\DragonflightMajorFactionsDreamBackground	1	1024	1024	5389679
+Interface\CovenantRenown\DragonflightMajorFactionsExpeditionBackground	1	1024	1024	4748832
+Interface\CovenantRenown\DragonflightMajorFactionsNiffenBackground	1	1024	1024	5104071
+Interface\CovenantRenown\DragonflightMajorFactionsPlunderstormBackground	1	1024	1024	5607429
+Interface\CovenantRenown\DragonflightMajorFactionsTuskarrBackground	1	1024	1024	4726203
+Interface\CovenantRenown\DragonflightMajorFactionsValdrakkenBackground	1	1024	1024	4726199
+Interface\CovenantRenown\TheWarWithinMajorFactionsCandleBackground	1	1024	1024	5931797
+Interface\CovenantRenown\TheWarWithinMajorFactionsFlameBackground	1	1024	1024	5931808
+Interface\CovenantRenown\TheWarWithinMajorFactionsKareshBackground	1	1024	1024	6917688
+Interface\CovenantRenown\TheWarWithinMajorFactionsManaforgeVandalsBackground	1	1024	1024	7241933
+Interface\CovenantRenown\TheWarWithinMajorFactionsNightfallBackground	1	1024	1024	6660934
+Interface\CovenantRenown\TheWarWithinMajorFactionsRocketBackground	1	1024	1024	6252693
+Interface\CovenantRenown\TheWarWithinMajorFactionsStarsBackground	1	1024	1024	6351645
+Interface\CovenantRenown\TheWarWithinMajorFactionsStormBackground	1	1024	1024	5930260
+Interface\CovenantRenown\TheWarWithinMajorFactionsWebBackground	1	1024	1024	5931849
+Interface\CovenantRenown\UIJourneysDelverewardiconringMask	1	64	64	7703587
+Interface\CovenantRenown\UIJourneysDelverewardiconsquareMask	1	64	64	7703610
+Interface\CovenantRenown\uijourneysdelverewardiconoctagonMask	1	64	64	7703585
+Interface\covenantRenown\UIJourneysScrollMask	1	512	512	7725419
+Interface\covenantRenown\UIJourneysScrollMask2x	1	1024	1024	7725423
+Interface\CovenantSanctum\CovenantSanctumNightfae	21	2048	1024	3586254
+Interface\CovenantSanctum\CovenantSanctumNecrolord	20	2048	1024	3640934
+Interface\CovenantSanctum\CovenantSanctumKyrian	18	2048	1024	3546365
+Interface\CovenantSanctum\CovenantSanctumVenthyr	17	2048	1024	3586251
+Interface\CovenantSanctum\CovenantSanctumUI	12	1024	512	3546362
+Interface\CovenantSanctum\CovenantSanctumReservoirTiles	2	2048	512	3948795
+Interface\CovenantSanctum\CovenantSanctumReservoirTiles2	1	512	1024	3949622
+Interface\Credits\CreditsScreenAssets	7	512	2048	3794769
+Interface\Credits\CreditsScreenBackground0WOW	1	512	512	3804618
+Interface\Credits\CreditsScreenBackground10TheWarWithin	1	512	512	5703596
+Interface\Credits\CreditsScreenBackground11Midnight	1	512	512	7242873
+Interface\Credits\CreditsScreenBackground1BC	1	512	512	3794799
+Interface\Credits\CreditsScreenBackground2WOTLK	1	512	512	3804676
+Interface\Credits\CreditsScreenBackground3Cataclysm	1	512	512	3804682
+Interface\Credits\CreditsScreenBackground4MOP	1	512	512	3804688
+Interface\Credits\CreditsScreenBackground5WOD	1	512	512	3804696
+Interface\Credits\CreditsScreenBackground6Legion	1	512	512	3794855
+Interface\Credits\CreditsScreenBackground7BFA	1	512	512	3804699
+Interface\Credits\CreditsScreenBackground8Shadowlands	1	512	512	3794893
+Interface\Credits\CreditsScreenBackground9Dragonflight	1	512	512	4547578
+Interface\Credits\CreditsScreenKeyart0WOW	1	2048	1024	3804588
+Interface\Credits\CreditsScreenKeyart10TheWarWithin	1	2048	1024	5703593
+Interface\Credits\CreditsScreenKeyart11Midnight	1	2048	1024	7242870
+Interface\Credits\CreditsScreenKeyart1BC	1	2048	1024	3794944
+Interface\Credits\CreditsScreenKeyart2WOTLK	1	2048	1024	3804665
+Interface\Credits\CreditsScreenKeyart3Cataclysm	1	2048	1024	3804679
+Interface\Credits\CreditsScreenKeyart4MOP	1	2048	1024	3804685
+Interface\Credits\CreditsScreenKeyart5WOD	1	2048	1024	3804693
+Interface\Credits\CreditsScreenKeyart6Legion	1	2048	1024	3794988
+Interface\Credits\CreditsScreenKeyart7BFA	1	2048	1024	3804702
+Interface\Credits\CreditsScreenKeyart8Shadowlands	1	2048	1024	3795023
+Interface\Credits\CreditsScreenKeyart9Dragonflight	1	2048	1024	4547575
+Interface\Crosshair\UICrosshairsCrosshair2x	10	512	256	6158302
+Interface\Crosshair\UIDirectionsCrosshair2x	10	512	256	6158314
+Interface\Crosshair\UISpeakCrosshair2x	10	512	256	6158312
+Interface\Curosr\Crosshair\UIResizeCrosshair2x	10	512	256	6726950
+Interface\Dastardlyduo\Dastardlyduo	21	512	256	6717956
+Interface\Dastardlyduo\Dastardlyduo2x	21	1024	512	6717959
+Interface\Delves\DelvesDashboard	20	1024	1024	5898979
+Interface\Delves\110DelvesEntranceBackgrounds	13	2048	2048	5882643
+Interface\Delves\120DelvesEntranceBackgrounds	11	2048	2048	7291407
+Interface\Delves\ScenarioDelves	9	512	256	5882646
+Interface\Delves\ScenarioDelves2x	9	1024	512	5882648
+Interface\Delves\DelvesBountifulAnimation	5	1024	1024	5912346
+Interface\Delves\121DelvesEntranceBackgrounds	4	2048	1024	8171905
+Interface\Delves\111DelvesEntranceBackgrounds	3	2048	512	6339110
+Interface\Delves\DelvesEntranceUI	3	128	128	5911407
+Interface\Delves\LairbuttonAssets	3	128	128	7975803
+Interface\delves\112DelvesEntranceBackgrounds	2	1024	1024	7082445
+Interface\Delves\DelvesCuriosIconBorder	1	128	128	5917397
+Interface\DialogFrame\UIFrameDialogBox	6	64	256	4190634
+Interface\DialogFrame\UIFrameDialogBoxVertical	2	128	32	4190636
+Interface\DialogFrame\Colorpicker	1	64	256	5479552
+Interface\DialogFrame\UIFrameDialogBoxBackground	1	64	64	4190639
+Interface\DialogFrame\UIFrameDialogBoxBackgroundDark	1	64	64	6839810
+Interface\DialogFrame\UIFrameDiamondMetalBorder	1	128	128	6795680
+Interface\DialogFrame\UIFrameDiamondMetalBorder2x	1	256	256	6851310
+Interface\DialogFrame\UIFrameDiamondMetalClassicBorder	1	128	128	6795677
+Interface\DialogNew\UIDialogNew	8	1024	1024	4991961
+Interface\DougTestAtlas\DougTestAtlas	1	128	128	6718763
+Interface\DressUpFrame\DressingRoom	25	512	512	4235889
+Interface\DressUpFrame\DressingRoomDeathKnight	1	512	512	1696321
+Interface\DressUpFrame\DressingRoomDemonHunter	1	512	512	1696335
+Interface\DressUpFrame\DressingRoomDruid	1	512	512	1696336
+Interface\DressUpFrame\DressingRoomEvoker	1	512	512	4713666
+Interface\DressUpFrame\DressingRoomHunter	1	512	512	1696337
+Interface\DressUpFrame\DressingRoomMage	1	512	512	1696338
+Interface\DressUpFrame\DressingRoomMonk	1	512	512	1696339
+Interface\DressUpFrame\DressingRoomPaladin	1	512	512	1696340
+Interface\DressUpFrame\DressingRoomPriest	1	512	512	1696341
+Interface\DressUpFrame\DressingRoomRogue	1	512	512	1696342
+Interface\DressUpFrame\DressingRoomShaman	1	512	512	1696343
+Interface\DressUpFrame\DressingRoomWarlock	1	512	512	1696344
+Interface\DressUpFrame\DressingRoomWarrior	1	512	512	1696347
+Interface\Durability\DeathRecap	3	512	256	1089820
+Interface\Editmode\EditModeUI	10	32	256	4554359
+Interface\Editmode\EditModeUIVertical	4	128	16	4554389
+Interface\Editmode\EditModeUIHighlightBackground	1	16	16	4554383
+Interface\Editmode\EditModeUISelectedBackground	1	16	16	4554386
+Interface\EncounterJournal\LootTab	7	256	128	1393061
+Interface\EncounterJournal\AdventureGuide	6	512	512	1115847
+Interface\EncounterJournal\DungeonJournal	5	512	256	3774150
+Interface\EncounterJournal\DungeonJournalTierBackgrounds4	4	2048	1024	2175186
+Interface\EncounterJournal\AdventureGuideTutorials	2	1024	512	7350791
+Interface\EncounterJournal\DungeonJournalTierBackgrounds1	2	1024	1024	2175177
+Interface\EncounterJournal\DungeonJournalTierBackgrounds2	2	1024	1024	2175180
+Interface\EncounterJournal\DungeonJournalTierBackgrounds3	2	1024	1024	2175183
+Interface\EncounterJournal\DungeonJournalTierBackgrounds5	2	1024	1024	6022839
+Interface\EncounterJournal\LootTabBackground	2	1024	512	1495388
+Interface\Events\BrewfestPlates	8	512	512	2923990
+Interface\ExtraButton\GarrZoneAbilities	10	1024	1024	3532453
+Interface\ExtraButton\ZoneAbilitiesShadowlands	8	1024	512	3532258
+Interface\ExtraButton\ExtraButtonStorm	4	1024	512	4861471
+Interface\ExtraButton\ExtraButtonCypher	3	512	512	4328586
+Interface\ExtraButton\ExtraButtonAir	1	512	256	4880063
+Interface\ExtraButton\ExtraButtonFire	1	512	256	4880066
+Interface\ExtraButton\ExtraButtonGeneric	1	256	128	4391622
+Interface\ExtraButton\ExtraButtonNerubian	1	512	256	5907240
+Interface\ExtraButton\ExtraButtonTorghast	1	512	256	4191854
+Interface\ExtraButton\ExtraButtonWater	1	512	256	4880069
+Interface\FontStyles\FontStyleBlueGradient	1	128	128	1137512
+Interface\FontStyles\FontStyleGarrisons	1	256	256	1137513
+Interface\FontStyles\FontStyleIronHordeMetal	1	256	256	1137514
+Interface\FontStyles\FontStyleLegion	1	256	256	1137515
+Interface\FontStyles\FontStyleMetal	1	256	256	1137516
+Interface\FontStyles\FontStyleParchment	1	256	256	1137510
+Interface\FrameGeneral\UIFrameDragonflight	22	1024	1024	4699152
+Interface\FrameGeneral\UIFrameKyrian	19	1024	1024	3550879
+Interface\FrameGeneral\UIFrameMarine	19	1024	1024	2921656
+Interface\FrameGeneral\UIFrameNecrolord	19	1024	1024	3634720
+Interface\FrameGeneral\UIFrameNightFae	19	1024	1024	3634708
+Interface\FrameGeneral\UIFrameVenthyr	19	1024	1024	3634714
+Interface\FrameGeneral\UIFrameTheWarWithin	18	1024	2048	5873682
+Interface\FrameGeneral\UIFrameAlliance	17	1024	1024	2141209
+Interface\FrameGeneral\UIFrameHorde	17	1024	1024	2139053
+Interface\FrameGeneral\UIFrameBars	16	256	256	2139076
+Interface\FrameGeneral\UIFrameMechagon	16	1024	1024	3025298
+Interface\FrameGeneral\UIFrameNeutral	16	1024	1024	2142239
+Interface\FrameGeneral\UIFrameMidnight	14	1024	2048	7318371
+Interface\FrameGeneral\UIFrameBossPortrait	11	256	1024	5747232
+Interface\FrameGeneral\UIFrameBossPortrait2x	11	512	2048	5747235
+Interface\FrameGeneral\UIFrameOribos	10	256	1024	3507671
+Interface\FrameGeneral\UIFramePlunderstorm	9	256	1024	5607571
+Interface\FrameGeneral\GeneralFrameInsetBorders	8	64	32	1094008
+Interface\FrameGeneral\UIFrameHorizontal	7	256	128	1723833
+Interface\FrameGeneral\UIFrameMetal2x	7	512	512	2406979
+Interface\FrameGeneral\CharacterUpdateInnerFrame	6	64	256	5201895
+Interface\FrameGeneral\CharacterUpdateInnerFrameSelected	6	64	256	5201904
+Interface\FrameGeneral\GraphicSectionTabFrame	6	64	256	5012717
+Interface\FrameGeneral\UIFrameDiamondMetal2x	6	256	1024	3056750
+Interface\FrameGeneral\UIFrameGenericMetal2	6	1024	512	3761343
+Interface\FrameGeneral\UIFrameTabs	6	64	256	4707839
+Interface\FrameGeneral\UIFrameExpanded	5	512	512	7558849
+Interface\FrameGeneral\UIFrameLegionArtifact	5	2048	2048	6989899
+Interface\FrameGeneral\UIFrameGenericMetal	4	256	256	2966265
+Interface\FrameGeneral\UIFrameHiRes	4	512	256	1724799
+Interface\FrameGeneral\UIFrameVertical	4	64	256	1723832
+Interface\FrameGeneral\GeneralFrameInsetBordersHorizontal	3	64	32	1094009
+Interface\FrameGeneral\UIFrameDiamondMetalHeader2x	3	256	512	3058483
+Interface\FrameGeneral\UIFrameRoleIcons	3	128	32	2202478
+Interface\FrameGeneral\UIFrameSimpleMetal	3	128	256	2325372
+Interface\FrameGeneral\CharacterUpdateInnerFrameSelectedVertical	2	32	16	5201901
+Interface\FrameGeneral\CharacterUpdateInnerFrameVertical	2	32	16	5201898
+Interface\FrameGeneral\GraphicSectionTabFrameVertical	2	128	32	5012720
+Interface\FrameGeneral\UIFrameAllianceVertical	2	64	256	2142318
+Interface\FrameGeneral\UIFrameBackground	2	64	32	4700695
+Interface\FrameGeneral\UIFrameDiamondMetalVertical2x	2	512	128	3056755
+Interface\FrameGeneral\UIFrameDragonflightVertical	2	64	256	4699292
+Interface\FrameGeneral\UIFrameGenericMetal2Vertical	2	512	1024	3761345
+Interface\FrameGeneral\UIFrameGenericMetalVertical	2	64	256	2966269
+Interface\FrameGeneral\UIFrameHiResHorizontal	2	512	128	1724801
+Interface\FrameGeneral\UIFrameHiResVertical	2	64	512	1724800
+Interface\FrameGeneral\UIFrameHordeVertical	2	64	256	2139056
+Interface\FrameGeneral\UIFrameKyrianVertical	2	64	256	3550885
+Interface\FrameGeneral\UIFrameMarineVertical	2	64	256	2921662
+Interface\FrameGeneral\UIFrameMechagonVertical	2	64	256	3025304
+Interface\FrameGeneral\UIFrameMetalHorizontal2x	2	64	256	2406987
+Interface\FrameGeneral\UIFrameMetalVertical2x	2	512	32	2406984
+Interface\FrameGeneral\UIFrameNecrolordVertical	2	64	256	3634722
+Interface\FrameGeneral\UIFrameNeutralVertical	2	64	256	2142370
+Interface\FrameGeneral\UIFrameNightFaeVertical	2	64	256	3634710
+Interface\FrameGeneral\UIFrameOribosVertical	2	64	256	3507725
+Interface\FrameGeneral\UIFramePlunderstormVertical	2	64	256	5607574
+Interface\FrameGeneral\UIFrameVenthyrVertical	2	64	256	3634716
+Interface\FrameGeneral\UICommonBackgrounds	1	256	256	8198947
+Interface\FrameGeneral\UIFrameAllianceBackground	1	256	256	2142253
+Interface\FrameGeneral\UIFrameChamfered	1	256	256	5735541
+Interface\FrameGeneral\UIFrameDelvesnotificationframe	1	512	128	7117980
+Interface\FrameGeneral\UIFrameDelvesnotificationframe2x	1	1024	256	7117987
+Interface\FrameGeneral\UIFrameDragonflightBackground	1	256	256	4699279
+Interface\FrameGeneral\UIFrameExpandedMask	1	216	106	7939244
+Interface\FrameGeneral\UIFrameHordeBackground	1	256	256	2139059
+Interface\FrameGeneral\UIFrameIconBorder	1	128	128	2443037
+Interface\FrameGeneral\UIFrameIconMask	1	64	64	2443038
+Interface\FrameGeneral\UIFrameKyrianBackground	1	256	256	3550882
+Interface\FrameGeneral\UIFrameMarineBackground	1	256	256	2921659
+Interface\FrameGeneral\UIFrameMechagonBackground	1	256	256	3025300
+Interface\FrameGeneral\UIFrameMidnightBackground	1	256	256	7318373
+Interface\FrameGeneral\UIFrameNecrolordBackground	1	256	256	3634724
+Interface\FrameGeneral\UIFrameNeutralBackground	1	256	256	2142322
+Interface\FrameGeneral\UIFrameNightFaeBackground	1	256	256	3634712
+Interface\FrameGeneral\UIFrameOribosBackground	1	256	256	3507722
+Interface\FrameGeneral\UIFrameSimpleMetalVertical	1	128	64	2325375
+Interface\FrameGeneral\UIFrameTheWarWithinBackground	1	256	256	5874260
+Interface\FrameGeneral\UIFrameVenthyrBackground	1	256	256	3634718
+Interface\Friends\UIFriends	59	1024	512	7653552
+Interface\Friends\UIFriends2x	59	2048	1024	7653554
+Interface\FriendsFrame\BattleNetClientIcon	21	256	128	4559107
+Interface\FriendsFrame\FriendsList	16	512	64	1524890
+Interface\FriendsFrame\WowshareTextures	15	256	256	1092194
+Interface\FriendsFrame\SocialQueuing	8	512	128	1416467
+Interface\FriendsFrame\SocialQueuingToast	8	512	64	1537274
+Interface\FriendsFrame\UIFrameFriendToast	6	32	128	4188844
+Interface\FriendsFrame\UIFrameFriendsToastVertical	2	64	16	4188847
+Interface\FriendsFrame\FriendsListFavorite	1	32	32	2923258
+Interface\FriendsFrame\UIFrameFriendsToastBackground	1	64	64	4188850
+Interface\GMChat\UIFrameGMChat	15	32	128	4235374
+Interface\GMChat\UIFrameGMChatVertical	4	32	16	4235379
+Interface\GMChat\UIFrameGMChatWatermark	1	512	256	4546803
+Interface\Gamepad\GamepadGeneric	64	512	512	4755324
+Interface\Gamepad\GamepadShp	36	512	256	4755342
+Interface\Gamepad\GamepadLtr	23	512	256	4755336
+Interface\Gamepad\GamepadRev	23	512	256	4755339
+Interface\Garrison\AdventureMissionsFrame	88	1024	2048	3463360
+Interface\Garrison\GarrisonMissionUI2	78	1024	1024	952657
+Interface\Garrison\GarrisonBuildingUI	64	1024	512	939604
+Interface\Garrison\GarrisonLandingPage	47	2048	512	982840
+Interface\Garrison\GarrisonMissionUI1	46	512	1024	952656
+Interface\Garrison\GarrisonFollowerSpecIcons	41	512	512	1394864
+Interface\Garrison\GarrisonMissionTypeIcons	32	512	512	1000173
+Interface\Garrison\MobileAppIcons	32	1024	1024	1450460
+Interface\Garrison\AllianceGarrisonTier1	28	512	256	1003737
+Interface\Garrison\ShadowlandsLandingPage	28	2048	1024	3581673
+Interface\Garrison\HordeGarrisonTier1	26	512	256	983024
+Interface\Garrison\GarrisonShipMapIcons	25	512	512	1118732
+Interface\Garrison\OrderHallTalents	21	512	512	1360815
+Interface\Garrison\AllianceGarrisonTier2	20	512	256	1029033
+Interface\Garrison\AllianceGarrisonTier3	20	512	512	1029035
+Interface\Garrison\HordeGarrisonTier2	20	512	256	1035016
+Interface\Garrison\HordeGarrisonTier3	20	512	256	1035017
+Interface\Garrison\GarrisonMissionUIHorizontal	19	256	1024	952658
+Interface\Garrison\TheWarWithinLandingPage	19	1024	1024	5932322
+Interface\Garrison\GarrisonMissionLocationBattleForAzerothListBgs	17	2048	1024	2167341
+Interface\Garrison\OrderHallLandingButtonCovenants	16	512	256	3546880
+Interface\Garrison\ClassHallFrame	15	512	512	1450464
+Interface\Garrison\AllianceBfAMissionFrame	14	512	512	2147922
+Interface\Garrison\GarrisonFollowerClassIcons	14	256	256	1000176
+Interface\Garrison\HordeBfAMissionFrame	14	512	512	2147915
+Interface\Garrison\LegionMissionMapOrderHalls	14	512	256	1363154
+Interface\Garrison\GarrisonLootFX	12	512	512	984952
+Interface\Garrison\GarrisonUIAtlas	12	256	512	939608
+Interface\Garrison\AdventureMissionsBoardMaw	10	1024	1024	4005514
+Interface\Garrison\ClassHallUI	10	256	512	1450466
+Interface\Garrison\LegionMission	10	256	256	1384099
+Interface\Garrison\GarrisonMissionLocationLegionListBgs	8	1024	1024	1395268
+Interface\Garrison\GarrisonMissionLocationListBgs	8	1024	1024	1048254
+Interface\Garrison\GarrisonToast	8	512	512	952639
+Interface\Garrison\BfAMissionListIcons	7	256	256	2060018
+Interface\Garrison\GarrisonMissionUIVertical	7	512	256	952660
+Interface\Garrison\GarrisonMonuments	7	512	128	984489
+Interface\Garrison\TalenTreeAlliance	7	512	1024	2176586
+Interface\Garrison\TalentTreeHordeAlliance	7	512	1024	2130707
+Interface\Garrison\DelvesCompanionPanel	6	1024	512	5868087
+Interface\Garrison\LegionMissionMap	6	256	256	1360653
+Interface\Garrison\ShipyardNavalMap02	6	1024	1024	1118660
+Interface\Garrison\AdventureMissionsFrameHorizontal	5	256	128	3463384
+Interface\Garrison\AdventureMissionsFrameVert	5	128	256	3463363
+Interface\Garrison\ClassHallMissionListIcons	5	256	256	1451401
+Interface\Garrison\OrderHallLandingButtonMidnight	5	512	128	7830584
+Interface\Garrison\AdventureMissionsFrame2	4	1024	1024	3795571
+Interface\Garrison\GarrisonCurrencyIcons	4	128	128	952638
+Interface\Garrison\GarrisonMapFrostfirePlots	4	256	256	1036046
+Interface\Garrison\GarrisonMapShadowmoonPlots	4	256	256	939607
+Interface\Garrison\OrderHallCommandBarHorizontal	4	128	64	1368684
+Interface\Garrison\OrderHallLandingButtonAlliance	4	128	128	2132910
+Interface\Garrison\OrderHallLandingButtonDragonflight	4	256	256	4746629
+Interface\Garrison\OrderHallLandingButtonHorde	4	128	128	2132922
+Interface\Garrison\OrderHallLandingButtonWarwithin	4	256	256	5766526
+Interface\Garrison\ZoneAbilityGeneric	4	256	128	979307
+Interface\Garrison\AdventureMissionsList	3	1024	512	3816248
+Interface\Garrison\GarrisonBuildings1A	3	512	512	939605
+Interface\Garrison\GarrisonMissionLocationBlackrockMountain	3	1024	1024	1059159
+Interface\Garrison\GarrisonMissionLocationFrostfireRidge	3	1024	1024	1005297
+Interface\Garrison\GarrisonMissionLocationFrostfireSea	3	1024	1024	1131292
+Interface\Garrison\GarrisonMissionLocationGorgrond	3	1024	1024	1015750
+Interface\Garrison\GarrisonMissionLocationNagrand	3	1024	1024	1015751
+Interface\Garrison\GarrisonMissionLocationNagrandSea	3	1024	1024	1131314
+Interface\Garrison\GarrisonMissionLocationShadowmoonSea	3	1024	1024	1131293
+Interface\Garrison\GarrisonMissionLocationShadowmoonValley	3	1024	1024	1015758
+Interface\Garrison\GarrisonMissionLocationSpiresofArak	3	1024	1024	1015775
+Interface\Garrison\GarrisonMissionLocationTalador	3	1024	1024	1015756
+Interface\Garrison\GarrisonMissionLocationTannanJungle	3	1024	1024	955768
+Interface\Garrison\GarrisonMissionLocationTannanSea	3	1024	1024	1118641
+Interface\Garrison\GarrisonMissionLocationTownAlliance	3	1024	1024	1016194
+Interface\Garrison\GarrisonMissionLocationTownHorde	3	1024	1024	1015889
+Interface\Garrison\GarrisonMissionLocationUnderground	3	1024	1024	1015791
+Interface\Garrison\GarrisonUIAtlas2	3	256	256	939609
+Interface\Garrison\HeadhunterUI	3	512	512	1005292
+Interface\Garrison\QueensConservatory	3	512	256	3833674
+Interface\Garrison\ShipyardNavalMap01	3	1024	1024	1118659
+Interface\Garrison\TalentTreeDragonriding	3	1024	1024	4763775
+Interface\Garrison\TheWarWithinLandingPageBackground	3	1024	1024	5932329
+Interface\Garrison\UIFrameDragonflightBackgroundLight	3	1024	1024	4723682
+Interface\Garrison\AdventureMissionsListMaw	2	1024	256	3996848
+Interface\Garrison\DarkWoodFrame	2	128	256	2198122
+Interface\Garrison\DarkWoodFrameHorizontal	2	256	64	2198125
+Interface\Garrison\GarrisonCacheToast	2	512	256	1064224
+Interface\Garrison\GarrisonMissionUIVertical2	2	1024	256	1118639
+Interface\Garrison\OrderHallLandingButtonDeathKnight	2	128	64	1390838
+Interface\Garrison\OrderHallLandingButtonDemonHunter	2	128	64	1390841
+Interface\Garrison\OrderHallLandingButtonDruid	2	128	64	1390842
+Interface\Garrison\OrderHallLandingButtonHunter	2	128	64	1390843
+Interface\Garrison\OrderHallLandingButtonMage	2	128	64	1390845
+Interface\Garrison\OrderHallLandingButtonMonk	2	128	64	1390846
+Interface\Garrison\OrderHallLandingButtonPaladin	2	128	64	1390847
+Interface\Garrison\OrderHallLandingButtonPriest	2	128	64	1390848
+Interface\Garrison\OrderHallLandingButtonRogue	2	128	64	1390849
+Interface\Garrison\OrderHallLandingButtonShaman	2	128	64	1390850
+Interface\Garrison\OrderHallLandingButtonWarlock	2	128	64	1390851
+Interface\Garrison\OrderHallLandingButtonWarrior	2	128	64	1390852
+Interface\Garrison\ShipsCargoShipMission	2	256	256	1119115
+Interface\Garrison\ShipsCarrierAMission	2	256	256	1130861
+Interface\Garrison\ShipsCarrierHMission	2	256	256	1130865
+Interface\Garrison\ShipsCarrierMission	2	256	256	1119118
+Interface\Garrison\ShipsDreadnaughtAMission	2	256	256	1137478
+Interface\Garrison\ShipsDreadnaughtHMission	2	256	256	1137480
+Interface\Garrison\ShipsDreadnaughtMission	2	256	256	1118745
+Interface\Garrison\ShipsGalleonAMission	2	256	256	1118816
+Interface\Garrison\ShipsGalleonHMission	2	256	256	1118722
+Interface\Garrison\ShipsSubmarineAMission	2	256	256	1118764
+Interface\Garrison\ShipsSubmarineHMission	2	256	256	1118749
+Interface\Garrison\ShipsTroopTransportMission	2	256	256	1118740
+Interface\Garrison\TalentTreeAlliance2	2	64	256	2176592
+Interface\Garrison\TalentTreeCentaur	2	1024	1024	4703779
+Interface\Garrison\TalentTreeCypher	2	1024	1024	4292177
+Interface\Garrison\TalentTreeHorde2	2	64	256	2176589
+Interface\Garrison\TalentTreeTitanConsole	2	1024	1024	6867082
+Interface\Garrison\AdventureMissionBackgroundShadow	1	1024	1024	3721466
+Interface\Garrison\AdventureMissionsFrameBG1	1	256	256	3463366
+Interface\Garrison\AdventureMissionsFrameBG2	1	256	256	3463369
+Interface\Garrison\AdventureMissionsFrameParchment	1	256	256	3738379
+Interface\Garrison\AllianceBfAMissionFrame2	1	32	256	2147926
+Interface\Garrison\BFAMissionCompleteBackgroundAlliance	1	1024	512	2160663
+Interface\Garrison\BFAMissionCompleteBackgroundHorde	1	1024	512	2160666
+Interface\Garrison\BfAMissionsLandingPageAlliance	1	256	256	2175005
+Interface\Garrison\BfAMissionsLandingPageHorde	1	256	256	2175002
+Interface\Garrison\ClassHallBackground	1	256	256	1450462
+Interface\Garrison\ClassHallCombatAllyBG	1	1024	128	1498831
+Interface\Garrison\ClassHallFrame2	1	32	512	1450465
+Interface\Garrison\ClassHallInternalBackground	1	256	256	1450463
+Interface\Garrison\ClassHallUIVertical	1	256	256	1498431
+Interface\Garrison\GarrBuildingAlchemy1AInfo	1	256	256	940514
+Interface\Garrison\GarrBuildingAlchemy1AMap	1	128	128	940517
+Interface\Garrison\GarrBuildingAlchemy1HInfo	1	256	256	1019124
+Interface\Garrison\GarrBuildingAlchemy1HMap	1	128	128	1019127
+Interface\Garrison\GarrBuildingAlchemy2AInfo	1	256	256	940515
+Interface\Garrison\GarrBuildingAlchemy2AMap	1	128	128	940518
+Interface\Garrison\GarrBuildingAlchemy2HInfo	1	256	256	1019125
+Interface\Garrison\GarrBuildingAlchemy2HMap	1	128	128	1019128
+Interface\Garrison\GarrBuildingAlchemy3AInfo	1	256	256	940516
+Interface\Garrison\GarrBuildingAlchemy3AMap	1	128	128	940519
+Interface\Garrison\GarrBuildingAlchemy3HInfo	1	256	256	1019126
+Interface\Garrison\GarrBuildingAlchemy3HMap	1	128	128	1019129
+Interface\Garrison\GarrBuildingArmory1AInfo	1	256	256	940508
+Interface\Garrison\GarrBuildingArmory1AMap	1	128	128	940511
+Interface\Garrison\GarrBuildingArmory1HInfo	1	256	256	1019795
+Interface\Garrison\GarrBuildingArmory1HMap	1	128	128	1019798
+Interface\Garrison\GarrBuildingArmory2AInfo	1	256	256	940509
+Interface\Garrison\GarrBuildingArmory2AMap	1	128	128	940512
+Interface\Garrison\GarrBuildingArmory2HInfo	1	256	256	1019796
+Interface\Garrison\GarrBuildingArmory2HMap	1	128	128	1019799
+Interface\Garrison\GarrBuildingArmory3AInfo	1	256	256	940510
+Interface\Garrison\GarrBuildingArmory3AMap	1	128	128	940513
+Interface\Garrison\GarrBuildingArmory3HInfo	1	256	256	1019797
+Interface\Garrison\GarrBuildingArmory3HMap	1	128	128	1019800
+Interface\Garrison\GarrBuildingBarn1AInfo	1	256	256	981401
+Interface\Garrison\GarrBuildingBarn1AMap	1	128	128	981445
+Interface\Garrison\GarrBuildingBarn1HInfo	1	256	256	1019132
+Interface\Garrison\GarrBuildingBarn1HMap	1	128	128	1019135
+Interface\Garrison\GarrBuildingBarn2AInfo	1	256	256	981418
+Interface\Garrison\GarrBuildingBarn2AMap	1	128	128	981447
+Interface\Garrison\GarrBuildingBarn2HInfo	1	256	256	1019133
+Interface\Garrison\GarrBuildingBarn2HMap	1	128	128	1019136
+Interface\Garrison\GarrBuildingBarn3AInfo	1	256	256	981428
+Interface\Garrison\GarrBuildingBarn3AMap	1	128	128	981471
+Interface\Garrison\GarrBuildingBarn3HInfo	1	256	256	1019134
+Interface\Garrison\GarrBuildingBarn3HMap	1	128	128	1019137
+Interface\Garrison\GarrBuildingBarracks1AInfo	1	256	256	955765
+Interface\Garrison\GarrBuildingBarracks1AMap	1	128	128	955762
+Interface\Garrison\GarrBuildingBarracks1HInfo	1	256	256	1019399
+Interface\Garrison\GarrBuildingBarracks1HMap	1	128	128	1019402
+Interface\Garrison\GarrBuildingBarracks2AInfo	1	256	256	955766
+Interface\Garrison\GarrBuildingBarracks2AMap	1	128	128	955763
+Interface\Garrison\GarrBuildingBarracks2HInfo	1	256	256	1019400
+Interface\Garrison\GarrBuildingBarracks2HMap	1	128	128	1019403
+Interface\Garrison\GarrBuildingBarracks3AInfo	1	256	256	955767
+Interface\Garrison\GarrBuildingBarracks3AMap	1	128	128	955764
+Interface\Garrison\GarrBuildingBarracks3HInfo	1	256	256	1019401
+Interface\Garrison\GarrBuildingBarracks3HMap	1	128	128	1019405
+Interface\Garrison\GarrBuildingBlacksmith1AInfo	1	256	256	1006892
+Interface\Garrison\GarrBuildingBlacksmith1AMap	1	128	128	1006895
+Interface\Garrison\GarrBuildingBlacksmith1HInfo	1	256	256	1019055
+Interface\Garrison\GarrBuildingBlacksmith1HMap	1	128	128	1019058
+Interface\Garrison\GarrBuildingBlacksmith2AInfo	1	256	256	1006893
+Interface\Garrison\GarrBuildingBlacksmith2AMap	1	128	128	1006896
+Interface\Garrison\GarrBuildingBlacksmith2HInfo	1	256	256	1019056
+Interface\Garrison\GarrBuildingBlacksmith2HMap	1	128	128	1019059
+Interface\Garrison\GarrBuildingBlacksmith3AInfo	1	256	256	1006894
+Interface\Garrison\GarrBuildingBlacksmith3AMap	1	128	128	1006897
+Interface\Garrison\GarrBuildingBlacksmith3HInfo	1	256	256	1019057
+Interface\Garrison\GarrBuildingBlacksmith3HMap	1	128	128	1019060
+Interface\Garrison\GarrBuildingEmptyPlotLgAInfo	1	256	256	1014511
+Interface\Garrison\GarrBuildingEmptyPlotLgHInfo	1	256	256	1019152
+Interface\Garrison\GarrBuildingEmptyPlotMdAInfo	1	256	256	1014508
+Interface\Garrison\GarrBuildingEmptyPlotMdHInfo	1	256	256	1019153
+Interface\Garrison\GarrBuildingEmptyPlotSmAInfo	1	256	256	1014504
+Interface\Garrison\GarrBuildingEmptyPlotSmHInfo	1	256	256	1019154
+Interface\Garrison\GarrBuildingEnchanting1AInfo	1	256	256	1006826
+Interface\Garrison\GarrBuildingEnchanting1AMap	1	128	128	1006829
+Interface\Garrison\GarrBuildingEnchanting1HInfo	1	256	256	1018853
+Interface\Garrison\GarrBuildingEnchanting1HMap	1	128	128	1018858
+Interface\Garrison\GarrBuildingEnchanting2AInfo	1	256	256	1006827
+Interface\Garrison\GarrBuildingEnchanting2AMap	1	128	128	1006830
+Interface\Garrison\GarrBuildingEnchanting2HInfo	1	256	256	1018856
+Interface\Garrison\GarrBuildingEnchanting2HMap	1	128	128	1018859
+Interface\Garrison\GarrBuildingEnchanting3AInfo	1	256	256	1006828
+Interface\Garrison\GarrBuildingEnchanting3AMap	1	128	128	1006831
+Interface\Garrison\GarrBuildingEnchanting3HInfo	1	256	256	1018857
+Interface\Garrison\GarrBuildingEnchanting3HMap	1	128	128	1018860
+Interface\Garrison\GarrBuildingEngineering1AInfo	1	256	256	955769
+Interface\Garrison\GarrBuildingEngineering1AMap	1	128	128	955772
+Interface\Garrison\GarrBuildingEngineering1HInfo	1	256	256	1017452
+Interface\Garrison\GarrBuildingEngineering1HMap	1	128	128	1017455
+Interface\Garrison\GarrBuildingEngineering2AInfo	1	256	256	955770
+Interface\Garrison\GarrBuildingEngineering2AMap	1	128	128	955773
+Interface\Garrison\GarrBuildingEngineering2HInfo	1	256	256	1017453
+Interface\Garrison\GarrBuildingEngineering2HMap	1	128	128	1017456
+Interface\Garrison\GarrBuildingEngineering3AInfo	1	256	256	955771
+Interface\Garrison\GarrBuildingEngineering3AMap	1	128	128	955774
+Interface\Garrison\GarrBuildingEngineering3HInfo	1	256	256	1017454
+Interface\Garrison\GarrBuildingEngineering3HMap	1	128	128	1017457
+Interface\Garrison\GarrBuildingFarm1AInfo	1	256	256	983017
+Interface\Garrison\GarrBuildingFarm1AMap	1	128	128	983020
+Interface\Garrison\GarrBuildingFarm1HInfo	1	256	256	1019150
+Interface\Garrison\GarrBuildingFarm1HMap	1	128	128	1019151
+Interface\Garrison\GarrBuildingFarm2AInfo	1	256	256	983018
+Interface\Garrison\GarrBuildingFarm2AMap	1	128	128	983021
+Interface\Garrison\GarrBuildingFarm3AInfo	1	256	256	983019
+Interface\Garrison\GarrBuildingFarm3AMap	1	128	128	983022
+Interface\Garrison\GarrBuildingFishing1AInfo	1	256	256	1006898
+Interface\Garrison\GarrBuildingFishing1AMap	1	128	128	1006901
+Interface\Garrison\GarrBuildingFishing1HInfo	1	256	256	1019144
+Interface\Garrison\GarrBuildingFishing1HMap	1	128	128	1019147
+Interface\Garrison\GarrBuildingFishing2AInfo	1	256	256	1006899
+Interface\Garrison\GarrBuildingFishing2AMap	1	128	128	1006902
+Interface\Garrison\GarrBuildingFishing2HInfo	1	256	256	1019145
+Interface\Garrison\GarrBuildingFishing2HMap	1	128	128	1019148
+Interface\Garrison\GarrBuildingFishing3AInfo	1	256	256	1006900
+Interface\Garrison\GarrBuildingFishing3AMap	1	128	128	1006903
+Interface\Garrison\GarrBuildingFishing3HInfo	1	256	256	1019146
+Interface\Garrison\GarrBuildingFishing3HMap	1	128	128	1019149
+Interface\Garrison\GarrBuildingInn1AInfo	1	256	256	955672
+Interface\Garrison\GarrBuildingInn1AMap	1	128	128	955673
+Interface\Garrison\GarrBuildingInn1HInfo	1	256	256	1019279
+Interface\Garrison\GarrBuildingInn1HMap	1	128	128	1019317
+Interface\Garrison\GarrBuildingInn2AInfo	1	256	256	955674
+Interface\Garrison\GarrBuildingInn2AMap	1	128	128	955676
+Interface\Garrison\GarrBuildingInn2HInfo	1	256	256	1019315
+Interface\Garrison\GarrBuildingInn2HMap	1	128	128	1019319
+Interface\Garrison\GarrBuildingInn3AInfo	1	256	256	955675
+Interface\Garrison\GarrBuildingInn3AMap	1	128	128	955677
+Interface\Garrison\GarrBuildingInn3HInfo	1	256	256	1019316
+Interface\Garrison\GarrBuildingInn3HMap	1	128	128	1019322
+Interface\Garrison\GarrBuildingInscription1AInfo	1	256	256	1008903
+Interface\Garrison\GarrBuildingInscription1AMap	1	128	128	1008906
+Interface\Garrison\GarrBuildingInscription1HInfo	1	256	256	1017437
+Interface\Garrison\GarrBuildingInscription1HMap	1	128	128	1017440
+Interface\Garrison\GarrBuildingInscription2AInfo	1	256	256	1008904
+Interface\Garrison\GarrBuildingInscription2AMap	1	128	128	1008907
+Interface\Garrison\GarrBuildingInscription2HInfo	1	256	256	1017438
+Interface\Garrison\GarrBuildingInscription2HMap	1	128	128	1017441
+Interface\Garrison\GarrBuildingInscription3AInfo	1	256	256	1008905
+Interface\Garrison\GarrBuildingInscription3AMap	1	128	128	1008908
+Interface\Garrison\GarrBuildingInscription3HInfo	1	256	256	1017439
+Interface\Garrison\GarrBuildingInscription3HMap	1	128	128	1017443
+Interface\Garrison\GarrBuildingJewelcrafting1AInfo	1	256	256	1006680
+Interface\Garrison\GarrBuildingJewelcrafting1AMap	1	128	128	1006683
+Interface\Garrison\GarrBuildingJewelcrafting1HInfo	1	256	256	1016997
+Interface\Garrison\GarrBuildingJewelcrafting1HMap	1	128	128	1017000
+Interface\Garrison\GarrBuildingJewelcrafting2AInfo	1	256	256	1006681
+Interface\Garrison\GarrBuildingJewelcrafting2AMap	1	128	128	1006684
+Interface\Garrison\GarrBuildingJewelcrafting2HInfo	1	256	256	1016998
+Interface\Garrison\GarrBuildingJewelcrafting2HMap	1	128	128	1017001
+Interface\Garrison\GarrBuildingJewelcrafting3AInfo	1	256	256	1006682
+Interface\Garrison\GarrBuildingJewelcrafting3AMap	1	128	128	1006685
+Interface\Garrison\GarrBuildingJewelcrafting3HInfo	1	256	256	1016999
+Interface\Garrison\GarrBuildingJewelcrafting3HMap	1	128	128	1017003
+Interface\Garrison\GarrBuildingLeatherworking1AInfo	1	256	256	1009085
+Interface\Garrison\GarrBuildingLeatherworking1AMap	1	128	128	1009090
+Interface\Garrison\GarrBuildingLeatherworking1HInfo	1	256	256	1016667
+Interface\Garrison\GarrBuildingLeatherworking1HMap	1	128	128	1016670
+Interface\Garrison\GarrBuildingLeatherworking2AInfo	1	256	256	1009088
+Interface\Garrison\GarrBuildingLeatherworking2AMap	1	128	128	1009091
+Interface\Garrison\GarrBuildingLeatherworking2HInfo	1	256	256	1016668
+Interface\Garrison\GarrBuildingLeatherworking2HMap	1	128	128	1016671
+Interface\Garrison\GarrBuildingLeatherworking3AInfo	1	256	256	1009089
+Interface\Garrison\GarrBuildingLeatherworking3AMap	1	128	128	1009100
+Interface\Garrison\GarrBuildingLeatherworking3HInfo	1	256	256	1016669
+Interface\Garrison\GarrBuildingLeatherworking3HMap	1	128	128	1016672
+Interface\Garrison\GarrBuildingLumberMill1AInfo	1	256	256	983055
+Interface\Garrison\GarrBuildingLumberMill1AMap	1	128	128	983058
+Interface\Garrison\GarrBuildingLumberMill1HInfo	1	256	256	1020056
+Interface\Garrison\GarrBuildingLumberMill1HMap	1	128	128	1020061
+Interface\Garrison\GarrBuildingLumberMill2AInfo	1	256	256	983056
+Interface\Garrison\GarrBuildingLumberMill2AMap	1	128	128	983070
+Interface\Garrison\GarrBuildingLumberMill2HInfo	1	256	256	1020057
+Interface\Garrison\GarrBuildingLumberMill2HMap	1	128	128	1020062
+Interface\Garrison\GarrBuildingLumberMill3AInfo	1	256	256	983057
+Interface\Garrison\GarrBuildingLumberMill3AMap	1	128	128	983071
+Interface\Garrison\GarrBuildingLumberMill3HInfo	1	256	256	1020058
+Interface\Garrison\GarrBuildingLumberMill3HMap	1	128	128	1020063
+Interface\Garrison\GarrBuildingMageTower1AInfo	1	256	256	954006
+Interface\Garrison\GarrBuildingMageTower1AMap	1	128	128	955667
+Interface\Garrison\GarrBuildingMageTower1HInfo	1	256	256	1019824
+Interface\Garrison\GarrBuildingMageTower1HMap	1	128	128	1019830
+Interface\Garrison\GarrBuildingMageTower2AInfo	1	256	256	954007
+Interface\Garrison\GarrBuildingMageTower2AMap	1	128	128	955668
+Interface\Garrison\GarrBuildingMageTower2HInfo	1	256	256	1019825
+Interface\Garrison\GarrBuildingMageTower2HMap	1	128	128	1019831
+Interface\Garrison\GarrBuildingMageTower3AInfo	1	256	256	954008
+Interface\Garrison\GarrBuildingMageTower3AMap	1	128	256	955669
+Interface\Garrison\GarrBuildingMageTower3HInfo	1	256	256	1019826
+Interface\Garrison\GarrBuildingMageTower3HMap	1	128	128	1019832
+Interface\Garrison\GarrBuildingMine1AInfo	1	256	256	955678
+Interface\Garrison\GarrBuildingMine1AMap	1	128	128	955681
+Interface\Garrison\GarrBuildingMine1HInfo	1	256	256	1020050
+Interface\Garrison\GarrBuildingMine1HMap	1	128	128	1020052
+Interface\Garrison\GarrBuildingMine2AInfo	1	256	256	955679
+Interface\Garrison\GarrBuildingMine2AMap	1	128	128	955682
+Interface\Garrison\GarrBuildingMine3AInfo	1	256	256	955680
+Interface\Garrison\GarrBuildingMine3AMap	1	128	128	955683
+Interface\Garrison\GarrBuildingPetStable1AInfo	1	256	256	1015633
+Interface\Garrison\GarrBuildingPetStable1AMap	1	128	128	1015634
+Interface\Garrison\GarrBuildingPetStable1HInfo	1	256	256	1020065
+Interface\Garrison\GarrBuildingPetStable1HMap	1	128	128	1020066
+Interface\Garrison\GarrBuildingSalvageYard1AInfo	1	256	256	983072
+Interface\Garrison\GarrBuildingSalvageYard1AMap	1	128	128	983073
+Interface\Garrison\GarrBuildingSalvageYard1HInfo	1	256	256	1019371
+Interface\Garrison\GarrBuildingSalvageYard1HMap	1	128	128	1019372
+Interface\Garrison\GarrBuildingSparringArena1AInfo	1	256	256	983077
+Interface\Garrison\GarrBuildingSparringArena1AMap	1	128	128	983080
+Interface\Garrison\GarrBuildingSparringArena1HInfo	1	256	256	1019789
+Interface\Garrison\GarrBuildingSparringArena1HMap	1	128	128	1019792
+Interface\Garrison\GarrBuildingSparringArena2AInfo	1	256	256	983078
+Interface\Garrison\GarrBuildingSparringArena2AMap	1	128	128	983081
+Interface\Garrison\GarrBuildingSparringArena2HInfo	1	256	256	1019790
+Interface\Garrison\GarrBuildingSparringArena2HMap	1	128	128	1019793
+Interface\Garrison\GarrBuildingSparringArena3AInfo	1	256	256	983079
+Interface\Garrison\GarrBuildingSparringArena3AMap	1	128	128	983082
+Interface\Garrison\GarrBuildingSparringArena3HInfo	1	256	256	1019791
+Interface\Garrison\GarrBuildingSparringArena3HMap	1	128	128	1019794
+Interface\Garrison\GarrBuildingStables1AInfo	1	256	256	983163
+Interface\Garrison\GarrBuildingStables1AMap	1	128	128	983166
+Interface\Garrison\GarrBuildingStables1HInfo	1	256	256	1019833
+Interface\Garrison\GarrBuildingStables1HMap	1	128	128	1019836
+Interface\Garrison\GarrBuildingStables2AInfo	1	256	256	983164
+Interface\Garrison\GarrBuildingStables2AMap	1	128	128	983167
+Interface\Garrison\GarrBuildingStables2HInfo	1	256	256	1019834
+Interface\Garrison\GarrBuildingStables2HMap	1	128	128	1019837
+Interface\Garrison\GarrBuildingStables3AInfo	1	256	256	983165
+Interface\Garrison\GarrBuildingStables3AMap	1	128	128	983168
+Interface\Garrison\GarrBuildingStables3HInfo	1	256	256	1019835
+Interface\Garrison\GarrBuildingStables3HMap	1	128	128	1019838
+Interface\Garrison\GarrBuildingStorehouse1AInfo	1	256	256	983169
+Interface\Garrison\GarrBuildingStorehouse1AMap	1	128	128	983170
+Interface\Garrison\GarrBuildingStorehouse1HInfo	1	256	256	1019367
+Interface\Garrison\GarrBuildingStorehouse1HMap	1	128	128	1019368
+Interface\Garrison\GarrBuildingTailoring1AInfo	1	256	256	1008507
+Interface\Garrison\GarrBuildingTailoring1AMap	1	128	128	1008540
+Interface\Garrison\GarrBuildingTailoring1HInfo	1	256	256	1016661
+Interface\Garrison\GarrBuildingTailoring1HMap	1	128	128	1016662
+Interface\Garrison\GarrBuildingTailoring2AInfo	1	256	256	1008510
+Interface\Garrison\GarrBuildingTailoring2AMap	1	128	128	1008541
+Interface\Garrison\GarrBuildingTailoring2HInfo	1	256	256	1016663
+Interface\Garrison\GarrBuildingTailoring2HMap	1	128	128	1016665
+Interface\Garrison\GarrBuildingTailoring3AInfo	1	256	256	1008533
+Interface\Garrison\GarrBuildingTailoring3AMap	1	128	128	1008542
+Interface\Garrison\GarrBuildingTailoring3HInfo	1	256	256	1016664
+Interface\Garrison\GarrBuildingTailoring3HMap	1	128	128	1016666
+Interface\Garrison\GarrBuildingTownHall1AInfo	1	256	256	955661
+Interface\Garrison\GarrBuildingTownHall1AMap	1	128	128	955666
+Interface\Garrison\GarrBuildingTownHall1HInfo	1	256	256	1019357
+Interface\Garrison\GarrBuildingTownHall1HMap	1	128	128	1019360
+Interface\Garrison\GarrBuildingTownHall2AInfo	1	256	256	955662
+Interface\Garrison\GarrBuildingTownHall2AMap	1	128	128	955665
+Interface\Garrison\GarrBuildingTownHall2HInfo	1	256	256	1019358
+Interface\Garrison\GarrBuildingTownHall2HMap	1	128	128	1019361
+Interface\Garrison\GarrBuildingTownHall3AInfo	1	256	256	955663
+Interface\Garrison\GarrBuildingTownHall3AMap	1	128	256	955664
+Interface\Garrison\GarrBuildingTownHall3HInfo	1	256	256	1019359
+Interface\Garrison\GarrBuildingTownHall3HMap	1	128	128	1019362
+Interface\Garrison\GarrBuildingTradingPost1AInfo	1	256	256	983174
+Interface\Garrison\GarrBuildingTradingPost1AMap	1	128	128	983177
+Interface\Garrison\GarrBuildingTradingPost1HInfo	1	256	256	1019849
+Interface\Garrison\GarrBuildingTradingPost1HMap	1	128	128	1019852
+Interface\Garrison\GarrBuildingTradingPost2AInfo	1	256	256	983175
+Interface\Garrison\GarrBuildingTradingPost2AMap	1	128	128	983178
+Interface\Garrison\GarrBuildingTradingPost2HInfo	1	256	256	1019850
+Interface\Garrison\GarrBuildingTradingPost2HMap	1	128	128	1019854
+Interface\Garrison\GarrBuildingTradingPost3AInfo	1	256	256	983176
+Interface\Garrison\GarrBuildingTradingPost3AMap	1	128	128	983179
+Interface\Garrison\GarrBuildingTradingPost3HInfo	1	256	256	1019851
+Interface\Garrison\GarrBuildingTradingPost3HMap	1	128	128	1019857
+Interface\Garrison\GarrBuildingWorkshop1AInfo	1	256	256	1008379
+Interface\Garrison\GarrBuildingWorkshop1AMap	1	128	128	1008401
+Interface\Garrison\GarrBuildingWorkshop1HInfo	1	256	256	1019949
+Interface\Garrison\GarrBuildingWorkshop1HMap	1	128	128	1019952
+Interface\Garrison\GarrBuildingWorkshop2AInfo	1	256	256	1008380
+Interface\Garrison\GarrBuildingWorkshop2AMap	1	128	128	1008438
+Interface\Garrison\GarrBuildingWorkshop2HInfo	1	256	256	1019950
+Interface\Garrison\GarrBuildingWorkshop2HMap	1	128	128	1019953
+Interface\Garrison\GarrBuildingWorkshop3AInfo	1	256	256	1008390
+Interface\Garrison\GarrBuildingWorkshop3AMap	1	128	128	1008441
+Interface\Garrison\GarrBuildingWorkshop3HInfo	1	256	256	1019951
+Interface\Garrison\GarrBuildingWorkshop3HMap	1	128	128	1019954
+Interface\Garrison\GarrisonLandingPageMiddleTile	1	256	256	982841
+Interface\Garrison\GarrisonMapFrostfire1H	1	1024	512	978201
+Interface\Garrison\GarrisonMapFrostfire2H	1	1024	512	978202
+Interface\Garrison\GarrisonMapFrostfire3H	1	1024	512	978203
+Interface\Garrison\GarrisonMapFrostfire4H	1	1024	512	1001820
+Interface\Garrison\GarrisonMapShadowmoon1A	1	1024	512	939606
+Interface\Garrison\GarrisonMapShadowmoon2A	1	1024	512	939612
+Interface\Garrison\GarrisonMapShadowmoon3A	1	1024	512	939613
+Interface\Garrison\GarrisonMapShadowmoon4A	1	1024	512	1001822
+Interface\Garrison\GarrisonMissionLocationArathiHighlands	1	1024	512	2167084
+Interface\Garrison\GarrisonMissionLocationArdenweald	1	1024	512	3573773
+Interface\Garrison\GarrisonMissionLocationArgus	1	1024	512	1710841
+Interface\Garrison\GarrisonMissionLocationAshenvale	1	1024	512	2167090
+Interface\Garrison\GarrisonMissionLocationAzshara	1	1024	512	2167087
+Interface\Garrison\GarrisonMissionLocationAzsuna	1	1024	512	1394925
+Interface\Garrison\GarrisonMissionLocationBastion	1	1024	512	3573776
+Interface\Garrison\GarrisonMissionLocationDalaran	1	1024	512	1395048
+Interface\Garrison\GarrisonMissionLocationDarkshore	1	1024	512	2167093
+Interface\Garrison\GarrisonMissionLocationDrustvar	1	1024	512	2167121
+Interface\Garrison\GarrisonMissionLocationDurotar	1	1024	512	2167098
+Interface\Garrison\GarrisonMissionLocationHighmountain	1	1024	512	1395049
+Interface\Garrison\GarrisonMissionLocationHillsbradFoothills	1	1024	512	2167077
+Interface\Garrison\GarrisonMissionLocationIslands	1	1024	512	2466557
+Interface\Garrison\GarrisonMissionLocationLegion	1	1024	512	1395051
+Interface\Garrison\GarrisonMissionLocationMaldraxxus	1	1024	512	3573779
+Interface\Garrison\GarrisonMissionLocationMaw	1	1024	512	3855898
+Interface\Garrison\GarrisonMissionLocationMechagon	1	1024	512	3012246
+Interface\Garrison\GarrisonMissionLocationNazjatar	1	1024	512	3012249
+Interface\Garrison\GarrisonMissionLocationNazmir	1	1024	512	2167109
+Interface\Garrison\GarrisonMissionLocationNorthernBarrens	1	1024	512	2167101
+Interface\Garrison\GarrisonMissionLocationRevendreth	1	1024	512	3573782
+Interface\Garrison\GarrisonMissionLocationSilverpineForest	1	1024	512	2167070
+Interface\Garrison\GarrisonMissionLocationSouthernBarrens	1	1024	512	2167104
+Interface\Garrison\GarrisonMissionLocationStormheim	1	1024	512	1395058
+Interface\Garrison\GarrisonMissionLocationStormsong	1	1024	512	2167118
+Interface\Garrison\GarrisonMissionLocationSuramar	1	1024	512	1395059
+Interface\Garrison\GarrisonMissionLocationTiragardeSound	1	1024	512	2167123
+Interface\Garrison\GarrisonMissionLocationValsharah	1	1024	512	1395060
+Interface\Garrison\GarrisonMissionLocationVoldun	1	1024	512	2167115
+Interface\Garrison\GarrisonMissionLocationZuldazar	1	1024	512	2167112
+Interface\Garrison\GarrisonMissionParchment	1	256	256	953549
+Interface\Garrison\GarrisonMissionUIInfoBoxBackgroundTile	1	256	256	952659
+Interface\Garrison\GarrisonShipMissionParchment	1	256	256	1118640
+Interface\Garrison\GarrisonUIBackground	1	256	256	939610
+Interface\Garrison\GarrisonUIBackground2	1	256	256	939611
+Interface\Garrison\HordeBfAMissionFrame2	1	32	256	2147920
+Interface\Garrison\LegionMissionCombatAllyBackground	1	1024	1024	1395037
+Interface\Garrison\OrderHallLandingPageDeathKnight	1	256	256	1389451
+Interface\Garrison\OrderHallLandingPageDemonHunter	1	256	256	1389452
+Interface\Garrison\OrderHallLandingPageDruid	1	256	256	1389453
+Interface\Garrison\OrderHallLandingPageHunter	1	256	256	1389454
+Interface\Garrison\OrderHallLandingPageMage	1	256	256	1389455
+Interface\Garrison\OrderHallLandingPageMonk	1	256	256	1389456
+Interface\Garrison\OrderHallLandingPagePaladin	1	256	256	1389457
+Interface\Garrison\OrderHallLandingPagePriest	1	256	256	1389470
+Interface\Garrison\OrderHallLandingPageRogue	1	256	256	1389471
+Interface\Garrison\OrderHallLandingPageShaman	1	256	256	1389472
+Interface\Garrison\OrderHallLandingPageWarlock	1	256	256	1389473
+Interface\Garrison\OrderHallLandingPageWarrior	1	256	256	1389474
+Interface\Garrison\OrderHallMissionCompleteDeathKnight	1	1024	512	1388154
+Interface\Garrison\OrderHallMissionCompleteDemonHunter	1	1024	512	1388155
+Interface\Garrison\OrderHallMissionCompleteDruid	1	1024	512	1388156
+Interface\Garrison\OrderHallMissionCompleteHunter	1	1024	512	1388157
+Interface\Garrison\OrderHallMissionCompleteMage	1	1024	512	1388158
+Interface\Garrison\OrderHallMissionCompleteMonk	1	1024	512	1388159
+Interface\Garrison\OrderHallMissionCompletePaladin	1	1024	512	1388160
+Interface\Garrison\OrderHallMissionCompletePriest	1	1024	512	1388161
+Interface\Garrison\OrderHallMissionCompleteRogue	1	1024	512	1388162
+Interface\Garrison\OrderHallMissionCompleteShaman	1	1024	512	1388163
+Interface\Garrison\OrderHallMissionCompleteWarlock	1	1024	512	1388164
+Interface\Garrison\OrderHallMissionCompleteWarrior	1	1024	512	1388166
+Interface\Garrison\OrderHallTalentsDeathKnight	1	512	512	1360697
+Interface\Garrison\OrderHallTalentsDemonHunter	1	512	512	1360698
+Interface\Garrison\OrderHallTalentsDruid	1	512	512	1360699
+Interface\Garrison\OrderHallTalentsHunter	1	512	512	1360700
+Interface\Garrison\OrderHallTalentsMage	1	512	512	1360692
+Interface\Garrison\OrderHallTalentsMonk	1	512	512	1360701
+Interface\Garrison\OrderHallTalentsPaladin	1	512	512	1360710
+Interface\Garrison\OrderHallTalentsPriest	1	512	512	1360711
+Interface\Garrison\OrderHallTalentsRogue	1	512	512	1360713
+Interface\Garrison\OrderHallTalentsShaman	1	512	512	1360719
+Interface\Garrison\OrderHallTalentsWarlock	1	512	512	1360720
+Interface\Garrison\OrderHallTalentsWarrior	1	512	512	1360721
+Interface\Garrison\ShadowlandsMissionLandingPageBackgroundKyrian	1	256	256	3743740
+Interface\Garrison\ShadowlandsMissionLandingPageBackgroundNecrolord	1	256	256	3743746
+Interface\Garrison\ShadowlandsMissionLandingPageBackgroundNightFae	1	256	256	3743744
+Interface\Garrison\ShadowlandsMissionLandingPageBackgroundVenthyr	1	256	256	3743742
+Interface\Garrison\ShipsCargoShipMap	1	128	128	1119116
+Interface\Garrison\ShipsCarrierAMap	1	128	128	1130863
+Interface\Garrison\ShipsCarrierHMap	1	128	128	1130864
+Interface\Garrison\ShipsCarrierMap	1	128	128	1119119
+Interface\Garrison\ShipsDreadnaughtAMap	1	128	128	1137479
+Interface\Garrison\ShipsDreadnaughtHMap	1	128	128	1137481
+Interface\Garrison\ShipsDreadnaughtMap	1	128	128	1118746
+Interface\Garrison\ShipsEnemyCargoShipMission	1	256	256	1119117
+Interface\Garrison\ShipsEnemyCarrierAMission	1	256	256	1239906
+Interface\Garrison\ShipsEnemyCarrierHMission	1	256	256	1239907
+Interface\Garrison\ShipsEnemyCarrierMission	1	256	256	1119120
+Interface\Garrison\ShipsEnemyDreadnaughtAMission	1	256	256	1137483
+Interface\Garrison\ShipsEnemyDreadnaughtHMission	1	256	256	1137482
+Interface\Garrison\ShipsEnemyDreadnaughtMission	1	256	256	1118747
+Interface\Garrison\ShipsEnemyGalleonAMission	1	256	256	1118820
+Interface\Garrison\ShipsEnemyGalleonHMission	1	256	256	1118783
+Interface\Garrison\ShipsEnemySubmarineAMission	1	256	256	1118766
+Interface\Garrison\ShipsEnemySubmarineHMission	1	256	256	1118751
+Interface\Garrison\ShipsEnemyTroopTransportMission	1	256	256	1118742
+Interface\Garrison\ShipsGalleonAMap	1	128	128	1118818
+Interface\Garrison\ShipsGalleonHMap	1	128	128	1118723
+Interface\Garrison\ShipsSubmarineAMap	1	128	128	1118765
+Interface\Garrison\ShipsSubmarineHMap	1	128	128	1118750
+Interface\Garrison\ShipsTroopTransportMap	1	128	128	1118741
+Interface\Garrison\TalentTreeChromie	1	512	512	1671295
+Interface\Garrison\TalentTreeExpedition	1	512	512	4723960
+Interface\Garrison\TalentTreeHorrificVision	1	1024	1024	6789878
+Interface\Garrison\TalentTreePowerSystem	1	1024	1024	7833503
+Interface\Glues\CharacterCreate\CharacterCreateIcons	141	2048	1024	1662186
+Interface\Glues\CharacterSelect\UICharacterSelectGlues	118	1024	1024	5648070
+Interface\Glues\CharacterSelect\UICharacterSelectGlues2x	118	2048	2048	5648073
+Interface\Glues\CharacterCreate\CharacterCreate	71	2048	2048	1253496
+Interface\Glues\Common\CinematicButtonsLargeAtlas	34	2048	1024	5548240
+Interface\Glues\CharacterSelect\UICharacterSelectGluesGrayscale	28	512	512	6870745
+Interface\Glues\CharacterSelect\UICharacterSelectGluesGrayscale2x	28	1024	1024	6870770
+Interface\Glues\Common\CinematicButtonsAtlas	26	1024	512	1030215
+Interface\Glues\AccountUpgrade\ClassTrialThanksFrame	13	1024	1024	1399006
+Interface\Glues\AccountUpgrade\AccountUpgradeBanners	11	1024	512	1030295
+Interface\Glues\UIWowLabsQueueWidget	11	1024	1024	5456848
+Interface\Glues\CharacterCreate\CharacterCreateDropdown	9	1024	512	3575404
+Interface\Glues\GearUpdate\UIGearUpdate	9	512	1024	5911899
+Interface\Glues\GearUpdate\UIGearUpdate2x	9	1024	2048	5911902
+Interface\Glues\CharacterSelect\GlueAnnouncementPopup	8	2048	1024	1444665
+Interface\Glues\CharacterUpdatePanel	8	1024	1024	5201892
+Interface\Glues\CharacterCreate\CharacterCreateClassTrial	7	256	128	1399780
+Interface\Glues\CharacterCreate\CharacterCreateStartingZones1	6	2048	2048	3552990
+Interface\Glues\CharacterCreate\CharacterCreateStartingZones2	6	2048	2048	3553247
+Interface\Glues\CharacterCreate\CharacterCreateStartingZones3	6	2048	2048	3553268
+Interface\Glues\CharacterCreate\CharacterCreateStartingZones4	6	2048	2048	3553272
+Interface\Glues\Common\UIFrameGluesTextPanel	6	64	256	4185749
+Interface\Glues\Common\UIFrameTooltipGlues	6	32	128	4185482
+Interface\Glues\CharacterCreate\BlizzconCC2015	4	1024	1024	1279522
+Interface\Glues\CharacterCreate\BlizzconCC2017	4	1024	1024	1726295
+Interface\Glues\CharacterCreate\CharacterCreateStartingZones5	4	2048	2048	3553331
+Interface\Glues\CharacterCreate\CharacterCreateTest	4	2048	1024	3259978
+Interface\Glues\AccountUpgrade\ClassTrialTimer	3	512	256	1399697
+Interface\Glues\Common\LegionLogo	3	512	1024	1260826
+Interface\Glues\CharacterCreate\BlizzconCC2019	2	2048	2048	3185348
+Interface\Glues\CharacterCreate\NewCharacterNotification	2	128	128	929716
+Interface\Glues\Common\UIFrameGluesTextPanelVertical	2	32	32	4185755
+Interface\Glues\Common\UIFrameTooltipGluesVertical	2	64	16	4185485
+Interface\Glues\CharacterCreate\AlliedRacesAllianceandHordeBanner	1	256	1024	1723114
+Interface\Glues\CharacterCreate\BlizzconCC2015DH	1	1024	1024	1279523
+Interface\Glues\CharacterCreate\CharacterCreateMetalFrameHorizontal	1	256	32	1399691
+Interface\Glues\CharacterCreate\CharacterCreateMetalFrameVertical	1	32	256	1399693
+Interface\Glues\CharacterCreate\CharacterCreateStartingZonesExilesReach	1	1024	1024	3553334
+Interface\Glues\CharacterSelect\CharacterUndelete	1	32	32	975752
+Interface\Glues\CharacterSelect\GlueAnnouncementPopupBackground	1	512	512	3775278
+Interface\Glues\Common\UIFrameTooltipGluesBackground	1	64	64	4185487
+Interface\GroupOrganizer\UIGroupOrganizer	29	2048	1024	5854942
+Interface\GroupOrganizer1x\UIGroupOrganizer1x	29	1024	512	5854945
+Interface\GuildFrame\Communities	29	1024	512	1981967
+Interface\GuildFrame\CommunitiesAddChat	6	1024	1024	1958313
+Interface\GuildFrame\CommunitiesFinder	6	1024	512	2565625
+Interface\GuildFrame\GuildLevelRing	1	64	32	1030382
+Interface\HUD\UIGroupManager	103	1024	1024	5524935
+Interface\HUD\UIGroupManager2x	103	2048	2048	5524932
+Interface\HUD\UIWowlabsActionBar	96	2048	2048	5456935
+Interface\HUD\UICalendar	93	256	256	4618663
+Interface\HUD\UIUnitFrame	87	1024	512	4631591
+Interface\HUD\UIUnitFrame2x	71	2048	1024	4642466
+Interface\HUD\UIMicroMenu2x	64	1024	512	4708813
+Interface\HUD\UIDeathKnightRunes	58	512	256	4876501
+Interface\HUD\UIDeathKnightRunes2x	58	1024	512	4876498
+Interface\HUD\UIActionBar	47	256	1024	4613342
+Interface\HUD\UIPaladinHolyPower	41	512	512	4719247
+Interface\HUD\UIPaladinHolyPower2x	41	1024	1024	4719244
+Interface\HUD\UIActionBar2x	40	512	2048	4615764
+Interface\HUD\UIMinimap	37	512	512	4618651
+Interface\HUD\UIMinimap2x	37	512	1024	4618666
+Interface\HUD\UIWarlockSoulShard	34	512	256	4715163
+Interface\HUD\UIWarlockSoulShard2x	34	1024	512	4715166
+Interface\HUD\UIIconsWowlabsSquadSize	31	2048	2048	5456860
+Interface\HUD\UIEvokerEssence	28	512	256	4631562
+Interface\HUD\UICombatTimelineWarningIcons	27	512	256	7494373
+Interface\HUD\UIEvokerEssence2x	27	1024	512	4631565
+Interface\HUD\UIMapDropPlunderstorm	26	1024	1024	6256022
+Interface\HUD\UIPartyFrame	22	256	256	4681512
+Interface\HUD\UIUnitFrameBoss	18	256	256	4703659
+Interface\HUD\UIUnitFrameBoss2x	18	512	512	4703662
+Interface\HUD\UIUnitFrameHighContrast	18	512	512	5154074
+Interface\HUD\UIDevourerDemonHunterResourceBars	17	256	128	7331466
+Interface\HUD\UIDevourerDemonHunterResourceBars2x	17	512	256	7331473
+Interface\HUD\UIPlunderstormTopMenu	17	1024	512	6310284
+Interface\HUD\UIActionBarFX	15	2048	1024	5199404
+Interface\HUD\UIActionBarFXx2	15	2048	2048	4624242
+Interface\HUD\UICombatTimeline	15	1024	1024	7389803
+Interface\HUD\UICombatTimeline2x	15	2048	2048	7389773
+Interface\HUD\UIExperienceBar	15	2048	64	4613345
+Interface\HUD\UIExperienceBar2x	15	2048	256	4615784
+Interface\HUD\UIGroupFinderFlipbook	14	2048	1024	4616456
+Interface\HUD\UIRogueCombPoints	14	512	512	4902605
+Interface\HUD\UIRogueComboPoints2x	14	1024	1024	4902602
+Interface\HUD\UIUnitFrameClassIcons2x	13	512	512	5245923
+Interface\HUD\UICooldownManagerFX	12	512	1024	6685874
+Interface\HUD\UICooldownManagerFX2x	12	2048	1024	6693422
+Interface\HUD\UIGuildBanner	12	128	128	4764688
+Interface\HUD\UIMageArcaneCharge	12	512	256	5045210
+Interface\HUD\UIMageArcaneCharge2x	12	1024	512	5042001
+Interface\HUD\UIMonkChi	12	256	256	4744156
+Interface\HUD\UIMonkChi2x	12	512	512	4743725
+Interface\HUD\UIDebuffFrames	11	256	128	7553349
+Interface\HUD\UIDebuffFrames2x	11	512	256	7582803
+Interface\HUD\UIDruidComboPoints	10	256	256	4883273
+Interface\HUD\UIDruidComboPoints2x	10	512	512	4883270
+Interface\HUD\UIUnitFrameBossCenter	10	256	256	7864813
+Interface\HUD\UIUnitFrameBossCenter2x	10	512	512	7864818
+Interface\HUD\CombatAssistantSingleButton	9	1024	2048	6992986
+Interface\HUD\UIWowlabsSpectatorMode	9	1024	64	5456932
+Interface\HUD\CombatAssistantSingleButton2x	8	2048	2048	6992989
+Interface\HUD\UIDamageMeters	8	512	256	7499559
+Interface\HUD\UIDamageMeters2x	8	1024	512	7499557
+Interface\HUD\UIGuildBanner2x	8	256	256	4764691
+Interface\HUD\UIWowlabsAbilityRarity	7	256	128	5456927
+Interface\HUD\UIActionBarVertical	6	256	32	4613348
+Interface\HUD\UICommonOpacityBackground	6	32	64	5147221
+Interface\HUD\UICooldownManagerDebuffFrames	6	256	256	7551598
+Interface\HUD\UICooldownManagerDebuffFrames2x	6	512	512	7551600
+Interface\HUD\UIHUDWowLabsItemBelt	6	256	256	5456764
+Interface\HUD\UINameplates	6	512	128	7241122
+Interface\HUD\UIWowlabsLevelUp	5	1024	512	5456854
+Interface\HUD\UIActionBarVertical2x	4	256	64	4615769
+Interface\HUD\UICooldownManager	4	256	128	6704514
+Interface\HUD\UICooldownManager2x	4	512	256	6739577
+Interface\HUD\UIMinimapVertical	4	64	16	4618654
+Interface\HUD\UIMinimapVertical2x	4	64	64	4618675
+Interface\HUD\UIMonkStagger	4	128	64	5412382
+Interface\HUD\UIMonkStagger2x	4	256	128	5412376
+Interface\HUD\UIPriestInsanity	4	1024	1024	5412495
+Interface\HUD\UIPriestInsanity2x	4	2048	2048	5412318
+Interface\HUD\UIWoWLabsMinimapVoidTexturesLighting	4	2048	2048	5607602
+Interface\HUD\CombatAssistantHighlight	3	2048	1024	6992992
+Interface\HUD\CombatAssistantHighlight2x	3	2048	2048	6992995
+Interface\HUD\UIEvokerEbonMight	3	128	64	5174686
+Interface\HUD\UIEvokerEbonMight2x	3	256	64	5174689
+Interface\HUD\UIIconsWowlabsSpellTypes	3	128	64	5456857
+Interface\HUD\UIPendingSpinnerA	3	512	256	5413429
+Interface\HUD\UIWowLabsMinimapVoidTextures	3	2048	2048	5456845
+Interface\HUD\MinimapFilter	2	128	64	5756295
+Interface\HUD\UICommonOpacityBackgroundVertical	2	32	32	5147228
+Interface\HUD\UIDemonHunterFury	2	128	32	5410910
+Interface\HUD\UIDemonHunterFury2x	2	256	64	5410913
+Interface\HUD\UIDruidAstralPower	2	128	32	5410916
+Interface\HUD\UIDruidAstralPower2x	2	256	64	5410919
+Interface\HUD\UIExperienceBarFXBlue2x	2	2048	1024	5014178
+Interface\HUD\UIExperienceBarFXGreen2x	2	2048	1024	5014219
+Interface\HUD\UIExperienceBarFXPurple2x	2	2048	1024	5014232
+Interface\HUD\UIExperienceBarFXRed2x	2	2048	1024	5014235
+Interface\HUD\UIExperienceBarFXSand2x	2	2048	1024	5014246
+Interface\HUD\UIMinimapMail	2	256	512	5201351
+Interface\HUD\UIMinimapMail2x	2	512	1024	5204928
+Interface\HUD\UIShamanMaelstrom	2	128	32	5410922
+Interface\HUD\UIShamanMaelstrom2x	2	256	64	5410927
+Interface\HUD\UIWowlabsCurrencyContainer	2	256	256	5456851
+Interface\HUD\CombatAssistantHighlightSingleFrame	1	128	128	7464534
+Interface\HUD\CombatAssistantSingleButtonMask	1	64	64	6992998
+Interface\HUD\CombatAssistantSingleButtonMask2x	1	128	128	6993001
+Interface\HUD\PlunderstormGlues2	1	2048	2048	5656510
+Interface\HUD\PlunderstormPartyHealthbarMask	1	128	32	5662682
+Interface\HUD\PlunderstormPlayerHealthbarMask	1	128	32	5680790
+Interface\HUD\PlunderstormPlayerHealthbarMask2x	1	256	64	5680793
+Interface\HUD\UIActionBarAutoCastMask	1	32	32	5550114
+Interface\HUD\UIActionBarAutoCastMaskx2	1	64	64	5550111
+Interface\HUD\UIActionBarBackground	1	8	8	4615740
+Interface\HUD\UIActionBarCastingMaskx2	1	128	128	4624362
+Interface\HUD\UIActionBarFXCastEndMask	1	64	64	5199409
+Interface\HUD\UIActionBarFXCastEndMaskx2	1	128	128	4624365
+Interface\HUD\UIActionBarFXProcMaskx2	1	64	64	4624259
+Interface\HUD\UIActionBarFXStackCooldown	1	256	256	5228478
+Interface\HUD\UIActionBarFrame2x	1	128	128	5548548
+Interface\HUD\UIActionBarIconFrameMask	1	64	64	4626072
+Interface\HUD\UIActionBarInterruptMask	1	64	64	5199418
+Interface\HUD\UIActionBarInterruptMaskx2	1	128	128	5145744
+Interface\HUD\UIActionBarTargetingMask	1	64	64	5199425
+Interface\HUD\UIActionBarTargetingMaskx2	1	64	64	5145742
+Interface\HUD\UIClassResourceBarMask	1	128	16	5412773
+Interface\HUD\UIClassResourceBarMask2x	1	256	32	5412776
+Interface\HUD\UICombatTimelineHighlightMask	1	64	64	7393789
+Interface\HUD\UICombatTimelineHighlightMask2x	1	128	128	7393791
+Interface\HUD\UICombatTimelineMask	1	16	16	7390391
+Interface\HUD\UICombatTimelineMask2x	1	32	32	7390350
+Interface\HUD\UICommonOpacityBackgroundCenter	1	32	32	5147236
+Interface\HUD\UICooldownManagerMask	1	64	64	6707800
+Interface\HUD\UICooldownManagerPandemicBarMask	1	32	32	7553101
+Interface\HUD\UICooldownManagerPandemicBarMask2x	1	64	64	7553107
+Interface\HUD\UICooldownManagerPandemicMask	1	64	64	7552325
+Interface\HUD\UICooldownManagerPandemicMask2x	1	128	128	7552328
+Interface\HUD\UIExperienceBarFXMASK2x	1	1024	1024	5013775
+Interface\HUD\UIMicroMenuPortraitMask2x	1	64	128	5228950
+Interface\HUD\UIMinimapBackground	1	32	32	4618657
+Interface\HUD\UIMinimapBackground2x	1	64	64	4618669
+Interface\HUD\UIMinimapDownBackground	1	32	32	4618660
+Interface\HUD\UIMinimapDownBackground2x	1	64	64	4618672
+Interface\HUD\UIMinimapMask	1	256	256	4619240
+Interface\HUD\UIMinimapMask2x	1	512	512	4619252
+Interface\HUD\UINameplatesMask	1	256	32	7241129
+Interface\HUD\UIPartyFramePortraitOffHealthMask	1	128	16	4691161
+Interface\HUD\UIPartyFramePortraitOffManaMask	1	128	16	4691158
+Interface\HUD\UIPartyFramePortraitOnHealthMask	1	128	16	4737301
+Interface\HUD\UIPartyFramePortraitOnManaMask	1	128	16	4737298
+Interface\HUD\UIPartyFramePortraitOnVehicleHealthMask	1	128	16	4869604
+Interface\HUD\UIPartyFramePortraitOnVehicleManaMask	1	128	16	4824798
+Interface\HUD\UIUnitFrameHorizontal	1	16	16	5143719
+Interface\HUD\UIUnitFrameHorizontal2x	1	32	32	6380639
+Interface\HUD\UIUnitFrameMinusMobHealthMask	1	128	16	4869601
+Interface\HUD\UIUnitFrameMinusMobHealthMask2x	1	256	32	5321224
+Interface\HUD\UIUnitFramePlayerHealthMask	1	128	32	4697851
+Interface\HUD\UIUnitFramePlayerHealthMask2x	1	256	64	5321215
+Interface\HUD\UIUnitFramePlayerManaMask	1	128	16	4697854
+Interface\HUD\UIUnitFramePlayerManaMask2x	1	256	32	5321218
+Interface\HUD\UIUnitFramePlayerPortraitMask	1	64	64	4682541
+Interface\HUD\UIUnitFramePlayerPortraitMask2x	1	128	128	5321198
+Interface\HUD\UIUnitFramePlayerTempHPLossDividerMask	1	32	32	5793171
+Interface\HUD\UIUnitFramePlayerTempHPLossDividerMask2x	1	64	64	5793174
+Interface\HUD\UIUnitFrameRestingFlipbook	1	512	512	4659635
+Interface\HUD\UIUnitFrameTargetHealthMask	1	128	32	4680792
+Interface\HUD\UIUnitFrameTargetHealthMask2x	1	256	64	5321212
+Interface\HUD\UIUnitFrameTargetManaMask	1	256	16	4680795
+Interface\HUD\UIUnitFrameTargetManaMask2x	1	512	32	5321221
+Interface\HUD\UIworldmaparrow2x	1	128	128	6152823
+Interface\HelpFrame\NewPlayerExperienceParts	42	2048	1024	1065418
+Interface\HelpFrame\Helptip	1	128	32	3055481
+Interface\HelpFrame\HelptipArrowMask	1	64	32	3055484
+Interface\Housing\HousingItemCategoryNavigation	127	1024	1024	6320240
+Interface\Housing\HousingItemCategoryNavigation2x	127	2048	2048	6320692
+Interface\Housing\HouseUpgradePanel	46	1024	1024	7242852
+Interface\Housing\HouseUpgradePanel2x	37	2048	2048	7242868
+Interface\Housing\HousingDashboardInitiativesPanel	37	1024	512	6875169
+Interface\Housing\HousingDashboardInitiativesPanel2x	37	2048	1024	6875186
+Interface\Housing\HousingDecorAbilityIcons	37	512	512	6653881
+Interface\Housing\HousingDecorAbilityIcons2x	37	1024	1024	6653876
+Interface\Housing\HouseFinderPanel2x	29	2048	1024	7012560
+Interface\Housing\HouseFinderPanel	28	1024	512	7013569
+Interface\Housing\HousingDecorControls	25	512	128	6654379
+Interface\Housing\HousingDecorControls2x	25	1024	256	6654376
+Interface\Housing\HousingLayoutEditor2x	25	1024	512	7361255
+Interface\Housing\HouseChestContainer	23	1024	2048	6356256
+Interface\Housing\HousingLayoutEditor	23	512	256	7361809
+Interface\Housing\HouseChestContainer2x	20	1024	2048	6356253
+Interface\Housing\HousingArtisanalRoomIcons	20	1024	1024	7525545
+Interface\Housing\HousingCatalogPanel	15	1024	1024	7344956
+Interface\Housing\HousingCatalogPanel2x	15	2048	2048	7344960
+Interface\Housing\HousingRoomIcons	15	512	512	6648988
+Interface\Housing\HousingCelebratoryToast	14	2048	1024	7320240
+Interface\Housing\HousingBasicPanel	10	512	512	7184018
+Interface\Housing\HousingBasicPanel2x	10	1024	512	7184694
+Interface\Housing\HousingHotKeys	10	256	128	7508739
+Interface\housing\HousingHotKeys2x	9	256	256	7508707
+Interface\Housing\HousingDyeTemplate	8	256	128	6437722
+Interface\Housing\HousingMapIcons	8	128	128	7336958
+Interface\Housing\HousingMapIcons2x	8	256	256	7336950
+Interface\Housing\HousingCommonIcons	7	256	256	8040088
+Interface\Housing\HousingShowcasePanel	6	1024	512	7876410
+Interface\Housing\HousingShowcasePanel2x	6	2048	1024	7876432
+Interface\Housing\HousingBulletinBoardPanel	5	1024	512	7385647
+Interface\Housing\HousingBulletinBoardPanel2x	5	2048	1024	7385629
+Interface\Housing\HousingLayoutEditorFX	5	256	256	7386081
+Interface\Housing\HousingLayoutEditorFX2x	5	512	512	7386088
+Interface\Housing\HousingUIAdvancedModeScale	5	256	128	7382990
+Interface\Housing\HousingUIAdvancedModeScale2x	5	512	256	7382987
+Interface\housing\HousingDecorAbilityBar	5	256	512	6653697
+Interface\Housing\HousingCommonIcons2x	4	256	256	8040086
+Interface\Housing\HousingMarketHearthSteelIcons	4	128	64	7287923
+Interface\Housing\ExteriorCustomization	3	256	256	7324299
+Interface\Housing\HousingTargetViewHousesPanel	3	512	256	7428054
+Interface\Housing\HousingTargetViewHousesPanel2x	3	1024	512	7428052
+Interface\housing\HousingDecorAbilityBarFX	3	2048	2048	7263653
+Interface\Housing\HousingSimplePanel	2	256	256	7428047
+Interface\Housing\HousingSimplePanel2x	2	512	512	7428036
+Interface\Housing\HouseChestContainerHighlightFlipbook	1	512	1024	7163812
+Interface\Housing\HouseChestContainerHighlightFlipbook2x	1	1024	2048	7163814
+Interface\Housing\HouseChestItemMask	1	96	98	7152458
+Interface\Housing\HouseUpgradePanelBarMask	1	128	128	7337251
+Interface\Housing\HouseUpgradePanelBarMask2x	1	256	256	7337158
+Interface\Housing\HouseUpgradePanelFX	1	1024	1024	7296099
+Interface\Housing\HouseUpgradePanelFX2x	1	2048	2048	7273951
+Interface\Housing\HousingBasicPanelStoneBackground	1	512	512	7193898
+Interface\Housing\HousingBasicPanelStoneBackground2x	1	1024	1024	7193900
+Interface\Housing\HousingCelebratoryToastFlipbook	1	1024	2048	7324228
+Interface\Housing\HousingCelebratoryToastRaysMask	1	512	512	7322229
+Interface\Housing\HousingCelebratoryToastRevealMask	1	512	512	7324260
+Interface\Housing\HousingCelebratoryToastSheenMask	1	1024	1024	7320242
+Interface\Housing\HousingDashboardBackgroundEmpty	1	1024	512	7291613
+Interface\Housing\HousingDashboardBackgroundEmpty2x	1	2048	1024	7291565
+Interface\Housing\HousingDashboardBackgroundWelcome	1	1024	512	7291562
+Interface\Housing\HousingDashboardBackgroundWelcome2x	1	2048	1024	7291558
+Interface\Housing\HousingDashboardInitiativesBackgroundDurotar	1	1024	512	6891034
+Interface\Housing\HousingDashboardInitiativesBackgroundDurotar2x	1	2048	1024	6891038
+Interface\Housing\HousingDashboardInitiativesBackgroundElwynn	1	1024	512	6875179
+Interface\Housing\HousingDashboardInitiativesBackgroundElwynn2x	1	2048	1024	6875183
+Interface\Housing\HousingDashboardInitiativesBarFlipbook	1	1024	512	7195971
+Interface\Housing\HousingDashboardInitiativesBarFlipbook2x	1	2048	1024	7194186
+Interface\Housing\HousingDashboardInitiativesDividerVert	1	4	16	6892828
+Interface\Housing\HousingDashboardInitiativesFXFlipbook	1	1024	1024	7164282
+Interface\Housing\HousingDashboardInitiativesFXFlipbook2x	1	2048	2048	7164090
+Interface\Housing\HousingDashboardInitiativesPipFlipbook	1	512	512	7164262
+Interface\Housing\HousingDashboardInitiativesPipFlipbook2x	1	1024	1024	7164119
+Interface\Housing\HousingKioskEndBackground	1	2048	2048	7183976
+Interface\Housing\HousingKioskStartBackground	1	2048	2048	7170840
+Interface\Housing\HousingLayoutEditorFXMask	1	128	128	7386125
+Interface\Housing\HousingLayoutEditorFXMask2x	1	256	256	7386194
+Interface\Housing\HousingMapAlerts	1	1024	256	7507510
+Interface\Housing\HousingSimpleWoodFrame	1	256	256	7431118
+Interface\Housing\HousingUIWoodSign	1	256	32	7389035
+Interface\Housing\HousingUIWoodSign2x	1	512	64	7388889
+Interface\Housing\HousingWoodFrame	1	512	512	7012485
+Interface\Housing\HousingWoodFrame2x	1	1024	1024	7012488
+Interface\Housing\UIMinimapHousingIndoor	1	512	512	7429653
+Interface\Housing\WoodFrameBasicBackground	1	256	256	7154167
+Interface\Housing\WoodframePanel	1	512	128	7163726
+Interface\housing\HousingCornerstoneBackground	1	512	512	7154224
+Interface\housing\HousingDecorAbilityBarFXHorzmoveMask	1	64	64	7266217
+Interface\housing\HousingDecorAbilityBarFXHorzmoveMask2x	1	128	128	7300404
+Interface\housing\HousingDecorAbilityBarFXRotateMask	1	64	64	7266219
+Interface\housing\HousingDecorAbilityBarFXRotateMask2x	1	128	128	7300414
+Interface\housing\HousingDecorAbilityBarFXScaleFreePlacementMask	1	64	64	7300391
+Interface\housing\HousingDecorAbilityBarFXScaleFreePlacementMask2x	1	128	128	7300397
+Interface\housing\HousingDecorAbilityBarFXScaleMask	1	64	64	7266221
+Interface\housing\HousingDecorAbilityBarFXScaleMask2x	1	128	128	7300416
+Interface\housing\HousingDecorAbilityBarFXSnapMask	1	64	64	7300394
+Interface\housing\HousingDecorAbilityBarFXSnapMask2x	1	128	128	7300426
+Interface\housing\HousingItemWoodIconFrame	1	128	128	7498608
+Interface\housing\HousingStoneHouseSketchBackground	1	1024	512	7447855
+Interface\housing\HousingStoneHouseSketchBackground2x	1	2048	1024	7447853
+Interface\InGameLanguagues\InGameLanguagesFurbolgBlack	36	256	256	4900249
+Interface\InGameLanguagues\InGameLanguagesFurbolgDarkBrown	36	256	256	4900228
+Interface\InGameLanguagues\InGameLanguagesFurbolgWhite	36	256	256	4900225
+Interface\InGameLanguagues\InGameLanguagesProgenitor	36	256	256	4216982
+Interface\InGameLanguagues\InGameLanguagesProgenitorBlack	36	256	256	4224629
+Interface\InGameLanguagues\InGameLanguagesProgenitorBroadcastYellow	36	256	256	4226387
+Interface\InGameLanguagues\InGameLanguagesProgenitorWhite	36	256	256	4224626
+Interface\InGameLanguagues\InGameLanguagesProgenitorBlackDarkBrown	35	256	256	4226390
+Interface\Interface\FrameGeneral\UIFrame	18	128	128	1723831
+Interface\ItemSocketingFrame\Sockets	33	512	256	2958680
+Interface\ItemTextFrame\Book	2	512	512	1368285
+Interface\Jailerstower\EyeoftheJailer	66	1024	1024	3691471
+Interface\Jailerstower\Scenariopowerlistjailerstower	30	1024	512	3447177
+Interface\Jailerstower\Scorebarjailerstower	21	512	512	4087465
+Interface\Jailerstower\UIFramejailerstower	19	2048	1024	3431637
+Interface\Jailerstower\Wayfinderjailerstower	15	1024	1024	3730393
+Interface\Jailerstower\Scoreboardjailerstower	13	512	1024	4072825
+Interface\Jailerstower\WayfinderTierBackgroundsjailerstower	7	512	256	3730396
+Interface\Jailerstower\TalentTreejailerstower	2	512	512	4095174
+Interface\Jailerstower\ScenarioPowerListjailerstowervertical	1	256	16	3463232
+Interface\Jailerstower\Scoreboardjailerstowergemmask	1	32	64	4074825
+Interface\Journey\JourneysFrameEncountersButton	8	1024	1024	7486951
+Interface\Journeys\JourneysFrame	65	1024	1024	7486929
+Interface\Journeys\JourneysFrame2x	64	2048	2048	7486942
+Interface\Journeys\JourneysFrameEncountersButton2x	8	2048	2048	7486954
+Interface\Journeys\JourneysFrameBackground	1	1024	512	7486947
+Interface\Journeys\JourneysFrameBackground2x	1	2048	1024	7486949
+Interface\LFGFrame\GroupFinder	92	2048	1024	985877
+Interface\LFGFrame\UILFGPrompts	45	2048	2048	5171843
+Interface\LFGFrame\RoleIcons	3	64	32	2134184
+Interface\LFGFRAME\UILFGProgressBar2x	2	1024	64	7129608
+Interface\LFGFrame\LFG	2	64	32	999232
+Interface\LFGFrame\UILFGProgressBar	2	512	64	7129606
+Interface\LFGFrame\LFGDungeonToast	1	512	128	3884129
+Interface\Legionfall\Legionfall	27	1024	1024	1579862
+Interface\Legionfall\LegionfallHorizontal	3	256	64	1579863
+Interface\LemixArtifact\LemixArtifact	32	1024	512	7143238
+Interface\LevelUp\BossBanner	14	512	512	1093802
+Interface\LevelUp\LevelUpUI	13	1024	512	4000331
+Interface\LevelUp\MinorTalents	5	512	512	974985
+Interface\LoadScreens\LoadingScreenHorizontal	3	512	1024	3007444
+Interface\LoadScreens\LoadingScreenAssets	2	512	2048	3007438
+Interface\LoadScreens\LoadingScreenBottomFill	1	2048	1024	3007441
+Interface\LoadScreens\LoadingScreenSideFill	1	2048	2048	3007474
+Interface\LoadScreens\LoadingScreenVertical	1	128	512	3007477
+Interface\LoadScreens\LoadingScreenleftBackground	1	2048	2048	3007466
+Interface\LoadScreens\LoadingScreenrightBackground	1	2048	2048	3007469
+Interface\LootFrame\LootToastAtlas	31	1024	512	1005293
+Interface\LootFrame\LootGreatVault	30	2048	2048	5322736
+Interface\LootFrame\LootRollFrame	30	512	512	5148876
+Interface\LootFrame\LootGreatVaultFX	15	2048	2048	6012160
+Interface\LootFrame\HousingItemToast	13	512	512	6325342
+Interface\LootFrame\HousingItemToast2x	13	1024	1024	6325339
+Interface\LootFrame\LootRolls100	12	1024	1024	5464939
+Interface\LootFrame\LootFrame	8	512	1024	4700716
+Interface\LootFrame\LegendaryToast	6	512	512	1372870
+Interface\LootFrame\LootRollsAnimation	5	2048	1024	5161789
+Interface\LootFrame\PvPRatedLootToast	2	512	256	1536706
+Interface\LootFrame\RecipeToast	2	512	128	1337565
+Interface\LootFrame\CosmeticToast	1	512	128	4235929
+Interface\LootFrame\HousingItemToastFXFlipbook	1	2048	1024	7083276
+Interface\LootFrame\HousingItemToastMask	1	512	512	7083747
+Interface\LootFrame\LootGreatVaultFXPart2	1	2048	2048	6018360
+Interface\LootFrame\MountToast	1	512	128	1603845
+Interface\LootFrame\PetToast	1	512	128	1603846
+Interface\MOTHER_TalentTree\MOTHERtalenttree	1	512	512	3166662
+Interface\MacroFrame\MacroPopup	14	256	256	1538570
+Interface\MacroFrame\MacroPopupVertical	3	128	256	1538571
+Interface\MainMenuBar\MainMenuBar	55	1024	256	1721259
+Interface\MajorFaction\EvergreenToastCelebration	8	512	512	7577832
+Interface\MajorFaction\EvergreenToastCelebrationMask	1	512	512	7577834
+Interface\MajorFactions\TheWarWithinMajorFactionsCelebration	12	1024	512	5930314
+Interface\MajorFactions\majorfactioncelebration	11	1024	512	4742693
+Interface\MajorFactions\TheWarWithinMajorFactionsIcons	9	2048	2048	5930301
+Interface\MajorFactions\MidnightMajorFactionsIcons	8	512	512	7446932
+Interface\MajorFactions\MajorFactionsIcons	7	2048	2048	4672345
+Interface\MajorFactions\MajorFactionEmissary	2	512	256	4869607
+Interface\Map\MapFogOfWar	1	128	128	2002950
+Interface\Map\MapFogOfWarMaskHardEdge	1	128	128	2015282
+Interface\Map\MapFogOfWarMaskSoftEdge	1	128	128	2015284
+Interface\Masks\CircleMask	1	64	64	3528314
+Interface\Masks\CircleMaskScalable	1	64	64	3605349
+Interface\Masks\ProgressBarDiamondPipMask	1	64	64	5899865
+Interface\Masks\SquareMask	1	64	64	4733159
+Interface\Masks\TransparentSquareMask	1	64	64	5385291
+Interface\MerchantFrame\Merchant	5	512	256	5222222
+Interface\Minimap\ObjectIconsAtlas	499	1024	1024	1121272
+Interface\minimap\UIEventPoiIcons	28	256	256	5937141
+Interface\minimap\UIEventPoiIcons2x	28	512	512	5946387
+Interface\Minimap\MapFyrakkEvent	9	512	1024	5144766
+Interface\Minimap\ArgusVindicaar	6	512	256	1859177
+Interface\Minimap\PartyRaidBlipsV2	2	64	32	1523129
+Interface\Minimap\MinimapClock	1	64	32	1068154
+Interface\MixingPoolBar\MixingPoolBar	14	256	128	3584377
+Interface\MoneyFrame\MoneyFrame	4	256	128	1667824
+Interface\Mount\Motionsicknesspart1	2	2048	2048	4919364
+Interface\Mount\Motionsicknesspart2	1	2048	2048	4919367
+Interface\Navigation\IngameNavigationUI	3	64	64	3308452
+Interface\Options\OptionsExpandListButton	7	128	128	4571485
+Interface\OptionsFrame\Options	14	1024	1024	1318750
+Interface\OptionsFrame\ColorblindSettings	4	256	256	1102559
+Interface\PVPScoreboard\PVPScoreboardColumnStats	15	128	128	2994896
+Interface\PaperDoll\Inspect	1	64	64	1489023
+Interface\PaperDollInfoFrame\PaperDollInfoPart1	11	1024	1024	1400895
+Interface\PaperDollInfoFrame\PaperDollInfoPart2	4	1024	512	1400896
+Interface\PaperDollInfoFrame\ParagonReputation	3	64	64	1575358
+Interface\PETBATTLES\PetBattleHUDAtlas	27	1024	1024	878877
+Interface\PetBattles\PetJournalBits	23	256	512	922390
+Interface\PetBattles\MountEquipment	6	512	512	2918637
+Interface\PetBattles\PetJournalBigChunks	3	512	512	922389
+Interface\PetBattles\MountJournalicons	2	128	64	922037
+Interface\PetStableFrame\HunterPetStable	34	2048	2048	5551744
+Interface\PhotosensitivityWarning\PhotosensitivityBackground	2	512	256	5903054
+Interface\PhotosensitivityWarning\PhotosensitivityWarningParchment	1	512	512	5907435
+Interface\Picture\SecretsoAzerothOhnahraStatue	1	256	512	5332806
+Interface\Picture\SecretsoAzerothTuskarrMonument	1	256	512	5244786
+Interface\PlayerChoice\CypherTalentPlayerChoice	25	2048	1024	4329828
+Interface\PlayerChoice\GenericPlayerChoice	22	2048	2048	4822549
+Interface\PlayerChoice\CypherTalentPlayerChoiceFXButtonMask	1	256	64	4329830
+Interface\PlayerChoice\CypherTalentPlayerChoiceFXGlowMask	1	256	256	4329832
+Interface\PlayerChoice\CypherTalentPlayerChoiceFXIconMask	1	128	128	4329834
+Interface\PlayerChoice\CypherTalentPlayerChoiceFXLineMask	1	512	512	4329836
+Interface\PlayerChoice\CypherTalentPlayerChoiceVerticalTile	1	256	512	4329838
+Interface\PlayerChoice\GenericPlayerChoiceButtonHighlightMask	1	256	256	5227822
+Interface\PlayerChoice\GenericPlayerChoiceGoldMask	1	1024	1024	5224930
+Interface\PlayerChoice\GenericPlayerChoiceIconMask	1	128	128	5224936
+Interface\PlayerChoice\GenericPlayerChoiceSilverMask	1	1024	1024	5224933
+Interface\PlayerChoice\GenericPlayerChoiceTitanLinesMask	1	256	256	5224939
+Interface\PlayerChoice\GenericPlayerChoiceTitanLinesVerticalTile	1	512	512	5225358
+Interface\PlayerFrame\ClassOverlayComboPoints	14	128	128	1273404
+Interface\PlayerFrame\DruidEclipse	14	256	128	947347
+Interface\PlayerFrame\ClassOverlayHolyPower	11	256	64	1273208
+Interface\PlayerFrame\PriestInsanityBar	10	256	256	1252243
+Interface\PlayerFrame\PriestShadowUI	8	256	256	962472
+Interface\PlayerFrame\ClassOverlayDeathKnightRunes	6	128	128	1630812
+Interface\PlayerFrame\ClassOverlayDeathKnightRunesFill	6	128	128	1634385
+Interface\PlayerFrame\ClassOverlayWarlockShards725	6	256	64	1634969
+Interface\PlayerFrame\MageArcaneCharges	6	256	128	1252029
+Interface\PlayerFrame\MonkUIAtlas	6	256	128	969834
+Interface\PlayerFrame\PlayerFrameFX	4	128	64	1260270
+Interface\PlayerFrame\ClassOverlayDeathKnight	3	256	32	1273403
+Interface\PlayerFrame\ClassOverlayWarlockShards	3	32	64	1310401
+Interface\PlayerFrame\ClassOverlayFury	2	128	32	1273402
+Interface\PlayerFrame\DemonHunterBarHorizontal	2	128	32	1237599
+Interface\PlayerFrame\DruidLunarBarHorizontal	1	128	16	1251478
+Interface\PlayerFrame\ShamanMaelstromBarHorizontal	1	128	16	1251477
+Interface\Prey\UIPrey	10	256	256	7320502
+Interface\Prey\UIPrey2X	10	512	512	7320504
+Interface\Prey\PreyThreatIndicator	3	256	128	7194286
+Interface\Prey\UIpreyMask	1	64	64	7441428
+Interface\prey\UIpreyMask2x	1	128	128	7441453
+Interface\Professions\Professions	103	2048	2048	4417031
+Interface\Professions\Professions12	15	512	256	7487371
+Interface\Professions\ProfessionSpecializationPreviewPips	11	128	128	5005800
+Interface\Professions\ProfessionsQualityIcons	11	128	128	4703464
+Interface\Professions\CraftingOrders	8	1024	512	4853479
+Interface\Professions\ProfessionsFXAlchemy	5	2048	2048	4696956
+Interface\Professions\ProfessionsFXBlacksmithing	5	2048	2048	4683154
+Interface\Professions\ProfessionsFXEnchanting	5	2048	2048	4693223
+Interface\Professions\ProfessionsFXEngineering	5	2048	2048	4881558
+Interface\Professions\ProfessionsFXGearAugmentation	5	1024	1024	5891205
+Interface\Professions\ProfessionsFXHerbalism	5	2048	2048	4872270
+Interface\Professions\ProfessionsFXInscription	5	2048	2048	4872264
+Interface\Professions\ProfessionsFXJewelcrafting	5	2048	2048	4693237
+Interface\Professions\ProfessionsFXLeatherworking	5	2048	2048	4696971
+Interface\Professions\ProfessionsFXMining	5	2048	2048	4872225
+Interface\Professions\ProfessionsFXSkinning	5	2048	2048	4872267
+Interface\Professions\ProfessionsFXTailoring	5	2048	2048	4693230
+Interface\Professions\ProfessionsQualityT3	5	2048	1024	4723395
+Interface\Professions\ProfessionsQuality12Tier1	4	2048	1024	7487328
+Interface\Professions\ProfessionsQualityT1	4	2048	1024	4723389
+Interface\Professions\ProfessionsQualityT5	4	2048	1024	4723401
+Interface\Professions\ProfessionsQualityTier2	4	2048	1024	4723392
+Interface\Professions\ProfessionsQualityTier4	4	2048	1024	4723398
+Interface\Professions\ProfessionsQuality12Tier2	3	2048	1024	7487369
+Interface\Professions\ProfessionsFXCooking	2	2048	1024	4872261
+Interface\Professions\ProfessionsFXFishing	2	2048	1024	4881612
+Interface\Professions\ProfessionsMinimizedView	2	512	1024	5094125
+Interface\Professions\ProfessionBackgroundArt	1	1024	1024	4659666
+Interface\Professions\ProfessionBackgroundArtAlchemy	1	1024	1024	4625450
+Interface\Professions\ProfessionBackgroundArtBlacksmithing	1	1024	1024	4625448
+Interface\Professions\ProfessionBackgroundArtCooking	1	1024	1024	4671747
+Interface\Professions\ProfessionBackgroundArtEnchanting	1	1024	1024	4723320
+Interface\Professions\ProfessionBackgroundArtEngineering	1	1024	1024	4722478
+Interface\Professions\ProfessionBackgroundArtFishing	1	1024	1024	4723316
+Interface\Professions\ProfessionBackgroundArtHerbalism	1	1024	1024	4723159
+Interface\Professions\ProfessionBackgroundArtInscription	1	1024	1024	4723119
+Interface\Professions\ProfessionBackgroundArtJewelcrafting	1	1024	1024	4723112
+Interface\Professions\ProfessionBackgroundArtLeatherworking	1	1024	1024	4723154
+Interface\Professions\ProfessionBackgroundArtMining	1	1024	1024	4723189
+Interface\Professions\ProfessionBackgroundArtSkinning	1	1024	1024	4723308
+Interface\Professions\ProfessionBackgroundArtTailoring	1	1024	1024	4627497
+Interface\Professions\ProfessionSpecializationBackgroundArtAlchemy	1	1024	1024	4723331
+Interface\Professions\ProfessionSpecializationBackgroundArtBlacksmithing	1	1024	1024	4723325
+Interface\Professions\ProfessionSpecializationBackgroundArtCooking	1	1024	1024	4723334
+Interface\Professions\ProfessionSpecializationBackgroundArtEnchanting	1	1024	1024	4723337
+Interface\Professions\ProfessionSpecializationBackgroundArtEngineering	1	1024	1024	4723340
+Interface\Professions\ProfessionSpecializationBackgroundArtFishing	1	1024	1024	4723343
+Interface\Professions\ProfessionSpecializationBackgroundArtHerbalism	1	1024	1024	4723346
+Interface\Professions\ProfessionSpecializationBackgroundArtInscription	1	1024	1024	4723349
+Interface\Professions\ProfessionSpecializationBackgroundArtJewelcrafting	1	1024	1024	4723352
+Interface\Professions\ProfessionSpecializationBackgroundArtLeatherworking	1	1024	1024	4723355
+Interface\Professions\ProfessionSpecializationBackgroundArtMining	1	1024	1024	4723364
+Interface\Professions\ProfessionSpecializationBackgroundArtSkinning	1	1024	1024	4723358
+Interface\Professions\ProfessionSpecializationBackgroundArtTailoring	1	1024	1024	4723361
+Interface\Professions\ProfessionSpecializationMiniDialArtAlchemy	1	128	128	4734106
+Interface\Professions\ProfessionSpecializationMiniDialArtBlacksmithing	1	128	128	4734100
+Interface\Professions\ProfessionSpecializationMiniDialArtEnchanting	1	128	128	4734111
+Interface\Professions\ProfessionSpecializationMiniDialArtEngineering	1	128	128	4755699
+Interface\Professions\ProfessionSpecializationMiniDialArtHerbalism	1	128	128	4734118
+Interface\Professions\ProfessionSpecializationMiniDialArtInscription	1	128	128	4734102
+Interface\Professions\ProfessionSpecializationMiniDialArtJewelcrafting	1	128	128	4734114
+Interface\Professions\ProfessionSpecializationMiniDialArtLeatherworking	1	128	128	4734108
+Interface\Professions\ProfessionSpecializationMiniDialArtMining	1	128	128	4734120
+Interface\Professions\ProfessionSpecializationMiniDialArtSkinning	1	128	128	4734131
+Interface\Professions\ProfessionSpecializationMiniDialArtTailoring	1	128	128	4734097
+Interface\Professions\ProfessionSpecializationPreviewArtAlchemy	1	2048	1024	5004172
+Interface\Professions\ProfessionSpecializationPreviewArtBlacksmithing	1	2048	1024	5003191
+Interface\Professions\ProfessionSpecializationPreviewArtEnchanting	1	2048	1024	5004174
+Interface\Professions\ProfessionSpecializationPreviewArtEngineering	1	2048	1024	5004177
+Interface\Professions\ProfessionSpecializationPreviewArtHerbalism	1	2048	1024	5004180
+Interface\Professions\ProfessionSpecializationPreviewArtInscription	1	2048	1024	5004183
+Interface\Professions\ProfessionSpecializationPreviewArtJewelcrafting	1	2048	1024	5004186
+Interface\Professions\ProfessionSpecializationPreviewArtLeatherworking	1	2048	1024	5004235
+Interface\Professions\ProfessionSpecializationPreviewArtMining	1	2048	1024	5004238
+Interface\Professions\ProfessionSpecializationPreviewArtSkinning	1	2048	1024	5004241
+Interface\Professions\ProfessionSpecializationPreviewArtTailoring	1	2048	1024	5004168
+Interface\Professions\ProfessionsFXAlchemyDialFill	1	2048	2048	4696968
+Interface\Professions\ProfessionsFXBlacksmithingDialFill	1	2048	2048	4687507
+Interface\Professions\ProfessionsFXEnchantingDialFill	1	2048	2048	4693227
+Interface\Professions\ProfessionsFXEngineeringDialFill	1	2048	2048	4881561
+Interface\Professions\ProfessionsFXGearAugmentationMask	1	512	512	5891207
+Interface\Professions\ProfessionsFXHerbalismDialFill	1	2048	2048	4881598
+Interface\Professions\ProfessionsFXInscriptionDialFill	1	2048	2048	4881615
+Interface\Professions\ProfessionsFXJewelcraftingDialFill	1	2048	2048	4693240
+Interface\Professions\ProfessionsFXLeatherworkingDialFill	1	2048	2048	4696974
+Interface\Professions\ProfessionsFXMiningDialFill	1	2048	2048	4881619
+Interface\Professions\ProfessionsFXSkinningDialFill	1	2048	2048	4881622
+Interface\Professions\ProfessionsFXTailoringDialFill	1	2048	2048	4693233
+Interface\Professions\ProfessionsSkillBarMask	1	512	512	4626279
+Interface\Professions\ProfessionsSpecializationArrowLine	1	16	32	4731066
+Interface\Professions\ProfessionsSpecializationDialEdgeMask	1	512	512	4677142
+Interface\Professions\ProfessionsSpecializationDialFillMask	1	512	512	4687047
+Interface\Professions\ProfessionsSpecializationDialLineMaskOuter	1	512	512	4675866
+Interface\Professions\TabDividerTop	1	16	32	4734154
+Interface\Professions\TabDividerTopHighlight	1	256	32	4755345
+Interface\PvPFrame\TournamentOrganizer	44	1024	1024	1660611
+Interface\PVPFrame\PVPSeparation	32	256	1024	3583300
+Interface\PvPFrame\PvPQueue	32	1024	1024	2123218
+Interface\PvPFrame\Scoreboard	24	1024	2048	1970143
+Interface\PVPFrame\PvPHonorSystem	19	1024	1024	1249993
+Interface\PVPFrame\TitlePrestige	15	1024	1024	1267361
+Interface\PVPFrame\PvPPrestigeIcons	14	1024	512	1250929
+Interface\PvPFrame\TournamentOrganizer2	10	1024	1024	1660626
+Interface\PvPFrame\PvPQueueChestGreatVault	6	1024	1024	3720955
+Interface\PVPFrame\PvPScoreboard	5	2048	1024	2903992
+Interface\PvPFrame\Scoreboard2	4	128	256	2176619
+Interface\PvPFrame\PvPQueueChestAlliance	3	512	1024	2481469
+Interface\PvPFrame\PvPQueueChestHorde	3	512	1024	2481472
+Interface\PVPFrame\PvPHonorSystemHorizontal	2	256	64	1250768
+Interface\PVPFrame\PvPQueueBackgroundAlliance	1	512	256	1405824
+Interface\PVPFrame\PvPQueueBackgroundHorde	1	512	256	1405825
+Interface\PvPFrame\ScoreboardBackgroundDarkshoreWarfrontsAlliance	1	1024	1024	2470304
+Interface\PvPFrame\ScoreboardBackgroundDarkshoreWarfrontsHorde	1	1024	1024	2470300
+Interface\PvPFrame\ScoreboardBackgroundIslandsAlliance	1	1024	1024	1987789
+Interface\PvPFrame\ScoreboardBackgroundIslandsHorde	1	1024	1024	1987792
+Interface\PvPFrame\ScoreboardBackgroundWarfrontsAlliance	1	1024	1024	2132427
+Interface\PvPFrame\ScoreboardBackgroundWarfrontsHorde	1	1024	1024	2132421
+Interface\QuestFrame\WorldQuest	68	512	512	1339312
+Interface\QuestFrame\QuestMapLogAtlas	48	2048	1024	904010
+Interface\Questframe\QuestLogQuestTypeIcons	29	128	128	5151356
+Interface\Questframe\QuestLogQuestTypeIcons2x	29	256	256	6126723
+Interface\Questframe\QuestTracker	27	512	256	5320671
+Interface\Questframe\QuestTracker2x	27	1024	512	5320674
+Interface\QuestFrame\ObjectiveTracker	25	512	512	959719
+Interface\QuestFrame\QuestlogFrame	25	512	512	5684744
+Interface\QuestFrame\QuestlogFrame2x	25	1024	1024	5684767
+Interface\QuestFrame\TalkingHeads	16	1024	1024	1111217
+Interface\QuestFrame\BonusObjectives	13	512	512	1113812
+Interface\QuestFrame\EventScheduler	13	1024	128	6360427
+Interface\QuestFrame\EventScheduler2x	13	2048	256	6360430
+Interface\QuestFrame\QuestMapLogCampaignLore	13	1024	1024	3491683
+Interface\QuestFrame\QuestLogCampaignHeaders	12	2048	1024	3448505
+Interface\QuestFrame\objectivewidget	12	256	256	1969120
+Interface\QuestFrame\QuestCampaignMapIcons	10	256	128	3459645
+Interface\QuestFrame\QuestImportantMapIcons	9	256	128	5201669
+Interface\QuestFrame\QuestImportantMapIcons2x	9	512	256	5333935
+Interface\QuestFrame\QuestLegendaryMapIcons	9	256	128	5148931
+Interface\QuestFrame\QuestLogCampaignHeadersDragonflight	9	2048	512	4635671
+Interface\QuestFrame\QuestLogCampaignHeadersTheWarWithin	9	2048	512	5803605
+Interface\QuestFrame\QuestRepeatableMapIcons	9	256	128	5382450
+Interface\QuestFrame\QuestRepeatableMapIcons2x	9	512	256	5386818
+Interface\QuestFrame\QuestWrapperMapIcons	9	256	128	5382453
+Interface\QuestFrame\QuestWrapperMapIcons2x	9	512	256	5386822
+Interface\Questframe\QuestLegendaryMapIcons2x	9	512	256	5412416
+Interface\QuestFrame\QuestCampaignMapIcons2X	8	512	256	5946380
+Interface\QuestFrame\QuestMapLogCampaignLore2x	8	2048	2048	5736907
+Interface\QuestFrame\QuestBackgroundHordeAlliance	7	1024	1024	1412268
+Interface\Questframe\QuestBannerNotification	7	512	64	5370151
+Interface\Questframe\QuestMapIcons	7	256	128	5320914
+Interface\Questframe\QuestMapIcons2x	7	512	256	5320937
+Interface\questframe\QuestBannerNotification2x	7	1024	128	5370167
+Interface\QuestFrame\QuestBackgroundParchment	5	1024	1024	3813080
+Interface\QuestFrame\QuestLogCallingsHeader	5	2048	128	3813339
+Interface\QuestFrame\Friendship	4	512	64	4216960
+Interface\QuestFrame\Callings	3	128	64	3573891
+Interface\QuestFrame\CallingsHighlight	3	128	128	3848054
+Interface\QuestFrame\QuestFrameQuestIcons	3	128	64	3509168
+Interface\QuestFrame\QuestInProgressIcons	3	128	64	5423563
+Interface\QuestFrame\QuestLogCampaignHeadersMidnight	3	1024	512	7506092
+Interface\Questframe\QuestInProgressIcons2x	3	256	128	5423566
+Interface\QuestFrame\AutoQuest	2	256	256	1496043
+Interface\QuestFrame\DreamsurgeHighlight	2	128	64	5343807
+Interface\QuestFrame\Questlogbackground	2	1024	512	5684755
+Interface\QuestFrame\Questlogbackground2x	2	2048	1024	5684770
+Interface\QuestFrame\NewPlayerGuideSignup	1	512	1024	3640932
+Interface\QuestFrame\QuestBackgroundDragonflight1027	1	512	512	5730457
+Interface\QuestFrame\QuestBackgroundDragonflightAzureSpan	1	512	512	4636004
+Interface\QuestFrame\QuestBackgroundDragonflightDracthyrAwaken	1	512	512	4636060
+Interface\QuestFrame\QuestBackgroundDragonflightDragonflight	1	512	512	4636066
+Interface\QuestFrame\QuestBackgroundDragonflightEmeraldDream	1	512	512	5340525
+Interface\QuestFrame\QuestBackgroundDragonflightOhnplains	1	512	512	4635880
+Interface\QuestFrame\QuestBackgroundDragonflightThaldraszus	1	512	512	4636063
+Interface\QuestFrame\QuestBackgroundDragonflightWalkingshore	1	512	512	4635827
+Interface\QuestFrame\QuestBackgroundDragonflightZaralekCavern	1	512	512	5053566
+Interface\QuestFrame\QuestBackgroundExilesReach	1	512	512	5153022
+Interface\QuestFrame\QuestBackgroundMidnightLegacyoftheAmani	1	512	512	7681052
+Interface\QuestFrame\QuestBackgroundMidnightLight	1	512	512	7549708
+Interface\QuestFrame\QuestBackgroundMidnightSky	1	512	512	7506329
+Interface\QuestFrame\QuestBackgroundPandaria	1	512	512	5708636
+Interface\QuestFrame\QuestBackgroundProfessionAlchemy	1	512	512	4619864
+Interface\QuestFrame\QuestBackgroundProfessionBlacksmithing	1	512	512	4619867
+Interface\QuestFrame\QuestBackgroundProfessionCooking	1	512	512	4619870
+Interface\QuestFrame\QuestBackgroundProfessionEnchanting	1	512	512	4619873
+Interface\QuestFrame\QuestBackgroundProfessionEngineering	1	512	512	4619876
+Interface\QuestFrame\QuestBackgroundProfessionFishing	1	512	512	4619879
+Interface\QuestFrame\QuestBackgroundProfessionHerbalism	1	512	512	4619882
+Interface\QuestFrame\QuestBackgroundProfessionInscription	1	512	512	4619885
+Interface\QuestFrame\QuestBackgroundProfessionJewelcrafting	1	512	512	4619888
+Interface\QuestFrame\QuestBackgroundProfessionLeatherworking	1	512	512	4619890
+Interface\QuestFrame\QuestBackgroundProfessionMining	1	512	512	4619892
+Interface\QuestFrame\QuestBackgroundProfessionSkinning	1	512	512	4619660
+Interface\QuestFrame\QuestBackgroundProfessionTailoring	1	512	512	4619696
+Interface\QuestFrame\QuestBackgroundShadow	1	512	64	5456202
+Interface\QuestFrame\QuestBackgroundShadowlands	1	512	512	3458578
+Interface\QuestFrame\QuestBackgroundShadowlandsArdenweald	1	512	512	3848062
+Interface\QuestFrame\QuestBackgroundShadowlandsBastion	1	512	512	3818767
+Interface\QuestFrame\QuestBackgroundShadowlandsCovenantsKyrian	1	512	512	3818912
+Interface\QuestFrame\QuestBackgroundShadowlandsCovenantsNecrolords	1	512	512	3818928
+Interface\QuestFrame\QuestBackgroundShadowlandsCovenantsNightFae	1	512	512	3848064
+Interface\QuestFrame\QuestBackgroundShadowlandsCovenantsVenthyr	1	512	512	3818997
+Interface\QuestFrame\QuestBackgroundShadowlandsMaldraxxus	1	512	512	3818829
+Interface\QuestFrame\QuestBackgroundShadowlandsOribos	1	512	512	3848066
+Interface\QuestFrame\QuestBackgroundShadowlandsRevendreth	1	512	512	3818859
+Interface\QuestFrame\QuestBackgroundShadowlandsSecretsoftheFirstOnes	1	512	512	4221532
+Interface\QuestFrame\QuestBackgroundTheWarWithinArator	1	512	512	7257690
+Interface\QuestFrame\QuestBackgroundTheWarWithinCandle	1	512	512	5797157
+Interface\QuestFrame\QuestBackgroundTheWarWithinFist	1	512	512	6843928
+Interface\QuestFrame\QuestBackgroundTheWarWithinFlame	1	512	512	5797189
+Interface\QuestFrame\QuestBackgroundTheWarWithinPlanet	1	512	512	6997756
+Interface\QuestFrame\QuestBackgroundTheWarWithinRocket	1	512	512	6080727
+Interface\QuestFrame\QuestBackgroundTheWarWithinStorm	1	512	512	5796957
+Interface\QuestFrame\QuestBackgroundTheWarWithinWeb	1	512	512	5797234
+Interface\QuestFrame\QuestBackgroundTradingPost	1	512	512	4742623
+Interface\QuestFrame\QuestBackgroundWoWLegion	1	512	512	6877666
+Interface\QuestFrame\QuestLogCampaignHeadersExilesReach	1	1024	256	5153019
+Interface\QuestFrame\QuestLogCampaignHeadersLorewalking	1	1024	256	6403406
+Interface\QuestFrame\QuestLogCampaignHeadersPandaria	1	1024	256	5708591
+Interface\QuestFrame\QuestLogCampaignHeadersWoWLegion	1	1024	256	6877660
+Interface\QuestSharing\QuestSharingAssets	26	512	128	3064322
+Interface\QuestionFrame\Warboard	14	1024	1024	1823881
+Interface\QuestionFrame\WarboardBackground	1	1024	512	1823937
+Interface\QuickKeybind\QuickKeybindUI	12	2048	1024	3761905
+Interface\QuickKeybind\QuickKeybindUI2x	4	256	128	4700728
+Interface\QuickKeybind\QuickKeybindVertical	1	512	16	3761915
+Interface\RadialWheel\UIPingSystem	135	1024	1024	5215295
+Interface\RadialWheel\UIPingSystem2x	135	2048	2048	5222583
+Interface\RadialWheel\UIRadialWheel	20	1024	1024	5215694
+Interface\RadialWheel\UIRadialWheel2x	20	2048	2048	5222590
+Interface\RadialWheel\UIPingSystemTutorial	1	1024	1024	5353645
+Interface\RaidFrame\RaidFrame	20	256	128	7526019
+Interface\RaidFrame\RaidFrameHorizontal	3	16	64	7539067
+Interface\RaidFrame\RaidFrameVertical	2	64	32	7539090
+Interface\RaidFrame\RaidFrameAbsorbFill	1	32	32	7539017
+Interface\RaidFrame\RaidFrameAbsorbOverlay	1	32	32	7539063
+Interface\RaidFrame\RaidFrameAntsCorners	1	64	64	8207108
+Interface\RaidFrame\RaidFrameAntsHorizontal	1	8	16	8207103
+Interface\RaidFrame\RaidFrameAntsVertical	1	16	8	8207101
+Interface\RaidFrame\RaidFrameDispelFill	1	32	32	7539065
+Interface\RaidFrame\RaidFrameHpBg	1	32	32	7539069
+Interface\RaidFrame\RaidFrameHpBgWhite	1	32	32	7658229
+Interface\RaidFrame\RaidFrameHpFill	1	32	32	7539072
+Interface\RaidFrame\RaidFrameMaximumHealthReductionOverlay	1	32	32	7829201
+Interface\RaidFrame\RaidFrameShieldFill	1	32	32	7539076
+Interface\RaidFrame\RaidFrameShieldOverlay	1	32	32	7539079
+Interface\RecruitAFriend\RecruitAFriend	31	1024	512	3070196
+Interface\RecruitAFriend\RecruitAFriendv2Assets	8	1024	512	4821657
+Interface\RecruitAFriend\RecruitAFriendV3Assets	6	512	256	4828108
+Interface\Reforging\ItemUpgrade	14	2048	1024	4236961
+Interface\Reforging\CypherSetItemUpgrade	9	512	512	4371348
+Interface\Reforging\UpgradeFrame	5	256	128	3032443
+Interface\Reforging\ItemUpgradeFXTooltipGlow	3	64	128	4239760
+Interface\Reforging\ItemUpgradeFXTooltipGlowVertical	2	128	32	4239645
+Interface\Reforging\UpgradeFrameHorizontal	2	32	32	3032440
+Interface\Reforging\ItemUpgradeFXDecorLinesGlow	1	1024	1024	4238204
+Interface\Reforging\ItemUpgradeFXMaskDecorLines	1	1024	1024	4238189
+Interface\Reforging\ItemUpgradeFXMaskDecorMica	1	512	512	4238139
+Interface\Reforging\ItemUpgradeFrameDecor	1	1024	1024	4239647
+Interface\Reforging\ItemUpgradeTooltipFullMask	1	256	256	4239639
+Interface\Reforging\ItemUpgradeTooltipMask	1	32	32	4239643
+Interface\Runecarving\RuneCarvingUI	36	1024	2048	3636375
+Interface\Runecarving\RuneCarvingTooltip	7	128	128	3636397
+Interface\Runecarving\RuneCarvingTooltipVertical	2	32	32	4211460
+Interface\Runecarving\RuneCarvingKyrianSigilMask	1	32	32	4071453
+Interface\Runecarving\RuneCarvingNecrolordSigilMask	1	32	32	4071456
+Interface\Runecarving\RuneCarvingNightfaeSigilMask	1	32	32	4071459
+Interface\Runecarving\RuneCarvingTooltipBackground	1	64	64	4211466
+Interface\Runecarving\RuneCarvingVenthyrSigilMask	1	32	32	4071450
+Interface\Scenario\ScoreboardDragonflight	3	512	512	4695774
+Interface\Scenarios\IslandsQueue	19	2048	512	2053904
+Interface\scenarios\ScenarioTheWarWithin	14	512	512	6006905
+Interface\scenarios\ScenarioTheWarWithin2x	14	1024	1024	6006908
+Interface\Scenarios\ScenarioMidnight2x	13	1024	1024	7318904
+Interface\scenarios\ScenarioMidnight	13	512	512	7318906
+Interface\scenarios\UIThemedScenario	12	512	512	7824803
+Interface\scenarios\UIThemedScenario2x	12	1024	1024	7824805
+Interface\scenarios\ScenarioEvergreen	11	512	512	5735970
+Interface\scenarios\ScenarioEvergreen2x	11	1024	1024	5735973
+Interface\Scenarios\ScenarioParts	10	512	512	1061073
+Interface\scenarios\UIScenarioChallenge	8	512	256	7678309
+Interface\scenarios\UIScenarioChallenge2x	8	1024	512	7680114
+Interface\Scenarios\LegionInvasion	6	512	512	1243535
+Interface\Scenarios\IslandsQueueMoltenCay	5	1024	1024	2145050
+Interface\Scenarios\RitualSitesEntryUI	5	512	128	7741880
+Interface\Scenarios\RitualSitesEntryUI2x	5	1024	256	7741897
+Interface\Scenarios\ScoreboardMidnight	5	1024	512	7517520
+Interface\Scenarios\IslandsQueueCrestfall	4	1024	1024	3033975
+Interface\Scenarios\IslandsQueueDreadChain	4	1024	1024	2145024
+Interface\Scenarios\IslandsQueueHavenswood	4	1024	1024	2576964
+Interface\Scenarios\IslandsQueueJorundall	4	1024	1024	2576961
+Interface\Scenarios\IslandsQueueRottingMire	4	1024	1024	2145058
+Interface\Scenarios\IslandsQueueSkitteringHollow	4	1024	1024	2145060
+Interface\Scenarios\IslandsQueueSnowblossom	4	1024	1024	3033978
+Interface\Scenarios\IslandsQueueUngolRuins	4	1024	1024	2145067
+Interface\Scenarios\IslandsQueueVerdantWilds	4	1024	1024	2145069
+Interface\Scenarios\IslandsQueueWhisperingReef	4	1024	1024	2145071
+Interface\Scenarios\ScenarioDragonflight	4	512	256	4694314
+Interface\Scenarios\ScenarioEmberCourt	4	512	256	3723496
+Interface\Scenarios\ScenarioHordeAlliance	4	512	512	2128641
+Interface\Scenarios\Scenario0Nzoth2x	3	1024	512	6727007
+Interface\Scenarios\ScenarioNzoth	3	512	256	3194385
+Interface\Scenarios\ScenarioEvergreenWidgetShort	2	256	128	8127985
+Interface\Scenarios\ScenarioEvergreenWidgetShort2x	2	512	256	8127994
+Interface\Scenarios\ScenarioKyrian	2	512	256	3752255
+Interface\Scenarios\Scenariojailerstower	2	512	256	3487405
+Interface\Scenarios\hordeallianceincursions	2	256	128	2463872
+Interface\Scenarios\BattleForAzerothThreatsMap	1	2048	1024	3073281
+Interface\Scenarios\IslandsQueueBackground	1	1024	1024	2055293
+Interface\Scenarios\LegionInvasionMap	1	1024	1024	1243609
+Interface\Scenarios\RitualSitesEntryUIBackgroundBrokenThrone	1	1024	512	7741901
+Interface\Scenarios\RitualSitesEntryUIBackgroundDaggerspine	1	1024	512	7741899
+Interface\Scenarios\ShowdownsWorldTierBackgroundNaigtal	1	1024	512	7802240
+Interface\Scenarios\ShowdownsWorldTierBackgroundVal	1	1024	512	7802242
+Interface\scenarios\ScenarioEvergreenWidget	1	256	128	7320092
+Interface\scenarios\ScenarioEvergreenWidget2x	1	512	256	7320098
+Interface\scenarios\ScenarioLorewalking	1	256	128	6403817
+Interface\scenarios\ScenarioLorewalking2x	1	512	256	6403824
+Interface\Shop\CatalogShopHousingCategoryIcons	66	1024	512	7345792
+Interface\Shop\CatalogShopHousingCategoryIcons2x	66	2048	1024	7337944
+Interface\Shop\CatalogShop	34	2048	1024	6725697
+Interface\Shop\CatalogShop128RedButton	34	512	2048	7367529
+Interface\Shop\CatalogShopCameraControlIcons	30	256	256	7278156
+Interface\Shop\CatalogShopCameraControlIcons2x	30	512	256	7278154
+Interface\Shop\CatalogShopHeaderMenu	22	512	256	7241108
+Interface\Shop\CatalogShopHeaderMenu2x	22	1024	512	7241110
+Interface\Shop\CatalogShop128GoldRedButton	12	512	1024	7367531
+Interface\Shop\CatalogShopHearthsteelFX	11	1024	512	7644230
+Interface\Shop\CatalogShopHearthsteelFX2x	11	2048	1024	7644228
+Interface\Shop\CatalogShopTempCards	9	2048	1024	6725700
+Interface\Shop\CatalogShopCarouselButtonIcons	8	256	128	7370727
+Interface\Shop\CatalogShopCarouselButtonIcons2x	8	512	256	7370725
+Interface\Shop\CatalogShopFX	8	2048	1024	6938224
+Interface\Shop\CatalogShopHearthsteelCurrencyCountIcons2x	8	2048	2048	7746249
+Interface\Shop\CatalogShopHearthsteelCurrencyCountlIcons	8	1024	1024	7746247
+Interface\Shop\CatalogShopMountCategoryIcons	8	256	256	7274304
+Interface\Shop\CatalogShopMountCategoryIcons2x	8	512	512	7274206
+Interface\Shop\CatalogShopCarouselFrames	7	1024	1024	7370730
+Interface\Shop\CatalogShopHearthSteelIcons	7	1024	1024	7522791
+Interface\Shop\CatalogShopHearthSteelIcons2x	7	2048	2048	7522793
+Interface\Shop\CatalogShopLoadingScreen	7	2048	2048	7065392
+Interface\Shop\CatalogShopWideCardBG	6	2048	1024	6984619
+Interface\Shop\CatalogShopTenderIcons	5	1024	1024	7406903
+Interface\Shop\CatalogShopTenderIcons2x	5	2048	2048	7406907
+Interface\Shop\CatalogShopMinimalScrollbarVertical	4	64	1024	7367534
+Interface\Shop\CatalogShopWideCardSubBundles	4	2048	1024	7413774
+Interface\Shop\CatalogShopWowGameTimeIcons	4	1024	1024	7431493
+Interface\Shop\CatalogShopWowGameTimeIcons2x	4	2048	2048	7431495
+Interface\Shop\CatalogShopBundleIcons	3	1024	512	7406912
+Interface\Shop\CatalogShopBundleIcons2x	3	2048	1024	7406916
+Interface\Shop\CatalogShopFXTokenRays	3	2048	2048	7259854
+Interface\Shop\CatalogShopTempBGGuide	3	2048	2048	6777833
+Interface\Shop\CatalogShopWideCardBurningCrusadeClassicAnniversaryEdition	3	1024	1024	7546973
+Interface\Shop\CatalogShopWideCardMOPClassicShaBundles	3	1024	1024	7426749
+Interface\Shop\CatalogShopWideCardYoA2025Bundles	3	1024	1024	7499492
+Interface\Shop\CatalogShopMysteryProductIcons	2	1024	512	7878462
+Interface\Shop\CatalogShopMysteryProductIcons2x	2	2048	1024	7878464
+Interface\Shop\CatalogShopProductLogos	2	1024	512	7312138
+Interface\Shop\CatalogShopProductLogos2x	2	2048	1024	7312237
+Interface\Shop\CatalogShopWowSubIcons	2	1024	512	7320640
+Interface\Shop\CatalogShopWowSubIcons2x	2	2048	1024	7320642
+Interface\Shop\ModelSceneEditorTool	2	1024	512	7116350
+Interface\Shop\CatalogShopBGEnvironmentGrass	1	2048	1024	7214375
+Interface\Shop\CatalogShopBGEnvironmentLava	1	2048	1024	7214383
+Interface\Shop\CatalogShopBGEnvironmentMagical	1	2048	1024	7214345
+Interface\Shop\CatalogShopBGEnvironmentSnow	1	2048	1024	7214385
+Interface\Shop\CatalogShopBGMapToys	1	2048	1024	7197171
+Interface\Shop\CatalogShopCarouselFramesMask	1	138	78	7745442
+Interface\Shop\CatalogShopCarouselScrollviewMask	1	621	115	7738267
+Interface\Shop\CatalogShopFG1000Tender	1	2048	1024	7568378
+Interface\Shop\CatalogShopFG12MonthEarlyHousingAccess	1	2048	1024	7499602
+Interface\Shop\CatalogShopFG1500Tender	1	2048	1024	7568380
+Interface\Shop\CatalogShopFG180DayGameTime	1	2048	1024	7568366
+Interface\Shop\CatalogShopFG2000Tender	1	2048	1024	7543089
+Interface\Shop\CatalogShopFG30DayGameTime	1	2048	1024	7552248
+Interface\Shop\CatalogShopFG30DayGameTimePreview	1	2048	1024	7552408
+Interface\Shop\CatalogShopFG365DaySub	1	2048	1024	7499606
+Interface\Shop\CatalogShopFG500Tender	1	2048	1024	7568376
+Interface\Shop\CatalogShopFG6MonthEarlyHousingAccess	1	2048	1024	7499604
+Interface\Shop\CatalogShopFG700Tender	1	2048	1024	7711817
+Interface\Shop\CatalogShopFGHearthSteel100	1	2048	1024	7745995
+Interface\Shop\CatalogShopFGHearthSteel1000	1	2048	1024	7745999
+Interface\Shop\CatalogShopFGHearthSteel10000	1	2048	1024	7746009
+Interface\Shop\CatalogShopFGHearthSteel1500	1	2048	1024	7746001
+Interface\Shop\CatalogShopFGHearthSteel2000	1	2048	1024	7746003
+Interface\Shop\CatalogShopFGHearthSteel2500	1	2048	1024	7746005
+Interface\Shop\CatalogShopFGHearthSteel500	1	2048	1024	7745997
+Interface\Shop\CatalogShopFGHearthSteel5000	1	2048	1024	7746007
+Interface\Shop\CatalogShopFGMidnightExpansionBase	1	2048	1024	7384778
+Interface\Shop\CatalogShopFGMidnightExpansionBaseEpic	1	2048	1024	7427063
+Interface\Shop\CatalogShopFGMidnightExpansionBaseHeroic	1	2048	1024	7427044
+Interface\Shop\CatalogShopFGMidnightExpansionEpic	1	2048	1024	7384774
+Interface\Shop\CatalogShopFGMidnightExpansionHeroic	1	2048	1024	7384776
+Interface\Shop\CatalogShopFGMidnightExpansionHeroicEpic	1	2048	1024	7427061
+Interface\Shop\CatalogShopFGMoPEpicBundle	1	2048	1024	7429659
+Interface\Shop\CatalogShopFGMoPHeroicEpicBundle	1	2048	1024	7429661
+Interface\Shop\CatalogShopFGSubBundle12Mo	1	2048	1024	7439092
+Interface\Shop\CatalogShopFGSubBundle6Mo	1	2048	1024	7439086
+Interface\Shop\CatalogShopFXClockIconMask	1	32	32	7649145
+Interface\Shop\CatalogShopFXSaleTagMask	1	64	64	7649147
+Interface\Shop\CatalogShopFXToastMask	1	512	512	6940170
+Interface\Shop\CatalogShopHearthsteelFXFlipbook	1	1024	2048	7645826
+Interface\Shop\CatalogShopHearthsteelFXFlipbook2x	1	2048	2048	7645759
+Interface\Shop\CatalogShopHearthsteelFXFlipbookLG	1	1024	1024	7873431
+Interface\Shop\CatalogShopHearthsteelFXFlipbookLG2x	1	2048	2048	7873402
+Interface\Shop\CatalogShopHearthsteelFXLGMask	1	256	256	7787518
+Interface\Shop\CatalogShopHearthsteelFXLGMask2X	1	512	512	7787514
+Interface\Shop\CatalogShopHearthsteelFXXLMask01	1	128	128	7644232
+Interface\Shop\CatalogShopHearthsteelFXXLMask02	1	256	256	7644234
+Interface\Shop\CatalogShopHearthsteelFXXLMask03	1	256	256	7644236
+Interface\Shop\CatalogShopHearthsteelFXXLMask04	1	256	256	7787459
+Interface\Shop\CatalogShopHearthsteelFXXLMask042x	1	512	512	7787516
+Interface\Shop\CatalogShopHearthsteelFXXXLMask01	1	512	512	7644238
+Interface\Shop\CatalogShopHearthsteelFXXXLMask02	1	128	128	7644240
+Interface\Shop\CatalogShopHearthsteelFXXXLMask03	1	256	256	7787535
+Interface\Shop\CatalogShopHearthsteelFXXXLMask032x	1	512	512	7787533
+Interface\Shop\CatalogShopLoadingScreenMask	1	512	512	7141649
+Interface\Shop\CatalogShopLoadingScreenSparkleFlipbook	1	1024	1024	7141562
+Interface\Shop\CatalogShopTempBG1	1	2048	1024	6725703
+Interface\Shop\CatalogShopTempBG2	1	2048	1024	6725706
+Interface\Shop\CatalogShopTempBGLoading	1	2048	1024	6935603
+Interface\Shop\CatalogShopTempBGMapBlue	1	2048	1024	6934279
+Interface\Shop\CatalogShopTempBGMapGreen	1	2048	1024	6934286
+Interface\Shop\CatalogShopTempBGMapMagenta	1	2048	1024	6934259
+Interface\Shop\CatalogShopTempBGMapPurple	1	2048	1024	6934276
+Interface\Shop\CatalogShopTempBGMapRed	1	2048	1024	6934224
+Interface\Shop\CatalogShopTempBGMapTeal	1	2048	1024	6934282
+Interface\Shop\CatalogShopUnavailableEmpty	1	2048	1024	7384244
+Interface\Shop\CatalogShopUnavailableMurloc	1	2048	1024	7384241
+Interface\Shop\CatalogShopVirtualCurrencyMenuBackground	1	2048	1024	7570997
+Interface\Shop\CatalogShopWideCardBrutosaurComebackCN	1	1024	512	7542722
+Interface\Shop\CatalogShopWideCardBrutosaurComebackROW	1	1024	512	7532584
+Interface\Shop\CatalogShopWideCardKRTWRecurringSubs	1	1024	512	7538133
+Interface\Shop\CatalogShopWideCardMask	1	532	299	7353785
+Interface\Shop\CatalogShopWideCardMidnightBase	1	1024	512	7409735
+Interface\Shop\CatalogShopWideCardMidnightBaseAPAC	1	1024	512	7409741
+Interface\Shop\CatalogShopWideCardMidnightBaseEpic	1	1024	512	7411004
+Interface\Shop\CatalogShopWideCardMidnightBaseHeroic	1	1024	512	7411001
+Interface\Shop\CatalogShopWideCardMidnightEpic	1	1024	512	7409731
+Interface\Shop\CatalogShopWideCardMidnightEpicAPAC	1	1024	512	7409739
+Interface\Shop\CatalogShopWideCardMidnightHeroic	1	1024	512	7409733
+Interface\Shop\CatalogShopWideCardMidnightHeroicAPAC	1	1024	512	7409737
+Interface\Shop\CatalogShopWideCardMidnightHeroicEpic	1	1024	512	7411006
+Interface\Shop\CatalogShopWideCardPlaceholder	1	1024	512	7524286
+Interface\Soulbinds\SoulbindsAssets	63	2048	2048	3517890
+Interface\Soulbinds\SoulbindsBackgroundFX	3	2048	2048	3920342
+Interface\Soulbinds\SoulbindsBackgrounds	3	2048	2048	3515910
+Interface\Soulbinds\SoulbindsShotsFey	3	2048	1024	3502458
+Interface\Soulbinds\SoulbindsShotsKyrian	3	2048	1024	3610100
+Interface\Soulbinds\SoulbindsShotsNecrolords	3	2048	1024	3502527
+Interface\Soulbinds\SoulbindsShotsVenthyr	3	2048	1024	3502464
+Interface\Soulbinds\SoulbindsBackgrounds2	2	2048	1024	3515913
+Interface\Soulbinds\SoulbindsConduitIconBorder	2	256	128	3735314
+Interface\Soulbinds\SoulbindsBackgroundFXMask	1	1024	1024	3920325
+Interface\Soulbinds\SoulbindsConduitCollectionsIconMask	1	64	64	3750798
+Interface\Soulbinds\SoulbindsConduitPendingAnimationMask	1	64	64	3753526
+Interface\Soulbinds\SoulbindsEnhancedConduitMask	1	128	128	4050213
+Interface\Soulbinds\SoulbindsHorizontal	1	16	128	3524957
+Interface\Soulbinds\SoulbindsLineDiagonalCloseMask	1	128	128	3540094
+Interface\Soulbinds\SoulbindsLineDiagonalFarMask	1	128	256	3540097
+Interface\Soulbinds\SoulbindsLineSpirits	1	256	1024	3722234
+Interface\Soulbinds\SoulbindsLineVerticalMask	1	128	128	3539892
+Interface\Soulbinds\SoulbindsVertical	1	128	16	3524954
+Interface\Spellbook\SpellbookElements	16	1024	1024	5506565
+Interface\Spellbook\SpellbookBackgroundEvergreen	4	2048	1024	5834697
+Interface\Spellbook\GlyphIconSpellbook	1	32	32	1337433
+Interface\Spellbook\SpellbookElementsAutoCastMask	1	64	64	5922242
+Interface\Spellbook\SpellbookElementsIconMask	1	64	64	5899876
+Interface\Spellbook\SpellbookElementsIconSheenMask	1	128	128	5794906
+Interface\Spellbook\UIFrameTabsSpellbook	1	64	64	4200162
+Interface\Splash\CompletionDialogDragonflightCampaign	5	1024	1024	4872851
+Interface\Splash\CompletionDialogMidnightCampaign	5	1024	1024	7318898
+Interface\Splash\CompletionDialogWarWithinCampaign	5	1024	1024	5740328
+Interface\Splash\CompletionDialogWarWithinPact	5	1024	1024	6033891
+Interface\Splash\Splash1001	3	512	1024	4734080
+Interface\Splash\Splash1002	3	512	1024	4734083
+Interface\Splash\Splash1003	3	512	1024	4734086
+Interface\Splash\Splash1004	3	512	1024	4863762
+Interface\Splash\Splash1005	3	512	1024	4996468
+Interface\Splash\Splash1007	3	512	1024	5053599
+Interface\Splash\Splash1010	3	512	1024	5160904
+Interface\Splash\Splash10102	3	512	1024	5160907
+Interface\Splash\Splash1015	3	512	1024	5245580
+Interface\Splash\Splash1017	3	512	1024	5364368
+Interface\Splash\Splash1020	3	512	1024	5486644
+Interface\Splash\Splash10202	3	512	1024	5486651
+Interface\Splash\Splash1025	3	512	1024	5550332
+Interface\Splash\Splash1026	3	512	1024	5738893
+Interface\Splash\Splash10262	3	512	1024	5688789
+Interface\Splash\Splash1027	3	512	1024	5841401
+Interface\Splash\Splash10271	3	512	1024	5840192
+Interface\Splash\Splash1100	3	512	1024	5946378
+Interface\Splash\Splash11001	3	512	1024	6031825
+Interface\Splash\Splash1100Release	3	512	1024	6031822
+Interface\Splash\Splash11052	3	512	1024	6158776
+Interface\Splash\Splash1107	3	512	1024	6354257
+Interface\Splash\Splash1110	3	512	1024	6438677
+Interface\Splash\Splash11102	3	512	1024	6438680
+Interface\Splash\Splash1115	3	512	1024	6736668
+Interface\Splash\Splash11152	3	512	1024	6783554
+Interface\Splash\Splash1117	3	512	1024	7117548
+Interface\Splash\Splash112	3	512	1024	7235517
+Interface\Splash\Splash1122	3	512	1024	7235527
+Interface\Splash\Splash1127	3	512	1024	7467535
+Interface\Splash\Splash1200	3	512	1024	7520369
+Interface\Splash\Splash1201	3	512	1024	7639743
+Interface\Splash\Splash12012	3	512	1024	7639745
+Interface\Splash\Splash1205	3	512	1024	7798225
+Interface\Splash\Splash1207	3	512	1024	7975988
+Interface\Splash\Splash600	3	512	1024	1019183
+Interface\Splash\Splash601	3	512	1024	1019182
+Interface\Splash\Splash610	3	512	1024	1100257
+Interface\Splash\Splash620	3	512	1024	1137606
+Interface\Splash\Splash703	3	512	1024	1486743
+Interface\Splash\Splash704	3	512	1024	1486744
+Interface\Splash\Splash705	3	512	1024	1486745
+Interface\Splash\Splash710	3	512	1024	1541550
+Interface\Splash\Splash720	3	512	1024	1596434
+Interface\Splash\Splash725	3	512	1024	1671634
+Interface\Splash\Splash730	3	512	1024	1716290
+Interface\Splash\Splash735	3	512	1024	1847088
+Interface\Splash\Splash801	3	512	1024	2167717
+Interface\Splash\Splash801A	3	512	1024	2167720
+Interface\Splash\Splash801H	3	512	1024	2167723
+Interface\Splash\Splash810	3	512	1024	2490916
+Interface\Splash\Splash8102	3	512	1024	2490922
+Interface\Splash\Splash815	3	512	1024	2901927
+Interface\Splash\Splash820	3	512	1024	3014091
+Interface\Splash\Splash8202	3	512	1024	3014096
+Interface\Splash\Splash825	3	512	1024	3152423
+Interface\Splash\Splash830	3	512	1024	3257935
+Interface\Splash\Splash8302	3	512	1024	3257939
+Interface\Splash\Splash901	3	512	1024	3813345
+Interface\Splash\Splash902	3	512	1024	3813348
+Interface\Splash\Splash910	3	512	1024	4185778
+Interface\Splash\Splash9102	3	512	1024	4191596
+Interface\Splash\Splash915	3	512	1024	4287483
+Interface\Splash\Splash920	3	512	1024	4419136
+Interface\Splash\Splash9202	3	512	1024	4419138
+Interface\Splash\Splash925	3	512	1024	4553278
+Interface\Splash\Splash9252	3	512	1024	4553281
+Interface\Splash\SplashBoost	3	512	1024	1019181
+Interface\splash\splash1210	3	512	1024	8171907
+Interface\splash\splash12102	3	512	1024	8176582
+Interface\Splash\Splash	2	512	128	1019184
+Interface\Store\Perks	75	1024	2048	4329247
+Interface\Store\PerksActivities	64	2048	1024	4499236
+Interface\Store\UITokens	32	512	512	5891357
+Interface\Store\UITokens2x	32	1024	1024	5891360
+Interface\Store\NewShop	27	2048	2048	6368253
+Interface\Store\PerksFreeze	26	1024	512	4898396
+Interface\Store\ServicesAtlas	26	1024	1024	1146909
+Interface\Store\ShopBundlesNT915	26	2048	2048	4283880
+Interface\Store\UIVAS	24	1024	512	5891941
+Interface\Store\UIVAS2x	24	2048	1024	5891944
+Interface\Store\Shop	17	512	256	1130222
+Interface\Store\ShopBundles1017rf68	16	2048	1024	5367713
+Interface\Store\ShopCards	12	2048	1024	3073147
+Interface\Store\BoostPopup	9	512	512	1251711
+Interface\Store\UISubsUpgradeBanner	8	1024	1024	6188645
+Interface\Store\UISubsUpgradeBanner2x	8	2048	2048	6188888
+Interface\Store\PerksThemeNoblegarden	7	1024	1024	6402484
+Interface\Store\PerksCurrencyGlow	6	1024	512	4900519
+Interface\Store\PerksTheme20thAnniversary	6	1024	1024	6156205
+Interface\Store\PerksThemeBrewfest	6	1024	512	6891182
+Interface\Store\PerksThemeChildrensWeek	6	1024	512	6637908
+Interface\Store\PerksThemeHallowsend	6	1024	1024	5922431
+Interface\Store\PerksThemeHordevsalliance	6	1024	512	6438383
+Interface\Store\PerksThemeLoveIsInTheAir	6	1024	1024	6156351
+Interface\Store\PerksThemeTrialofstyle	6	1024	512	6438303
+Interface\Store\ShopBundles	6	1024	512	1738753
+Interface\Store\SimpleCheckout	6	128	64	1692903
+Interface\Store\PerksThemeMidsummerfestival	5	1024	512	6840672
+Interface\Store\PerksThemePirateDay	5	1024	512	5700715
+Interface\Store\PerksThemeWinterveil	5	1024	1024	5382884
+Interface\Store\BoostPopupBfa	4	512	256	1854762
+Interface\Store\BoostPopupLegion	4	512	256	1252268
+Interface\Store\ExpansionTrialPopupBfa	4	1024	512	2175264
+Interface\Store\ShopBundleCelebrationCollection	4	1024	512	3949595
+Interface\Store\ShopBundles1002p74	4	1024	1024	4925543
+Interface\Store\ShopBundles1115PlayerAcquisitionSKU	4	1024	1024	6877669
+Interface\Store\ShopGameUpgradesLegion2	4	1024	1024	1847961
+Interface\Store\ShopGames	4	512	256	1261160
+Interface\Store\BoostPopupWoD	3	512	256	1259407
+Interface\Store\InterstitialNewPlayerExperience	3	2048	2048	3750070
+Interface\Store\PerksVertical	3	256	16	4331660
+Interface\Store\ShopBundlesCN1100YearlyDeluxe	3	2048	512	6033710
+Interface\Store\ShopGameUpgradesLegionDeluxe2	3	1024	512	1847959
+Interface\Store\ShopBundles1000a32	2	1024	1024	4757727
+Interface\Store\ShopBundles1015fm24	2	1024	1024	5279606
+Interface\Store\ShopBundles1017hto12	2	1024	1024	5368857
+Interface\Store\ShopBundles1020rx1	2	1024	1024	5485977
+Interface\Store\ShopBundles1027July202412MonthSubBundle	2	1024	1024	6008883
+Interface\Store\ShopBundles1027July20246MonthSubBundle	2	1024	1024	6008880
+Interface\Store\ShopBundles1102YearofAzeroth2024	2	1024	1024	6215850
+Interface\Store\ShopBundles1125YearOfAzeroth2025	2	1024	1024	7461352
+Interface\Store\ShopFeatured	2	1024	512	2923780
+Interface\Store\ShopFullCardGeneric1	2	1024	1024	5567029
+Interface\Store\ShopGameUpgradesBrownBox	2	1024	512	1721941
+Interface\Store\ShopGameUpgradesLegion	2	1024	512	1721942
+Interface\Store\ShopGameUpgradesSubscription	2	1024	512	2399105
+Interface\Store\ShopMbpBundle	2	1024	512	4238249
+Interface\Store\ShopNewPlayerExperience	2	1024	1024	3747951
+Interface\store\shopgametimebundlelunarnewyear	2	1024	1024	4239633
+Interface\Store\PerksActivitiesDecorMask	1	256	256	4898391
+Interface\Store\PerksActivitiesMask	1	64	64	4872258
+Interface\Store\PerksListDecalMask	1	512	512	4901703
+Interface\Store\PerksListMask	1	512	512	4899746
+Interface\Store\PerksSquareGoldMask	1	128	128	6715404
+Interface\Store\PerksThemePirateDayNineslice	1	1024	1024	5747583
+Interface\Store\ShopBundleLastChanceFeatured	1	1024	512	2578740
+Interface\Store\ShopBundles1002h71	1	1024	512	4871319
+Interface\Store\ShopBundles1002t27	1	1024	512	4871241
+Interface\Store\ShopBundles1005b06	1	1024	512	5048257
+Interface\Store\ShopBundles1007y46	1	1024	512	5154329
+Interface\Store\ShopBundles1007y47	1	1024	512	5154332
+Interface\Store\ShopBundles1010gs1	1	1024	512	5193783
+Interface\Store\ShopBundles1015cf67	1	1024	512	5279669
+Interface\Store\ShopBundles1015dk33	1	1024	512	5279599
+Interface\Store\ShopBundles1015j95	1	1024	512	5221755
+Interface\Store\ShopBundles1015ku72	1	1024	512	5279615
+Interface\Store\ShopBundles1015wsg7	1	1024	512	5278581
+Interface\Store\ShopBundles1017h35	1	1024	512	5368788
+Interface\Store\ShopBundles1017lb74	1	1024	512	5368795
+Interface\Store\ShopBundles1017ro64	1	1024	512	5368798
+Interface\Store\ShopBundles1020az1	1	1024	512	5485996
+Interface\Store\ShopBundles1020ba1	1	1024	512	5485983
+Interface\Store\ShopBundles1020mq1	1	1024	512	5485980
+Interface\Store\ShopBundles1025dr1	1	1024	512	5633790
+Interface\Store\ShopBundles1025mu1	1	1024	512	5633788
+Interface\Store\ShopBundles1025tw1	1	1024	512	5633777
+Interface\Store\ShopBundles1026gr45	1	1024	512	5738203
+Interface\Store\ShopBundles1027MrlgrlPack	1	1024	512	5901455
+Interface\Store\ShopBundles1027MurlocRomperGreen	1	1024	512	5900924
+Interface\Store\ShopBundles1027ap27	1	1024	512	5873976
+Interface\Store\ShopBundles1027cm40	1	1024	512	5868378
+Interface\Store\ShopBundles1027fp27	1	1024	512	5873945
+Interface\Store\ShopBundles1100AnnualEssenceGiftPack	1	1024	512	6067148
+Interface\Store\ShopBundles1100CosmicWeaponsCache	1	1024	512	6026310
+Interface\Store\ShopBundles1100WelcometoAzeroth14Day	1	1024	512	5901972
+Interface\Store\ShopBundles1100WelcometoAzeroth60Day	1	1024	512	5901975
+Interface\Store\ShopBundles1100WelcometoAzeroth90Day	1	1024	512	5901978
+Interface\Store\ShopBundles1102GhastlyCharger	1	1024	512	6099982
+Interface\Store\ShopBundles1102TravelingRepairBear	1	1024	512	6027050
+Interface\Store\ShopBundles1105AnniversaryBrutosaur	1	1024	512	6237634
+Interface\Store\ShopBundles1105BrutosaurBundle	1	1024	512	6310501
+Interface\Store\ShopBundles1105RevenIbelinCharityPet	1	1024	512	6237485
+Interface\Store\ShopBundles1105WinterWitch	1	1024	512	6215859
+Interface\Store\ShopBundles110712MoSubBundle	1	1024	512	6428712
+Interface\Store\ShopBundles1107180DaysSubBundleAPAC	1	1024	512	6439172
+Interface\Store\ShopBundles1107180DaysSubBundleCN	1	1024	512	6447509
+Interface\Store\ShopBundles1107365SubBundleAPAC	1	1024	512	6427438
+Interface\Store\ShopBundles11076MonthsSubBundle	1	1024	512	6439267
+Interface\Store\ShopBundles1107CN365DaysSubBundle	1	1024	512	6438376
+Interface\Store\ShopBundles1107CNPandaTeleportPet	1	1024	512	6405990
+Interface\Store\ShopBundles1107MOPPreorder	1	1024	256	6710206
+Interface\Store\ShopBundles1107MOPPreorderShaHeroic	1	1024	512	6718269
+Interface\Store\ShopBundles1107WitchBroomBundle	1	1024	512	6642680
+Interface\Store\ShopBundles1110MOPPreorderBundleShaHeroic	1	1024	512	6718260
+Interface\Store\ShopBundles1110OpulentTransmogBundle	1	1024	512	6670119
+Interface\Store\ShopBundles1110RedPandaMountMegaBundle	1	1024	512	6670792
+Interface\Store\ShopBundles1115GreenFireSet	1	1024	512	6855761
+Interface\Store\ShopBundles1115MedivhCrowMount	1	1024	512	6877782
+Interface\Store\ShopBundles1115SpringSupreme	1	1024	512	6855743
+Interface\Store\ShopBundles111712MonthSubRefresh	1	1024	512	7129729
+Interface\Store\ShopBundles1117180DaySubRefresh	1	1024	512	7129663
+Interface\Store\ShopBundles1117180SubCN	1	1024	512	7232418
+Interface\Store\ShopBundles1117365DaySubCN	1	1024	512	7232465
+Interface\Store\ShopBundles111736DaySubRefreshAPAC	1	1024	512	7129738
+Interface\Store\ShopBundles11176MonthSubRefresh	1	1024	512	7129611
+Interface\Store\ShopBundles1117888BundleCN	1	1024	512	7232414
+Interface\Store\ShopBundles1117SwimSuitTransmog	1	1024	512	7129791
+Interface\Store\ShopBundles1120MidnightNonExpansionBase	1	1024	512	7341277
+Interface\Store\ShopBundles1120MidnightNonExpansionBaseEpic	1	1024	512	7343570
+Interface\Store\ShopBundles1120MidnightNonExpansionBaseHeroic	1	1024	512	7343130
+Interface\Store\ShopBundles1120MidnightNonExpansionEpic	1	1024	512	7341490
+Interface\Store\ShopBundles1120MidnightNonExpansionEpicAPAC	1	1024	512	7341800
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfBase	1	512	512	7342548
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfBaseEpic	1	512	512	7343589
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfBaseHeroic	1	512	512	7343572
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfEpic	1	512	512	7342581
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfEpicAPAC	1	512	512	7342956
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfHeroic	1	512	512	7342579
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfHeroicAPAC	1	512	512	7342586
+Interface\Store\ShopBundles1120MidnightNonExpansionHalfHeroicEpic	1	512	512	7344226
+Interface\Store\ShopBundles1120MidnightNonExpansionHeroic	1	1024	512	7341468
+Interface\Store\ShopBundles1120MidnightNonExpansionHeroicAPAC	1	1024	512	7341493
+Interface\Store\ShopBundles1120MidnightNonExpansionHeroicEpic	1	1024	512	7344222
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeBase	1	1024	256	7344147
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeBaseEpic	1	1024	256	7343648
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeBaseHeroic	1	1024	256	7343627
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeEpic	1	1024	256	7343859
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeEpicAPAC	1	1024	256	7344141
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeHeroic	1	1024	256	7344149
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeHeroicAPAC	1	1024	256	7344062
+Interface\Store\ShopBundles1120MidnightNonExpansionLargeHeroicEpic	1	1024	256	7344034
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallBase	1	512	256	7341818
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallBaseEpic	1	512	256	7344005
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallBaseHeroic	1	512	256	7343945
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallEpic	1	512	256	7342413
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallEpicAPAC	1	512	256	7342431
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallHeroic	1	512	256	7342204
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallHeroicAPAC	1	512	256	7342415
+Interface\Store\ShopBundles1120MidnightNonExpansionSmallHeroicEpic	1	512	256	7344155
+Interface\Store\ShopBundles1120SpiritplumeMegaBundle	1	1024	512	7353099
+Interface\Store\ShopBundles1125AmethystFelfirePack	1	1024	512	7455830
+Interface\Store\ShopBundles1125BloodQueenBundle	1	1024	512	7455660
+Interface\Store\ShopBundles9152	1	512	512	4255513
+Interface\Store\ShopBundles925m64	1	1024	512	4544398
+Interface\Store\ShopBundles925m68	1	1024	512	4544403
+Interface\Store\ShopCard15thAnniversary	1	1024	512	3032792
+Interface\Store\ShopCardBlizzCon2020VirtualTicket	1	1024	512	3288061
+Interface\Store\ShopCardGenericBlueSky	1	1024	512	5937397
+Interface\Store\ShopCardGenericDarkRed	1	1024	512	5937400
+Interface\Store\ShopCardGenericForest	1	1024	512	5937403
+Interface\Store\ShopCardGenericGreen	1	1024	512	5937395
+Interface\Store\ShopCardGenericPurpleTrees	1	1024	512	5937406
+Interface\Store\ShopCardGenericSnowy	1	1024	512	5937409
+Interface\Store\ShopCardGenericTradingPost	1	1024	512	5937429
+Interface\Store\ShopCardGenericWater	1	1024	512	5937424
+Interface\Store\ShopGameUpgrades	1	512	512	1722520
+Interface\Store\ShopGameUpgradesLegionDeluxe	1	1024	512	1721943
+Interface\Store\ShopGametimeBundle	1	1024	512	2202656
+Interface\Store\ShopGametimeBundle2	1	1024	512	2615803
+Interface\Store\ShopGametimeBundle3	1	1024	512	2615801
+Interface\Store\ShopVC10	1	512	256	5246191
+Interface\Store\ShopVC11	1	512	256	5246201
+Interface\Store\ShopVC12	1	512	512	5246209
+Interface\Store\ShopVC13	1	512	512	5246211
+Interface\Store\ShopVC14	1	512	512	5246213
+Interface\Store\ShopVC15	1	512	512	5246215
+Interface\Store\ShopVC16	1	512	512	5246217
+Interface\Store\ShopVC17	1	512	512	5246219
+Interface\Store\ShopVC2	1	512	256	5246135
+Interface\Store\ShopVC3	1	512	256	5246138
+Interface\Store\ShopVC4	1	512	256	5246146
+Interface\Store\ShopVC5	1	512	256	5246148
+Interface\Store\ShopVC6	1	512	256	5246150
+Interface\Store\ShopVC7	1	512	256	5246152
+Interface\Store\ShopVC8	1	512	256	5246159
+Interface\Store\ShopVC9	1	512	256	5246180
+Interface\Store\WoWTokenGold	1	512	512	7239051
+Interface\Store\WoWTokenGold2x	1	1024	1024	7239049
+Interface\store\shopbundles915	1	1024	512	4236523
+Interface\store\shopcardblizzcon2019virtualticket	1	1024	512	3070199
+Interface\store\shopgametimebundle4	1	1024	512	2981946
+Interface\TalentFrame\Talents	93	2048	1024	4556093
+Interface\TalentFrame\TalentsHeroClassIcons	41	2048	1024	5740021
+Interface\TalentFrame\SpecializationClassThumbnails	40	2048	2048	4626025
+Interface\TalentFrame\TalentFrameAtlas	32	256	1024	921230
+Interface\TalentFrame\TalentsHeroClass	17	2048	1024	5740409
+Interface\TalentFrame\Specialization	15	2048	2048	4626004
+Interface\TalentFrame\TalentsAnimations3	13	2048	2048	4734301
+Interface\TalentFrame\TalentsAnimations4	7	2048	2048	4741460
+Interface\TalentFrame\TalentsArrowLine	5	16	128	4636998
+Interface\TalentFrame\TalentsAnimations2	3	2048	2048	4732064
+Interface\TalentFrame\TalentsProgress	3	128	64	7532048
+Interface\TalentFrame\TalentsProgressActive	3	256	4	7532050
+Interface\TalentFrame\TalentsAnimationsSheen	2	2048	2048	4723109
+Interface\TalentFrame\TalentsClassBackgroundDeathKnight1	2	2048	2048	4631290
+Interface\TalentFrame\TalentsClassBackgroundDemonHunter	2	2048	2048	4631296
+Interface\TalentFrame\TalentsClassBackgroundDruid1	2	2048	2048	4631299
+Interface\TalentFrame\TalentsClassBackgroundDruid2	2	2048	2048	4631304
+Interface\TalentFrame\TalentsClassBackgroundEvoker	2	2048	2048	4631307
+Interface\TalentFrame\TalentsClassBackgroundHunter1	2	2048	2048	4631310
+Interface\TalentFrame\TalentsClassBackgroundMage1	2	2048	2048	4631318
+Interface\TalentFrame\TalentsClassBackgroundMonk1	2	2048	2048	4631324
+Interface\TalentFrame\TalentsClassBackgroundPaladin1	2	2048	2048	4631337
+Interface\TalentFrame\TalentsClassBackgroundPriest1	2	2048	2048	4631348
+Interface\TalentFrame\TalentsClassBackgroundRogue1	2	2048	2048	4631374
+Interface\TalentFrame\TalentsClassBackgroundShaman1	2	2048	2048	4631381
+Interface\TalentFrame\TalentsClassBackgroundWarlock1	2	2048	2048	4631386
+Interface\TalentFrame\TalentsClassBackgroundWarrior1	2	2048	2048	4631392
+Interface\TalentFrame\Specialization2	1	2048	1024	4707858
+Interface\TalentFrame\TalentsAnimationMaskNodeSheenLargeSquare	1	128	128	7532037
+Interface\TalentFrame\TalentsAnimationMaskNodeSheenSmallCircle	1	32	32	7532039
+Interface\TalentFrame\TalentsAnimationsMaskFiligree	1	2048	1024	4726163
+Interface\TalentFrame\TalentsAnimationsMaskFiligreeActivate	1	2048	1024	4734349
+Interface\TalentFrame\TalentsAnimationsMaskFull	1	1024	1024	4722778
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenChoice	1	128	128	4731582
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenChoiceFlyoutCircle	1	64	64	4731585
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenChoiceFlyoutSquare	1	128	128	4731588
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenCircle	1	64	64	4731579
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenHeroClassBackplateFull	1	256	512	5907428
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenHeroClassBackplateFullExpanded	1	512	1024	7531969
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenHeroClassMainPaneRing	1	128	128	5790026
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenLargeCircle	1	128	128	7532035
+Interface\TalentFrame\TalentsAnimationsMaskNodeSheenSquare	1	128	128	4731572
+Interface\TalentFrame\TalentsAnimationsMaskSpecArt	1	2048	1024	4726182
+Interface\TalentFrame\TalentsAnimationsMaskSpecArtMid	1	2048	1024	4732062
+Interface\TalentFrame\TalentsClassBackgroundDeathKnight2	1	2048	1024	4631293
+Interface\TalentFrame\TalentsClassBackgroundDemonHunterDevourer	1	2048	1024	7323575
+Interface\TalentFrame\TalentsClassBackgroundEvoker2	1	2048	1024	5179179
+Interface\TalentFrame\TalentsClassBackgroundHunter2	1	2048	1024	4631313
+Interface\TalentFrame\TalentsClassBackgroundMage2	1	2048	1024	4631321
+Interface\TalentFrame\TalentsClassBackgroundMonk2	1	2048	1024	4631329
+Interface\TalentFrame\TalentsClassBackgroundPaladin2	1	2048	1024	4631340
+Interface\TalentFrame\TalentsClassBackgroundPriest2	1	2048	1024	4631371
+Interface\TalentFrame\TalentsClassBackgroundRogue2	1	2048	1024	4631377
+Interface\TalentFrame\TalentsClassBackgroundShaman2	1	2048	1024	4631383
+Interface\TalentFrame\TalentsClassBackgroundWarlock2	1	2048	1024	4631389
+Interface\TalentFrame\TalentsClassBackgroundWarrior2	1	2048	1024	4631395
+Interface\TalentFrame\TalentsMaskApexNodeLargeCircle	1	128	128	7532041
+Interface\TalentFrame\TalentsMaskApexNodeLargeSquare	1	128	128	7532043
+Interface\TalentFrame\TalentsMaskApexNodeSmallCircle	1	32	32	7532046
+Interface\TalentFrame\TalentsMaskNodeChoice	1	64	64	4633071
+Interface\TalentFrame\TalentsMaskNodeChoiceFlyout	1	64	64	4638369
+Interface\TalentFrame\TalentsMaskNodeChoiceHalf	1	64	64	4641164
+Interface\TalentFrame\TalentsMaskNodeCircle	1	64	64	4633068
+Interface\TargetingFrame\Nameplates	25	256	256	1300837
+Interface\TargetingFrame\PlayerFrame	2	256	256	1729779
+Interface\TargetingFrame\NameplateFill	1	256	32	1734278
+Interface\TargetingFrame\TargetFrame	1	256	128	1729973
+Interface\TargetingFrame\TargetFrameElite	1	256	128	1730125
+Interface\TargetingFrame\TargetFrameRare	1	256	128	1730124
+Interface\TargetingFrame\TargetFrameRareElite	1	256	128	1730123
+Interface\TargetingFrame\UnitFrameBoss	1	256	128	1730126
+Interface\TargetingFrame\UnitFrameIcons	1	64	64	3638173
+Interface\TaxiFrame\ArgusTaxi	12	512	256	1686753
+Interface\TaxiFrame\taxiassets	8	128	512	1455734
+Interface\TaxiFrame\BastionTaxi	4	128	128	3888633
+Interface\TaxiFrame\ProgenitorObeliskTaxi	4	128	128	4390922
+Interface\TaxiFrame\AncientWaygateTaxi	3	128	64	4760657
+Interface\TaxiFrame\ProgenitorTaxi	3	128	64	4240724
+Interface\TaxiFrame\CaveTaxi	1	128	128	5098426
+Interface\TaxiFrame\taxiassets2	1	64	32	1455735
+Interface\Timer\Countdown	2	1024	512	1699066
+Interface\Tooltip\TooltipLabel	1	128	32	7304549
+Interface\Tooltips\ChatBubble	8	128	256	3891059
+Interface\Tooltips\UIFrameTooltip	7	32	64	4185447
+Interface\TOOLTIPS\AchievementCompare	2	32	16	962479
+Interface\Tooltips\ChatBubbleVertical	2	128	32	3891062
+Interface\Tooltips\Tooltip	2	32	32	2975691
+Interface\Tooltips\UIFrameTooltipVertical	2	32	16	4185474
+Interface\Tooltips\UIFrameTooltipBackground	1	64	64	4185455
+Interface\TradeSkillFrame\CapacitanceUIGeneral	10	256	128	973338
+Interface\TradeSkillFrame\Tradeskills	8	1024	512	1319046
+Interface\TradeSkillFrame\CapacitanceUIBlacksmithing	6	512	512	973339
+Interface\TradeSkillFrame\ObliterumForge	3	512	256	1333023
+Interface\TradeSkillFrame\ScrappingMachine	3	1024	1024	2101171
+Interface\TradeSkillFrame\LegendaryScrapper	2	512	256	4237069
+Interface\Transmogrify\UITransmogrify	90	1024	1024	7344437
+Interface\Transmogrify\UITransmogrify2x	90	2048	2048	7344439
+Interface\Transmogrify\Transmogrify	45	512	512	1116940
+Interface\Transmogrify\UITransmogrifySetB	14	1024	512	7535872
+Interface\Transmogrify\UITransmogrifySetB2x	14	2048	1024	7535874
+Interface\Transmogrify\UITransmogrifyFlipbookSetA2x	8	2048	2048	7509175
+Interface\Transmogrify\TransmogSetsVendor	6	512	512	1569530
+Interface\Transmogrify\UITransmogrifyFlipbookSetA	6	1024	512	7508997
+Interface\Transmogrify\UITransmogrifyFlipbookSetB	5	1024	1024	7509149
+Interface\Transmogrify\UITransmogrifyFlipbookSetB2x	5	2048	2048	7509201
+Interface\Transmogrify\UITransmogrifyFlipbookSetC	4	1024	1024	7514883
+Interface\Transmogrify\UITransmogrifyFlipbookSetC2x	4	2048	2048	7514885
+Interface\Transmogrify\TransmogHorizontal	2	128	128	1261542
+Interface\Transmogrify\TransmogSets	2	512	256	1566820
+Interface\Transmogrify\UITransmogrifyLocationBackground	2	2048	1024	7357546
+Interface\Transmogrify\TransmogBackgroundBloodElf	1	512	512	1381649
+Interface\Transmogrify\TransmogBackgroundDarkIronDwarf	1	512	512	2055041
+Interface\Transmogrify\TransmogBackgroundDracthyr	1	512	512	4721838
+Interface\Transmogrify\TransmogBackgroundDraenei	1	512	512	1381662
+Interface\Transmogrify\TransmogBackgroundDwarf	1	512	512	1381663
+Interface\Transmogrify\TransmogBackgroundEarthen	1	512	512	5904915
+Interface\Transmogrify\TransmogBackgroundGnome	1	512	512	1381664
+Interface\Transmogrify\TransmogBackgroundGoblin	1	512	512	1381665
+Interface\Transmogrify\TransmogBackgroundHighmountain	1	512	512	1918532
+Interface\Transmogrify\TransmogBackgroundHuman	1	512	512	1381650
+Interface\Transmogrify\TransmogBackgroundKultiran	1	512	512	2736143
+Interface\Transmogrify\TransmogBackgroundLightforged	1	512	512	1918535
+Interface\Transmogrify\TransmogBackgroundMaghar	1	512	512	2055027
+Interface\Transmogrify\TransmogBackgroundMechagnome	1	512	512	3209335
+Interface\Transmogrify\TransmogBackgroundNightElf	1	512	512	1381673
+Interface\Transmogrify\TransmogBackgroundNightborne	1	512	512	1918537
+Interface\Transmogrify\TransmogBackgroundOrc	1	512	512	1381675
+Interface\Transmogrify\TransmogBackgroundPandaren	1	512	512	1381678
+Interface\Transmogrify\TransmogBackgroundTauren	1	512	512	1381679
+Interface\Transmogrify\TransmogBackgroundTroll	1	512	512	1381680
+Interface\Transmogrify\TransmogBackgroundUndead	1	512	512	1381681
+Interface\Transmogrify\TransmogBackgroundVoidElf	1	512	512	1918539
+Interface\Transmogrify\TransmogBackgroundVulpera	1	512	512	3209332
+Interface\Transmogrify\TransmogBackgroundWorgen	1	512	512	1381682
+Interface\Transmogrify\TransmogBackgroundZandalari	1	512	512	2751166
+Interface\Transmogrify\TransmogToast	1	256	128	1260227
+Interface\TutorialFrame\UIFrameTutorialGlow	6	32	128	4190179
+Interface\TutorialFrame\UITutorialTemplate	6	2048	2048	7577153
+Interface\TutorialFrame\UITutorialNameplates	4	1024	1024	7637874
+Interface\TutorialFrame\UIFrameTutorialGlowVertical	2	64	16	4190182
+Interface\UICrosshairEngineerSkin2x\UICrosshairEngineerSkin2x	10	512	256	7958211
+Interface\UIEditorIcons\UIEditorIcons	1	16	16	3151383
+Interface\UITools\UITools	73	1024	256	5400310
+Interface\UnitPowerBarAlt\QueenAzsharaEncounter	26	512	512	2994347
+Interface\Warbands\UIWarbandsIcons	2	64	64	5855104
+Interface\Warbands\UIWarbandsIcons2x	2	128	64	5855107
+Interface\Warfront\WarfrontAssetIcons	57	1024	512	2060728
+Interface\Warfront\WarfrontMapIcons	29	256	256	1847091
+Interface\Warfront\WarfrontHUD	6	512	256	1786095
+Interface\Warfront\WarfrontPrototypeSBMap	2	128	64	1629918
+Interface\Warfront\WarfrontWidgets	2	64	32	2006838
+Interface\Waypoint\WaypoinMapPinUI	5	128	64	3500068
+Interface\WeeklyReward\EvergreenWeeklyRewardUI	31	2048	2048	5948234
+Interface\WeeklyReward\WeeklyRewardUI	29	2048	512	3614246
+Interface\WeeklyReward\EvergreenWeeklyRewardUIOverlayMask	1	512	512	6008946
+Interface\WeeklyReward\EvergreenWeeklyRewardUISelectionMask	1	256	256	6008949
+Interface\Widgets\pvpcapturewidgeticons	293	512	512	2829779
+Interface\Widgets\StormCaptureBar	27	256	256	4956404
+Interface\Widgets\worldstateuitextures	24	512	256	1982561
+Interface\Widgets\DragonridingSGVigorWidget2x	18	2048	1024	5334458
+Interface\Widgets\WidgetStatusBar	16	256	256	4352554
+Interface\Widgets\GenericWidgetBar	13	256	128	5334713
+Interface\Widgets\Scorebar111RaidJunkyard	13	256	512	6355780
+Interface\Widgets\CosmicEnergyBar	12	512	256	4336332
+Interface\Widgets\GenericWidgetBar111RaidMugZee	12	256	128	6234930
+Interface\Widgets\WidgetStatusBar111RaidPromoter	12	256	256	6235071
+Interface\Widgets\DragonridingVigorWidgets	8	512	512	4730866
+Interface\Widgets\MapPinWidget	4	128	128	5583385
+Interface\Widgets\UnitPowerBarWidget	4	512	256	4306880
+Interface\Widgets\CommonUIWidget	3	64	64	7278003
+Interface\Widgets\DragonridingWidgets	2	512	64	4697252
+Interface\Widgets\RadiantEchoes	2	128	64	5912725
+Interface\Widgets\CosmicEnergyBarSparkMask	1	242	37	4485862
+Interface\Widgets\DragonridingSGVigorWidgetMask	1	128	128	5334461
+Interface\Widgets\DragonridingVigorWidgetMask	1	128	128	4734089
+Interface\Widgets\pvpmidnight	1	128	128	7707413
+Interface\WorldMap\WorldMapHighlightCosmic	4	1024	1024	2180811
+Interface\WorldMap\Argus\ArgusHighlightZoneAntoran	1	512	512	1717838
+Interface\WorldMap\Argus\ArgusHighlightZoneKrokuun	1	1024	512	1717839
+Interface\WorldMap\Argus\ArgusHighlightZoneMacAree	1	1024	512	1717840
+Interface\WorldMap\Argus\BrokenIslesArgusHighlight	1	512	512	1721024
+Interface\WorldStateFrame\WorldStateCaptureBar	85	256	1024	1671341
+Interface\Gossipframe\InProgressGossipIcons	6	64	64	5666025
+Interface\GossipFrame\CampaignGossipIcons	5	128	64	3595324
+Interface\GossipFrame\LegendaryGossipIcons	3	64	64	5148964
+Interface\gossipframe\ImportantGossipIcons	3	64	64	5201675
+Interface\gossipframe\RepeatableGossipIcons	3	64	64	5382316
+Interface\gossipframe\WrapperGossipIcons	3	64	64	5382319
+]]

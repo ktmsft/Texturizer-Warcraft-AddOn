@@ -266,7 +266,7 @@ end
 -- Blizzard's own atlas tables and shipped. If it's missing the addon still works
 -- — you just have to know the path you want, which was the status quo.
 --
--- A row is { path, group, art count, width, height, fileID, label if unnamed }.
+-- A row is { path, art count, width, height, fileID, label if unnamed }.
 --
 -- The path is empty for a sheet the community listfile has no name for. Those
 -- used to be dropped by the generator; they're kept now, because SetTexture
@@ -275,13 +275,37 @@ end
 -- interface texture filenames, so it is the case that grows.
 --------------------------------------------------------------------------------
 
+-- Sheets.lua ships one string, a line per sheet, rather than a table per sheet.
+-- Everyone pays for that file at login and few open the browser in a session,
+-- and the string is well under half the memory of the rows it holds. So the
+-- rows are split out of it the first time anything asks, and dropped again when
+-- the window closes (see ReleaseCatalogue). Splitting is about a millisecond.
+local sheetRows
+local function Sheets()
+	if sheetRows then return sheetRows end
+	sheetRows = {}
+	local data = ns.SHEET_DATA
+	if type(data) ~= "string" then return sheetRows end
+	for line in data:gmatch("[^\r\n]+") do
+		local path, count, w, h, id, label =
+			line:match("^([^\t]*)\t(%d+)\t(%d+)\t(%d+)\t(%d+)\t?([^\t]*)$")
+		if path then
+			sheetRows[#sheetRows + 1] = { path, tonumber(count), tonumber(w),
+				tonumber(h), tonumber(id), label ~= "" and label or nil }
+		end
+	end
+	return sheetRows
+end
+-- The test suite reads the catalogue through the same door the addon does.
+ns.Sheets = Sheets
+
 -- What identifies a sheet everywhere else — to Load, in pins, in recents. An
 -- unnamed sheet is its own file ID, which ResolveInput reads straight back as
 -- one, so nothing downstream needs a second kind of address.
 local function SheetKey(sheet)
 	local path = sheet[1]
 	if path ~= "" then return path end
-	return tostring(sheet[6])
+	return tostring(sheet[5])
 end
 
 -- What it's called on screen. "Interface\" starts every path and helps nobody
@@ -290,7 +314,7 @@ end
 local function SheetLabel(sheet)
 	local path = sheet[1]
 	if path ~= "" then return (path:gsub("^Interface\\", "")) end
-	return ("#%d  %s"):format(sheet[6], sheet[7] or "unnamed")
+	return ("#%d  %s"):format(sheet[5], sheet[6] or "unnamed")
 end
 
 -- Lowercased once. The filter runs over all ~2500 sheets on every keystroke,
@@ -299,13 +323,13 @@ local searchIndex, keyIndex, idIndex
 local function BuildIndexes()
 	if searchIndex then return end
 	searchIndex, keyIndex, idIndex = {}, {}, {}
-	for i, sheet in ipairs(ns.SHEETS or {}) do
+	for i, sheet in ipairs(Sheets()) do
 		-- An unnamed sheet is searched by its label, since that's the only thing
 		-- about it anyone could think to type.
-		local text = sheet[1] ~= "" and sheet[1] or (sheet[7] or "")
+		local text = sheet[1] ~= "" and sheet[1] or (sheet[6] or "")
 		searchIndex[i] = text:lower()
 		keyIndex[SheetKey(sheet):lower()] = sheet
-		idIndex[sheet[6]] = sheet
+		idIndex[sheet[5]] = sheet
 	end
 end
 
@@ -329,7 +353,7 @@ end
 -- way to know it for a plain path — the API won't tell you.
 local function SheetDims(source)
 	local sheet = SheetRow(source)
-	if sheet then return sheet[4], sheet[5] end
+	if sheet then return sheet[3], sheet[4] end
 end
 
 -- The FileDataID of whatever is loaded, which is the key Atlases.lua uses.
@@ -337,7 +361,7 @@ local function SheetID(source)
 	local id = tonumber(source)
 	if id then return id end
 	local sheet = SheetRow(source)
-	return sheet and sheet[6]
+	return sheet and sheet[5]
 end
 
 --------------------------------------------------------------------------------
@@ -369,18 +393,44 @@ local function AtlasNames(fileID)
 	return list
 end
 
--- Built on the first art search and kept. It's around half a megabyte of
--- lowercased strings, which is worth paying once for a search that reaches all
--- 17,000 pieces of art — and not at all if you never search art.
+-- Built on the first art search and kept while the window is open. It's around
+-- half a megabyte of lowercased strings, which is worth paying for a search that
+-- reaches all 17,000 pieces of art — and not at all if you never search art.
 local artIndex
 local function ArtIndex()
 	if artIndex then return artIndex end
 	artIndex = {}
-	for i, sheet in ipairs(ns.SHEETS or {}) do
-		local blob = ns.ATLASES and ns.ATLASES[sheet[6]]
+	for i, sheet in ipairs(Sheets()) do
+		local blob = ns.ATLASES and ns.ATLASES[sheet[5]]
 		artIndex[i] = blob and blob:lower() or ""
 	end
 	return artIndex
+end
+
+-- One sheet's names lowercased, in the same order as AtlasNames gives them.
+-- Split out of the lowered blob rather than lowering each name, so a filter
+-- matches against these instead of lowering thousands of names per keystroke.
+-- Most names are lowercase already, and equal strings are stored once, so this
+-- is mostly the list rather than a second copy of the names.
+local lowerCache = {}
+local function LowerNames(index, fileID)
+	local cached = lowerCache[fileID]
+	if cached then return cached end
+	local list = {}
+	for name in ArtIndex()[index]:gmatch("[^|]+") do list[#list + 1] = name end
+	lowerCache[fileID] = list
+	return list
+end
+
+-- Everything above is built from the catalogue on demand, and nothing reads
+-- any of it while the window is closed. Kept for good, a session that browsed
+-- once would carry a megabyte or two to the end of it; rebuilding on the next
+-- open costs a few milliseconds, so it goes when the window does.
+local function ReleaseCatalogue()
+	sheetRows = nil
+	searchIndex, keyIndex, idIndex = nil, nil, nil
+	splitCache, lowerCache = {}, {}
+	artIndex = nil
 end
 
 -- Sheets and art keep separate pins and separate histories. They're both just
@@ -857,8 +907,11 @@ local function Build()
 	-- moving between cells of one frame, which OnEnter never fires for. Only the
 	-- transitions do any work; the rest of the time this is a couple of
 	-- subtractions per frame.
-	local hovered, hoveredArt, dragFrom, panFrom
-	frame.sheet:SetScript("OnUpdate", function()
+	--
+	-- dragOver is the cell the drag preview was last drawn for, so holding a
+	-- drag still doesn't redraw the same box every frame.
+	local hovered, hoveredArt, dragFrom, dragOver, panFrom
+	local function PollSheet()
 		-- Panning first: while the right button is down nothing else matters,
 		-- and this deliberately calls UpdateView rather than Refresh — redoing
 		-- the snippet and the browse list every frame would be wasteful.
@@ -898,6 +951,8 @@ local function Build()
 		-- Mid-drag the selection box follows the cursor, so the rectangle you're
 		-- about to get is the rectangle you can see.
 		if dragFrom and index then
+			if index == dragOver then return end
+			dragOver = index
 			local at, spanC, spanR = RangeRect(dragFrom, index)
 			PlaceBox(frame.selection, at, spanC, spanR)
 			frame.hover:Hide()
@@ -916,12 +971,37 @@ local function Build()
 		end
 		PlaceBox(frame.hover, index)
 		frame.hoverLabel:SetText(("hover: cell %d  (col %d, row %d)"):format(index, col, row))
-	end)
+	end
 
-	frame.sheet:SetScript("OnLeave", function()
+	-- The poll only runs while it can find something: the cursor is over the
+	-- sheet, or a drag or pan is under way. An open window with the mouse
+	-- elsewhere used to poll every frame for nothing. A drag or pan keeps it
+	-- running after the cursor leaves, because the box and the view still
+	-- follow it out there, and the button coming up is what ends it.
+	local overSheet = false
+	local function StartPolling() frame.sheet:SetScript("OnUpdate", PollSheet) end
+	local function StopPolling()
+		frame.sheet:SetScript("OnUpdate", nil)
 		hovered, hoveredArt = nil, nil
 		frame.hover:Hide()
 		frame.hoverLabel:SetText("")
+	end
+
+	frame.sheet:SetScript("OnEnter", function()
+		overSheet = true
+		hovered, hoveredArt = nil, nil
+		StartPolling()
+	end)
+
+	frame.sheet:SetScript("OnLeave", function()
+		overSheet = false
+		if dragFrom or panFrom then
+			hovered, hoveredArt = nil, nil
+			frame.hover:Hide()
+			frame.hoverLabel:SetText("")
+		else
+			StopPolling()
+		end
 	end)
 
 	-- Press and release rather than OnClick, so a drag across cells can pick a
@@ -929,6 +1009,10 @@ local function Build()
 	-- still selects one cell. The right button pans instead, which is the only
 	-- spare gesture left once the left one means "select this region".
 	frame.sheet:SetScript("OnMouseDown", function(_, button)
+		-- A press can only land here with the cursor on the sheet, so this is
+		-- belt and braces for OnEnter having been missed, not a second path.
+		StartPolling()
+		dragOver = nil
 		if button == "RightButton" then
 			local relX, relY = CursorOnSheet()
 			if relX then
@@ -954,6 +1038,10 @@ local function Build()
 			if dragFrom and to then frame:SelectRange(dragFrom, to) end
 			dragFrom = nil
 		end
+		dragOver = nil
+		-- Released out past the edge: the drag or pan is what kept the poll
+		-- going, and with the cursor gone there's nothing left for it to find.
+		if not overSheet and not dragFrom and not panFrom then StopPolling() end
 	end)
 
 	-- Powers of two, held around the cursor: whatever you're pointing at is
@@ -1002,7 +1090,8 @@ local function Build()
 
 	-- The rectangles for one sheet's art, asked of the client rather than
 	-- shipped. Cached per file: a 499-atlas sheet is 499 GetAtlasInfo calls, and
-	-- picking your way across it would otherwise redo them on every click.
+	-- picking your way across it would otherwise redo them on every click. Kept
+	-- while the window is open, like the rest of the catalogue.
 	local rectCache = {}
 	function frame:BuildRects(fileID)
 		if not fileID then artRects = nil; return end
@@ -1323,46 +1412,88 @@ local function Build()
 		self:SetOffset(self.offset)
 	end
 
-	function picker:RebuildSheets(needle)
-		local results, seen = {}, {}
-		local sheets, index = ns.SHEETS or {}, SheetIndex()
+	-- The list's rows are reused from one rebuild to the next rather than made
+	-- fresh. An empty filter is 2,500 rows, and building a new table for each on
+	-- every keystroke threw away most of a megabyte a time. The pool only grows
+	-- to the longest list this window has shown, and goes when the window does.
+	-- `seen` is kept the same way; it's what stops a pinned or recent sheet
+	-- appearing again further down.
+	picker.results, picker.pool, picker.seen = {}, {}, {}
 
-		-- Each sheet appears once. Without this a pinned or recently used sheet
-		-- shows up again further down, and the total stops meaning anything.
-		local function add(key, kind, sheet)
-			if seen[key] then return end
-			seen[key] = true
-			sheet = sheet or SheetRow(key)
-			results[#results + 1] = {
-				key = key, kind = kind,
-				-- A typed path has no row in the generated list, so it is its
-				-- own label and knows nothing else about itself.
-				label = sheet and SheetLabel(sheet) or (key:gsub("^Interface\\", "")),
-				source = sheet and sheet[1] ~= "" and sheet[1] or (sheet and sheet[6]) or key,
-				count = sheet and sheet[3], w = sheet and sheet[4], h = sheet and sheet[5],
-				id = sheet and sheet[6],
-			}
+	function picker:ReleaseResults()
+		self.results, self.pool, self.seen = {}, {}, {}
+	end
+
+	-- Empties the list for a rebuild without letting go of its tables.
+	function picker:ClearResults()
+		local results, seen = self.results, self.seen
+		for i = #results, 1, -1 do
+			seen[results[i].key] = nil
+			results[i] = nil
 		end
+		self.truncated = false
+	end
+
+	-- The next row, or nil if that key is already listed. Every field a row can
+	-- carry is written by the caller, so nothing from its last use survives.
+	function picker:AddEntry(key, kind)
+		if self.seen[key] then return nil end
+		self.seen[key] = true
+		local n = #self.results + 1
+		local entry = self.pool[n]
+		if not entry then
+			entry = {}
+			self.pool[n] = entry
+		end
+		self.results[n] = entry
+		entry.key, entry.kind = key, kind
+		return entry
+	end
+
+	local function AddSheet(key, kind, sheet)
+		local entry = picker:AddEntry(key, kind)
+		if not entry then return end
+		sheet = sheet or SheetRow(key)
+		-- A typed path has no row in the generated list, so it is its own label
+		-- and knows nothing else about itself.
+		entry.label = sheet and SheetLabel(sheet) or (key:gsub("^Interface\\", ""))
+		entry.source = sheet and (sheet[1] ~= "" and sheet[1] or sheet[5]) or key
+		entry.count, entry.w, entry.h = sheet and sheet[2], sheet and sheet[3], sheet and sheet[4]
+		entry.id, entry.art = sheet and sheet[5], nil
+	end
+
+	-- No size carried: a piece of art's own pixel size comes from GetAtlasInfo,
+	-- and asking for 17,000 of them to fill in a column that shows 35 would be
+	-- the expensive way to learn nothing.
+	local function AddArt(name, kind)
+		if picker.seen[name] then return end
+		if #picker.results >= MAX_ART_RESULTS then picker.truncated = true; return end
+		local entry = picker:AddEntry(name, kind)
+		entry.label, entry.art = name, true
+		entry.source, entry.count, entry.w, entry.h, entry.id = nil, nil, nil, nil, nil
+	end
+
+	function picker:RebuildSheets(needle)
+		self:ClearResults()
+		local sheets, index = Sheets(), SheetIndex()
 
 		-- Pinned first — that's what pinning is for — and they stay pinned to the
 		-- top of a filtered list too, as long as they match it.
 		for _, key in ipairs(TexturizerDB.favorites) do
-			if needle == "" or key:lower():find(needle, 1, true) then add(key, "pinned") end
+			if needle == "" or key:lower():find(needle, 1, true) then AddSheet(key, "pinned") end
 		end
 
 		-- With no filter typed, what you've used recently is far more likely to
 		-- be what you want than the alphabetical top of 2500 sheets.
 		if needle == "" then
-			for _, key in ipairs(TexturizerDB.recent) do add(key, "recent") end
+			for _, key in ipairs(TexturizerDB.recent) do AddSheet(key, "recent") end
 		end
 
 		for i = 1, #sheets do
 			if needle == "" or index[i]:find(needle, 1, true) then
-				add(SheetKey(sheets[i]), "sheet", sheets[i])
+				AddSheet(SheetKey(sheets[i]), "sheet", sheets[i])
 			end
 		end
-
-		self.results, self.truncated = results, false
 	end
 
 	-- The same list over the art rather than the files. The sheet-level blobs do
@@ -1370,43 +1501,34 @@ local function Build()
 	-- without ever splitting them, which is what keeps 17,000 names filterable
 	-- on every keystroke.
 	function picker:RebuildArt(needle)
-		local results, seen = {}, {}
-		local sheets, index = ns.SHEETS or {}, ArtIndex()
-		local truncated = false
-
-		-- No size carried: a piece of art's own pixel size comes from
-		-- GetAtlasInfo, and asking for 17,000 of them to fill in a column that
-		-- shows 35 would be the expensive way to learn nothing.
-		local function add(name, kind)
-			if seen[name] then return end
-			if #results >= MAX_ART_RESULTS then truncated = true; return end
-			seen[name] = true
-			results[#results + 1] = { key = name, kind = kind, label = name, art = true }
-		end
+		self:ClearResults()
+		local sheets, index = Sheets(), ArtIndex()
 
 		for _, name in ipairs(TexturizerDB.artFavorites) do
-			if needle == "" or name:lower():find(needle, 1, true) then add(name, "pinned") end
+			if needle == "" or name:lower():find(needle, 1, true) then AddArt(name, "pinned") end
 		end
 
 		if needle == "" then
-			for _, name in ipairs(TexturizerDB.artRecent) do add(name, "recent") end
+			for _, name in ipairs(TexturizerDB.artRecent) do AddArt(name, "recent") end
 		end
 
 		for i = 1, #sheets do
 			if needle == "" or index[i]:find(needle, 1, true) then
-				local list = AtlasNames(sheets[i][6])
+				local id = sheets[i][5]
+				local list = AtlasNames(id)
 				if list then
-					for _, name in ipairs(list) do
-						if needle == "" or name:lower():find(needle, 1, true) then
-							add(name, "art", sheets[i])
+					-- Matched against the precomputed lowercase names, which line
+					-- up one for one with the real ones.
+					local lower = needle ~= "" and LowerNames(i, id)
+					for n, name in ipairs(list) do
+						if not lower or lower[n]:find(needle, 1, true) then
+							AddArt(name, "art")
 						end
 					end
 				end
 			end
-			if truncated then break end
+			if self.truncated then break end
 		end
-
-		self.results, self.truncated = results, truncated
 	end
 
 	function picker:Update()
@@ -1508,11 +1630,12 @@ local function Build()
 	-- so the toggle goes dead rather than offering a mode with nothing in it.
 	if not ns.ATLASES then frame.pickToggle:Disable() end
 
-	if ns.SHEETS and #ns.SHEETS > 0 then
+	local sheetCount = #Sheets()
+	if sheetCount > 0 then
 		if ns.ATLASES then
-			frame.browseHint:SetText(("%d sheets and the art on them"):format(#ns.SHEETS))
+			frame.browseHint:SetText(("%d sheets and the art on them"):format(sheetCount))
 		else
-			frame.browseHint:SetText(("%d sheets, filter as you type"):format(#ns.SHEETS))
+			frame.browseHint:SetText(("%d sheets, filter as you type"):format(sheetCount))
 		end
 	else
 		-- Sheets.lua didn't load. Say so rather than opening an empty list that
@@ -1801,7 +1924,7 @@ local function Build()
 			self:UpdateHint()
 		end
 
-		hovered, hoveredArt = nil, nil
+		hovered, hoveredArt, dragOver = nil, nil, nil
 		self.hover:Hide()
 	end
 
@@ -2139,8 +2262,17 @@ local function Build()
 		self.preview:SetTexture(nil)
 		-- A drag, pan or resize still held when the window closes can miss its
 		-- mouse-up, and would carry on following the cursor on reopen.
-		panFrom, dragFrom = nil, nil
+		panFrom, dragFrom, dragOver = nil, nil, nil
 		self.sizer:SetScript("OnUpdate", nil)
+		-- A hidden sheet isn't under the cursor. Showing it again under one
+		-- fires OnEnter, which starts the poll back up.
+		overSheet = false
+		StopPolling()
+		-- Everything built from the catalogue goes with the window, down to the
+		-- list's rows. Reopening rebuilds what it needs in a few milliseconds.
+		ReleaseCatalogue()
+		rectCache, artRects = {}, nil
+		self.picker:ReleaseResults()
 	end)
 	frame:SetScript("OnShow", function(self) self:Refresh() end)
 
@@ -2184,8 +2316,11 @@ end
 
 local loader = CreateFrame("Frame")
 loader:RegisterEvent("ADDON_LOADED")
-loader:SetScript("OnEvent", function(_, _, name)
+loader:SetScript("OnEvent", function(self, _, name)
 	if name ~= ADDON then return end
+	-- Every addon loaded after this one, Blizzard's load-on-demand ones through
+	-- the whole session included, would otherwise still call in here for nothing.
+	self:UnregisterEvent("ADDON_LOADED")
 	-- Dev vs live saved variables. A DEV build carries "[DEV]" in its Title (the
 	-- gitignored dev loader) and declares its own TexturizerDevDB, so dev experiments never
 	-- touch a live profile and both copies can sit installed side by side.

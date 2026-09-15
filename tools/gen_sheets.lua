@@ -313,18 +313,28 @@ banner(out, ([[
 -- carry an empty path: they are addressed by FileDataID and labelled from the
 -- art on them.
 ]]):format(#sheets, totalMembers, unnamed))
-out:write("-- { path, group, art count, width, height, fileID, label if unnamed }\n")
-out:write("ns.SHEETS = {\n")
+-- One line per sheet inside a single long string, not 2,520 table constructors.
+-- Everybody who has the addon installed pays for this file at login and hardly
+-- anybody opens the browser in a given session: as a string it is 155KB until
+-- the window first opens, as tables it was 572KB from the moment you log in.
+-- Texturizer.lua splits it on first open, which takes about a millisecond.
+--
+-- The group isn't written. It only decides the order the rows come out in,
+-- which the order of the lines already carries, and nothing at runtime read it.
+out:write("-- path, art count, width, height, fileID[, label if unnamed] -- tab-separated\n")
+out:write("ns.SHEET_DATA = [[\n")
 for _, s in ipairs(sheets) do
-	if s.label then
-		out:write(("\t{ %q, %q, %d, %d, %d, %d, %q },\n")
-			:format(s.path, s.group, s.count, s.w, s.h, s.id, s.label))
-	else
-		out:write(("\t{ %q, %q, %d, %d, %d, %d },\n")
-			:format(s.path, s.group, s.count, s.w, s.h, s.id))
+	-- A long string has no escapes, so anything that would end it or split a
+	-- line has to be refused here rather than corrupt the row it's in.
+	for _, text in ipairs({ s.path, s.label or "" }) do
+		assert(not text:find("[\t\r\n]") and not text:find("]]", 1, true),
+			("can't write %q into the sheet list"):format(text))
 	end
+	local line = ("%s\t%d\t%d\t%d\t%d"):format(s.path, s.count, s.w, s.h, s.id)
+	if s.label then line = line .. "\t" .. s.label end
+	out:write(line, "\n")
 end
-out:write("}\n")
+out:write("]]\n")
 out:close()
 
 -- Atlas names, keyed by the sheet they sit on and joined with SEP. Only the

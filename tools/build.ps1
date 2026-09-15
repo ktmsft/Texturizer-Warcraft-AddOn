@@ -165,7 +165,9 @@ if ($sheetsHead -notmatch '(\d+)\s+sheets,\s+(\d+)\s+pieces of art') {
 	throw "Sheets.lua has no generator header - was it produced by tools\gen_sheets.lua?"
 }
 $claimed = [int]$Matches[1]
-$actual = @(Select-String -Path $sheetsPath -Pattern '^\s*\{\s*"').Count
+# A row is a line of the data string: path, four numbers, maybe a label, tabs
+# between. An unnamed sheet's line starts with the tab its empty path leaves.
+$actual = @(Select-String -Path $sheetsPath -CaseSensitive -Pattern '^[^\t]*\t\d+\t\d+\t\d+\t\d+(\t[^\t]+)?$').Count
 if ($actual -ne $claimed) {
 	throw "Sheets.lua claims $claimed sheets but holds $actual - regenerate it."
 }
