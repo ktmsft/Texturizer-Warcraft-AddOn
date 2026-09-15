@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.4 — 15 September 2026
+
+- About 400 KB lighter at login: the sheet list is only unpacked when you first open
+  the window.
+- Closing the window frees its art and search data.
+- Lighter while typing a filter, panning a sheet or hovering it.
+
 ## 1.0.3 — 14 August 2026
 
 - Rebuilt for patch 12.1: **2,520 sheets holding 17,471 pieces of art**, up from

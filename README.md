@@ -81,8 +81,8 @@ shipped with the tool.
 ## Building the catalogue offline
 
 [`tools/gen_sheets.lua`](tools/gen_sheets.lua) builds the sheet list from published
-data and bakes it into a Lua table ([`Sheets.lua`](Sheets.lua)) the addon loads at
-startup. The join:
+data and bakes it into [`Sheets.lua`](Sheets.lua): one string, a line per sheet,
+which the addon only splits into rows the first time the window opens. The join:
 
 ```
 UiTextureAtlasMember  →  UiTextureAtlas  →  FileDataID  →  listfile  →  path

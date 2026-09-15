@@ -2,7 +2,7 @@
 ## Title: Texturizer
 ## Notes: Browse every sprite sheet in the game, pick a region, get the exact code for it. A tool for addon authors.
 ## Author: KTM (abitofmoss)
-## Version: 1.0.3
+## Version: 1.0.4
 ## X-License: All Rights Reserved
 ## IconTexture: Interface\Icons\INV_Misc_Map02
 ## Category: Development Tools
