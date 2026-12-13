@@ -1,8 +1,8 @@
-## Interface: 120100
+## Interface: 120100, 120107
 ## Title: Texturizer
 ## Notes: Browse every sprite sheet in the game, pick a region, get the exact code for it. A tool for addon authors.
 ## Author: KTM (abitofmoss)
-## Version: 1.0.4
+## Version: 1.0.5
 ## X-License: All Rights Reserved
 ## IconTexture: Interface\Icons\INV_Misc_Map02
 ## Category: Development Tools
