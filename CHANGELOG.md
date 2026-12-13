@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 — 13 December 2026
+
+- Updated for patch 12.1.7.
+
 ## 1.0.4 — 15 September 2026
 
 - About 400 KB lighter at login: the sheet list is only unpacked when you first open
